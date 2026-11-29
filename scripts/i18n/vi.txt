@@ -1673,3 +1673,20 @@
 1710|Còn {n} phút để đạt mục tiêu hôm nay
 1711|1 phiên
 1712|0 ngày
+1713|Gọn gàng
+1714|Ghi chú của tôi
+1715|Đạt mục tiêu ngày
+1716|Phiên
+1717|Ngày liên tiếp
+1718|giờ tập trung
+1719|phút
+1720|Đã tập trung
+1721|Tuần của bạn bắt đầu từ một phiên
+1722|Bấm Bắt đầu trên đồng hồ tập trung để thẻ này hiện số liệu.
+1723|Thêm ghi chú ngắn
+1724|Ghi chú của bạn
+1725|Mặc định chỉ hiện số liệu tập trung. Tiền, điểm và tên việc không bao giờ có trên thẻ.
+1726|Chưa có thời gian tập trung trong khoảng này, thẻ sẽ mời bạn bắt đầu phiên đầu tiên.
+1727|Tuần của bạn đã sẵn sàng để chia sẻ
+1728|Chia sẻ tuần của tôi
+1729|{n} / {m} ngày

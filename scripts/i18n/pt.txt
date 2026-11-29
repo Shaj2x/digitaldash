@@ -1673,3 +1673,20 @@
 1710|Faltam {n} min para a meta de hoje
 1711|1 sessão
 1712|0 dias
+1713|Limpo
+1714|Minha nota
+1715|Meta diária batida
+1716|Sessão
+1717|Dias seguidos
+1718|horas de foco
+1719|minutos
+1720|Focado
+1721|Sua semana começa com uma sessão
+1722|Toque em Iniciar no timer de foco e este cartão se preenche.
+1723|Adicione uma nota curta
+1724|Sua nota
+1725|Por padrão só aparecem dados de foco. Dinheiro, notas e nomes de tarefas nunca vão no cartão.
+1726|Ainda sem foco neste período, então o cartão convida você a começar a primeira sessão.
+1727|Sua semana está pronta para compartilhar
+1728|Compartilhar minha semana
+1729|{n} / {m} dias

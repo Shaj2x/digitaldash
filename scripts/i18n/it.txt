@@ -1673,3 +1673,20 @@
 1710|Mancano {n} min all’obiettivo di oggi
 1711|1 sessione
 1712|0 giorni
+1713|Pulito
+1714|La mia nota
+1715|Obiettivo raggiunto
+1716|Sessione
+1717|Giorni di fila
+1718|ore di concentrazione
+1719|minuti
+1720|Concentrato
+1721|La tua settimana inizia con una sessione
+1722|Premi Avvia sul timer e questa scheda si riempirà.
+1723|Aggiungi una breve nota
+1724|La tua nota
+1725|Di base solo le statistiche di concentrazione. Soldi, voti e nomi delle attività non compaiono mai.
+1726|Nessuna concentrazione in questo periodo: la scheda ti invita a iniziare la prima sessione.
+1727|La tua settimana è pronta da condividere
+1728|Condividi la mia settimana
+1729|{n} / {m} giorni

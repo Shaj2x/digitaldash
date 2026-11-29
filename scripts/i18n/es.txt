@@ -1673,3 +1673,20 @@
 1710|Faltan {n} min para la meta de hoy
 1711|1 sesión
 1712|0 días
+1713|Limpio
+1714|Mi nota
+1715|Meta diaria cumplida
+1716|Sesión
+1717|Días seguidos
+1718|horas de enfoque
+1719|minutos
+1720|Enfocado
+1721|Tu semana empieza con una sesión
+1722|Pulsa Iniciar en el temporizador y esta tarjeta se llenará.
+1723|Añade una nota corta
+1724|Tu nota
+1725|Por defecto solo se muestran datos de enfoque. El dinero, las notas y los nombres de tareas nunca aparecen.
+1726|Aún no hay enfoque en este periodo, así que la tarjeta te invita a empezar tu primera sesión.
+1727|Tu semana está lista para compartir
+1728|Compartir mi semana
+1729|{n} / {m} días

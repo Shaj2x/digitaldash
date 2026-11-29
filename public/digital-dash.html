@@ -1501,6 +1501,7 @@ html.lg .cal-list li{background:var(--glass-tint)}
 .rc-designs button,.rc-chip span{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s ease,background-color .15s ease,transform .12s ease}
 .rc-designs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rc-designs button:active,.rc-chip span:active{transform:scale(.96)}
+.rc-notein{display:flex;align-items:center;gap:8px;margin-top:10px}.rc-notein input{flex:1;min-width:0}.rc-nc{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .rc-show{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
 .rc-chips{display:flex;flex-wrap:wrap;gap:8px}
 .rc-chip{position:relative}
@@ -2862,7 +2863,9 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
           <div class="rc-grp"><span class="rc-lbl" id="rc-tl">Colours</span><div class="seg" id="rc-tone" role="group" aria-labelledby="rc-tl"><button type="button" data-t="theme" aria-pressed="true">My theme</button><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button><button type="button" data-t="bold" aria-pressed="false">Bold</button></div></div>
         </div>
         <div class="rc-grp" id="rc-photo" hidden><span class="rc-lbl">Photo</span><div class="rc-act"><button type="button" class="btn ghost small" data-rc="photo">Choose a photo</button><button type="button" class="btn ghost small" id="rc-photo-rm" hidden>Remove photo</button></div><input type="file" id="rc-file" accept="image/*" hidden><p class="hint">Your photo stays on this device.</p></div>
-        <fieldset class="rc-show"><legend class="rc-lbl">Show on the card</legend><div class="rc-chips" id="rc-opts"></div></fieldset>
+        <fieldset class="rc-show"><legend class="rc-lbl">Show on the card</legend><div class="rc-chips" id="rc-opts"></div>
+          <div class="rc-notein" id="rc-notein" hidden><label class="sr-only" for="rc-notetxt">Your note</label><input type="text" id="rc-notetxt" maxlength="60" placeholder="Add a short note" autocomplete="off"><span class="rc-nc" id="rc-nc" aria-hidden="true">0/60</span></div>
+          <p class="hint">Only focus stats show by default. Money, grades and task names never go on the card.</p></fieldset>
         <p class="sr-only" id="rc-alt" aria-live="polite"></p>
         <p class="hint" id="rc-note"></p>
         <div class="rc-ex" role="group" aria-label="Share or save">
@@ -4119,6 +4122,7 @@ function updTimer(){
 
 let lastSec=-1;
 function tick(force){
+  if(!tick._rc||Date.now()-tick._rc>60000){tick._rc=Date.now();rcSundayAsk();}
   if(tick._dk!==(tick._dk=dkey(new Date())))renderGoal(); /* midnight: a new day starts at 0 */
   const d=new Date(), s=d.getSeconds();
   if(s===lastSec&&!force)return; lastSec=s;
@@ -4588,6 +4592,12 @@ function renderGoal(){
   const st=b.querySelector(".gc-st");st.hidden=!s.cur;b.querySelector(".gc-sn").textContent=`${s.cur}-day streak`;
   if($("#goal-d")&&$("#goal-d").open)renderGoalDlg();
 }
+/* Sunday from 6 PM: once per week, if there was focus, offer the week card */
+function rcSundayAsk(){
+  const n=new Date();if(n.getDay()!==0||n.getHours()<18||document.hidden||document.querySelector("dialog[open]")||document.body.classList.contains("zen"))return;
+  const wk=dkey(weekStart(n));if(S.settings.rcAsked===wk||weekStats(weekStart(n)).focusMin<1)return;
+  S.settings.rcAsked=wk;save();toast("Your week is ready to share",{label:"Share",run:()=>{show("calendar");setCalMode("week");recapOpen("week");}});
+}
 function goalOpen(){renderGoalDlg();const d=$("#goal-d");if(!d.open){try{d.showModal();}catch(e){d.setAttribute("open","");}}}
 let gdCustom=false;
 function renderGoalDlg(){
@@ -4684,7 +4694,7 @@ function renderWeek(){
       <button class="icon-btn" data-wk="-1" aria-label="Previous week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>
       <h2>${isThis?"This week":"Week of "+wkStart.toLocaleDateString(undefined,{month:"short",day:"numeric"})}<small>${range}</small></h2>
       <button class="btn ghost small" data-wk="0"${isThis?" hidden":""}>This week</button>
-      <button class="btn small wk-recap" type="button" data-recap aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share recap</button>
+      <button class="btn small wk-recap" type="button" data-recap aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share my week</button>
       <button class="icon-btn" data-wk="1" aria-label="Next week"${isThis?" disabled":""}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
     <div class="wk-kpis">
@@ -4780,8 +4790,8 @@ $("#week").addEventListener("click",e=>{if(e.target.closest("[data-recap]")){rec
    and fonts: focus time with a per-day (or per-week) bar chart, then tasks finished, best day, top
    course, streak and workouts, each of which can be left off. Made on the device; Share uses the Web
    Share API with the PNG when the browser can, otherwise it downloads. */
-const RC={per:"week",design:"poster",size:"story",tone:"theme",photo:null,hide:new Set((()=>{try{return JSON.parse(localStorage.getItem("digitaldash.rchide")||"[]");}catch(e){return [];}})())};
-try{const p=JSON.parse(localStorage.getItem("digitaldash.rcpref")||"null");if(p){if(["poster","rings","receipt","grid","photo"].includes(p.design))RC.design=p.design;if(p.size in {story:1,post:1,square:1})RC.size=p.size;if(["theme","light","dark","bold"].includes(p.tone))RC.tone=p.tone;}}catch(e){}
+const RC={per:"week",design:"clean",size:"story",tone:"theme",photo:null,bg:null,note:(()=>{try{return (localStorage.getItem("digitaldash.rcnote")||"").slice(0,60);}catch(e){return "";}})(),hide:new Set((()=>{try{const v=localStorage.getItem("digitaldash.rchide");return v==null?["note"]:JSON.parse(v);}catch(e){return ["note"];}})())};
+try{const p=JSON.parse(localStorage.getItem("digitaldash.rcpref")||"null");if(p){if(["clean","clock","note","poster","rings","receipt","grid","photo"].includes(p.design))RC.design=p.design;if(p.size in {story:1,post:1,square:1})RC.size=p.size;if(["theme","light","dark","bold"].includes(p.tone))RC.tone=p.tone;}}catch(e){}
 const rcA=(h,a)=>{h=String(h).replace("#","");if(h.length===3)h=h.split("").map(ch=>ch+ch).join("");const n=parseInt(h.slice(0,6),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
 function rcRange(per){const now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   if(per==="week")return {a:weekStart(d0),b:addDays(weekStart(d0),7),title:T_("My week"),bucket:"day"};
@@ -4805,23 +4815,24 @@ function rcStats(per){
     bars.push({v:d<end?dayFocusMin(k):0,l:wk?d.toLocaleDateString(undefined,{weekday:"narrow"}):[1,8,15,22,29].includes(d.getDate())?String(d.getDate()):"",now:k===dkey(today)});}}
   else{for(let d=new Date(R.a);d<R.b;d=addDays(d,7)){let v=0;for(let i=0;i<7;i++){const x=addDays(d,i);if(x<end&&x<R.b)v+=dayFocusMin(dkey(x));}bars.push({v,l:d.getDate()<=7?d.toLocaleDateString(undefined,{month:"short"}):"",now:today>=d&&today<addDays(d,7)});}}
   const last=addDays(R.b,-1),range=`${R.a.toLocaleDateString(undefined,{month:"short",day:"numeric"})} – ${last.toLocaleDateString(undefined,R.a.getMonth()===last.getMonth()?{day:"numeric"}:{month:"short",day:"numeric"})}, ${last.getFullYear()}`;
-  return {R,range,focusMin,sessions,done,bestDay:bi>=0?days[bi]:null,bestMin:bm,streak:best,top:top?{name:top[0],min:top[1]/60}:null,workouts:wk,bars};
+  const lastDay=addDays(end,-1),gs=streakInfo(lastDay<R.a?R.a:lastDay),goalDays=keys.filter(dayMet).length,nDays=Math.round((R.b-R.a)/864e5);
+  return {R,range,focusMin,sessions,done,bestDay:bi>=0?days[bi]:null,bestMin:bm,streak:gs.cur,goalDays,nDays,top:top?{name:top[0],min:top[1]/60}:null,workouts:wk,bars};
 }
 /* language picker (Themes > More settings > Look); public/i18n/i18n.js does the translating */
 {const ls=$("#lang-sel"),I=window.DDI18N;if(ls&&I){ls.innerHTML=I.langs.map(([k,n])=>`<option value="${k}"${k===I.lang?" selected":""} translate="no">${n}</option>`).join("");ls.addEventListener("change",()=>I.set(ls.value));}else if(ls)ls.closest(".field").hidden=true;}
 const T_=s=>window.DDI18N?window.DDI18N.t(s):s;
-const RC_ITEMS=[["tasks","Tasks finished"],["best","Best day"],["course","Top course"],["streak","Streak"],["gym","Workouts"]];
+const RC_ITEMS=[["tasks","Tasks finished"],["streak","Streak"],["best","Best day"],["goal","Daily goal"],["course","Top course"],["gym","Workouts"],["note","My note"]];
 function rcTiles(st){
   const t=[];
   if(!RC.hide.has("tasks"))t.push([T_("Tasks finished"),String(st.done)]);
   if(!RC.hide.has("best")&&st.bestDay)t.push([T_("Best day"),st.bestDay.toLocaleDateString(undefined,{weekday:st.R.bucket==="day"&&st.R.b-st.R.a<=7*864e5+36e5?"long":"short",...(st.R.b-st.R.a>7*864e5+36e5?{month:"short",day:"numeric"}:{})}),T_(fmtMins(st.bestMin)+" focused")]);
   if(!RC.hide.has("course")&&st.top)t.push([T_("Top course"),st.top.name,fmtMins(st.top.min)]);
-  if(!RC.hide.has("streak"))t.push([T_("Longest streak"),T_(`${st.streak} day${st.streak===1?"":"s"}`),T_("in a row")]);
+  if(!RC.hide.has("streak"))t.push([T_("Goal streak"),T_(`${st.streak} day${st.streak===1?"":"s"}`),T_("in a row")]);
   if(!RC.hide.has("gym")&&st.workouts)t.push([T_("Workouts"),String(st.workouts)]);
   return t.slice(0,4);
 }
 /* designs, sizes and colour sets for the recap studio */
-const RC_DESIGNS=[["poster","Poster"],["rings","Rings"],["receipt","Receipt"],["grid","Calendar"],["photo","Photo"]];
+const RC_DESIGNS=[["clean","Clean"],["clock","Clock"],["note","Sticky note"],["poster","Poster"],["rings","Rings"],["receipt","Receipt"],["grid","Calendar"],["photo","Photo"]];
 const RC_SIZES={story:[1080,1920],post:[1080,1350],square:[1080,1080]};
 const RC_PREV=720; /* preview canvases are drawn at this width; exports at 1080 */
 let rcMark=null,rcNoise=null;
@@ -4849,8 +4860,152 @@ function rcFonts(){
   })();
   return rcFontsP;
 }
+/* ---------- week cards: Clean, Clock and Sticky note ----------
+   Drawn over a still of the user's own background (live scene, photo, gradient or colour) when the colours are
+   "My theme". A soft panel sits behind the text and gets stronger until the text passes 4.5:1 against what's
+   underneath. Card text goes through T_, so it follows the app language. No names, no money, no task titles. */
+const RC_NEW=["clean","clock","note"];
+function rcGradPaint(x,css,W,H){
+  const split=v=>{const o=[];let d=0,c="";for(const ch of v){if(ch==="(")d++;if(ch===")")d--;if(ch===","&&!d){o.push(c.trim());c="";}else c+=ch;}if(c.trim())o.push(c.trim());return o;};
+  const stops=(g,parts)=>{const st=parts.map(q=>{const m=/^(\S+)(?:\s+([\d.]+)%?)?$/.exec(q.trim());return {c:m?m[1]:q.trim(),p:m&&m[2]!=null?parseFloat(m[2])/100:null};});
+    if(st[0].p==null)st[0].p=0;if(st[st.length-1].p==null)st[st.length-1].p=1;
+    for(let i=1;i<st.length;i++)if(st[i].p==null){let j=i;while(st[j].p==null)j++;for(let k=i;k<j;k++)st[k].p=st[i-1].p+(st[j].p-st[i-1].p)*(k-i+1)/(j-i+1);i=j;}
+    st.forEach((q,i)=>{let c=q.c;if(c==="transparent"){const nb=(st[i-1]&&st[i-1].c!=="transparent"&&st[i-1].c)||(st[i+1]&&st[i+1].c)||"#000000";c=rcA(nb,0);}g.addColorStop(Math.min(1,Math.max(0,q.p)),c);});};
+  const layers=split(css);let base=layers[layers.length-1];if(/gradient/.test(base))base="#000000";else layers.pop();
+  x.fillStyle=base;x.fillRect(0,0,W,H);
+  for(let i=layers.length-1;i>=0;i--){const m=/^(linear|radial)-gradient\(([\s\S]*)\)$/.exec(layers[i]);if(!m)continue;const parts=split(m[2]);
+    if(m[1]==="linear"){let a=180;if(/deg$/.test(parts[0]))a=parseFloat(parts.shift());const r=a*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),len=Math.abs(W*dx)+Math.abs(H*dy);
+      const g=x.createLinearGradient(W/2-dx*len/2,H/2-dy*len/2,W/2+dx*len/2,H/2+dy*len/2);stops(g,parts);x.fillStyle=g;x.fillRect(0,0,W,H);}
+    else{let px=.5,py=.5;if(/^at /.test(parts[0])){const q=parts.shift().slice(3).trim().split(/\s+/).map(v=>parseFloat(v)/100);px=q[0];py=q[1];}
+      const cx=px*W,cy=py*H,rx=Math.max(cx,W-cx)*Math.SQRT2,ry=Math.max(cy,H-cy)*Math.SQRT2;
+      x.save();x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,0,0,0,rx);stops(g,parts);x.fillStyle=g;x.fillRect(-W*3,-H*6,W*6,H*12);x.restore();}}
+}
+/* a 1080×1920 still of the user's background, taken when the card studio opens */
+async function rcBgSnap(){
+  const b=S.settings.bg,W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d"),th=currentColors();
+  const cover=(src,sw,sh)=>{if(!sw||!sh)return;const k=Math.max(W/sw,H/sh),w=sw*k,h=sh*k;x.imageSmoothingQuality="high";x.drawImage(src,(W-w)/2,(H-h)/2,w,h);};
+  x.fillStyle=isHex(th.bg)?th.bg:"#141220";x.fillRect(0,0,W,H);let kind="none";
+  try{
+    if(b.type==="color"&&isHex(b.color)){x.fillStyle=b.color;x.fillRect(0,0,W,H);kind="color";}
+    else if(b.type==="gradient"){rcGradPaint(x,GRADS[b.grad]||GRADS[0],W,H);kind="gradient";}
+    else if(b.type==="image"){const src=resolveImg(b.image);if(src){const im=await new Promise(res=>{const i=new Image();if(/^https?:/.test(src)&&!src.startsWith(location.origin))i.crossOrigin="anonymous";i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});
+      if(im){cover(im,im.naturalWidth,im.naturalHeight);kind="image";}}}
+    else if(b.type==="live"){const sc=liveScene();
+      if(sc.kind==="silk"){if(SK.gl&&SK.cv){silkDraw(performance.now());cover(SK.cv,SK.cv.width,SK.cv.height);kind="live";}else{x.fillStyle=sc.base;x.fillRect(0,0,W,H);kind="color";}}
+      else if(LV.cv&&LV.cv.width>16){cover(LV.cv,LV.cv.width,LV.cv.height);kind="live";}else{x.fillStyle=sc.base;x.fillRect(0,0,W,H);kind="color";}}
+  }catch(e){}
+  if(kind!=="none"&&b.dim){x.fillStyle=rcA(isHex(th.bg)?th.bg:"#000000",Math.min(.9,b.dim/100));x.fillRect(0,0,W,H);}
+  try{x.getImageData(0,0,1,1);}catch(e){x.fillStyle=isHex(th.bg)?th.bg:"#141220";x.fillRect(0,0,W,H);kind="none";} /* a photo another site won't share */
+  return {c,kind};
+}
+const rcRgb=h=>{h=String(h).replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h.slice(0,6),16);return [n>>16&255,n>>8&255,n&255];};
+const rcLumRgb=a=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);};return .2126*f(a[0])+.7152*f(a[1])+.0722*f(a[2]);};
+const rcCR=(a,b)=>{const l1=rcLumRgb(a),l2=rcLumRgb(b);return (Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05);};
+/* how strong the panel behind the text must be: sample what's under it, then raise the dim until ink passes 4.5:1 */
+function rcScrimAlpha(x,X,Y,w,h,bgHex,inkHex,mutedHex){
+  let mean=rcRgb(bgHex),sd=0;
+  try{const t=x.getTransform(),k=t.a||1,cw=x.canvas.width,ch=x.canvas.height,sx=Math.max(0,Math.round(X*k)),sy=Math.max(0,Math.round(Y*k)),sw=Math.min(cw-sx,Math.round(w*k)),sh=Math.min(ch-sy,Math.round(h*k));
+    if(sw>4&&sh>4){const d=x.getImageData(sx,sy,sw,sh).data,step=Math.max(4,Math.floor(d.length/4/900))*4;let n=0,r=0,g=0,b=0,L=[];
+      for(let i=0;i<d.length;i+=step){r+=d[i];g+=d[i+1];b+=d[i+2];L.push(rcLumRgb([d[i],d[i+1],d[i+2]]));n++;}
+      mean=[r/n,g/n,b/n];const m=L.reduce((a,v)=>a+v,0)/n;sd=Math.sqrt(L.reduce((a,v)=>a+(v-m)*(v-m),0)/n);}}catch(e){}
+  const bg=rcRgb(bgHex),ink=rcRgb(inkHex),mu=rcRgb(mutedHex||inkHex);
+  let a=Math.min(.86,.42+sd*2.2);
+  const ok=a=>{const c=mean.map((v,i)=>v*(1-a)+bg[i]*a);return rcCR(ink,c)>=4.5&&rcCR(mu,c)>=3.2;};
+  while(a<.94&&!ok(a))a+=.04;return a;
+}
+function rcPaintNew(x,design,W,H,ctx){
+  const {st,P,F,mark}=ctx,bgs=ctx.bg,empty=st.focusMin<1,story=H>=1700,sq=H<=1100,note=design==="note",clock=design==="clock";
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);};
+  const sp=px=>{x.letterSpacing=px+"px";};
+  const txt=(t,X,Y,font,col,align="left",ls=0)=>{x.font=font;x.fillStyle=col;x.textAlign=align;sp(ls);x.fillText(t,X,Y);sp(0);x.textAlign="left";};
+  const fit=(t,font,size,max,min=18)=>{let z=size;do{x.font=font.replace("$",z);if(x.measureText(t).width<=max)break;z-=3;}while(z>min);return z;};
+  const glow=(cx,cy,r,col,a)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,rcA(col,a));g.addColorStop(1,rcA(col,0));x.fillStyle=g;x.fillRect(0,0,W,H);};
+  const tint=col=>{if(!mark)return null;const o=document.createElement("canvas");o.width=128;o.height=109;const ox=o.getContext("2d");ox.drawImage(mark,0,0,128,109);ox.globalCompositeOperation="source-in";ox.fillStyle=col;ox.fillRect(0,0,128,109);return o;};
+  /* 1 background: the user's own, or the chosen colour set */
+  if(RC.tone==="theme"&&bgs&&bgs.kind!=="none"){const k=Math.max(W/1080,H/1920),w=1080*k,h=1920*k;x.drawImage(bgs.c,(W-w)/2,(H-h)/2,w,h);}
+  else{x.fillStyle=P.bg;x.fillRect(0,0,W,H);glow(W*.15,H*.1,W*.95,P.accent,.26);glow(W*.95,H*.9,W*.85,P.accent,.14);}
+  /* 2 the panel (or the paper) */
+  const M=56,top=story?210:M,bot=story?250:118,PX=M,PY=top,PW=W-M*2,PH=H-top-bot;
+  const paper=note?(()=>{const c=rcRgb(P.accent),w=[255,250,242],m=c.map((v,i)=>Math.round(v*.42+w[i]*.58));return "#"+m.map(v=>v.toString(16).padStart(2,"0")).join("");})():null;
+  const bgHex=isHex(P.bg)?P.bg:"#141220",ink=note?"#221d17":P.ink,muted=note?"rgba(34,29,23,.62)":P.muted,
+    acc=note?"#221d17":(isHex(P.accent)&&isHex(P.ink)&&rcCR(rcRgb(P.accent),rcRgb(bgHex))<3?P.ink:P.accent); /* big text needs 3:1 */
+  if(note){x.save();x.translate(W/2,PY+PH/2);x.rotate(-.018);x.shadowColor="rgba(0,0,0,.32)";x.shadowBlur=60;x.shadowOffsetY=24;rr(-PW/2,-PH/2,PW,PH,18);x.fillStyle=paper;x.fill();x.shadowColor="transparent";
+    const g=x.createLinearGradient(0,-PH/2,0,PH/2);g.addColorStop(0,"rgba(255,255,255,.28)");g.addColorStop(1,"rgba(0,0,0,.05)");x.fillStyle=g;rr(-PW/2,-PH/2,PW,PH,18);x.fill();
+    x.rotate(-.03);x.fillStyle="rgba(255,255,255,.55)";x.shadowColor="rgba(0,0,0,.12)";x.shadowBlur=6;x.fillRect(-90,-PH/2-26,180,52);x.restore();}
+  else{const a=rcScrimAlpha(x,PX,PY,PW,PH,bgHex,isHex(P.ink)?P.ink:"#ffffff",isHex(P.muted)?P.muted:null);
+    x.save();x.shadowColor="rgba(0,0,0,.28)";x.shadowBlur=60;x.shadowOffsetY=20;rr(PX,PY,PW,PH,44);x.fillStyle=rcA(bgHex,a);x.fill();x.restore();
+    rr(PX+.5,PY+.5,PW-1,PH-1,44);x.strokeStyle=rcA(isHex(P.ink)?P.ink:"#ffffff",.12);x.lineWidth=2;x.stroke();}
+  /* 3 content, laid out at scale z so it fits the panel */
+  const IX=PX+(note?70:64),IW=PW-(note?140:128);
+  const lines=[];
+  if(!empty){
+    if(!RC.hide.has("best")&&st.bestDay)lines.push(["star",T_("Best day"),`${st.bestDay.toLocaleDateString(undefined,{weekday:"long"})} · ${fmtMins(st.bestMin)}`]);
+    if(!RC.hide.has("goal"))lines.push(["goal",T_("Daily goal hit"),T_(`${st.goalDays} / ${st.nDays} days`)]);
+    if(!RC.hide.has("course")&&st.top)lines.push(["book",T_("Top course"),`${st.top.name} · ${fmtMins(st.top.min)}`]);
+    if(!RC.hide.has("gym")&&st.workouts)lines.push(["gym",T_("Workouts"),String(st.workouts)]);}
+  const noteTxt=!RC.hide.has("note")&&RC.note?RC.note.trim().slice(0,60):"";
+  const stats=[];if(!empty){stats.push([String(st.sessions),T_(st.sessions===1?"Session":"Sessions")]);if(!RC.hide.has("tasks"))stats.push([String(st.done),T_("Tasks done")]);if(!RC.hide.has("streak"))stats.push([String(st.streak),T_("Day streak"),"flame"]);}
+  const tagT=(()=>{const a=st.R.a;if(st.R.bucket==="week")return st.R.title.replace(/^my\s+/i,"").toUpperCase();if(st.R.b-st.R.a>8*864e5)return a.toLocaleDateString(undefined,{month:"long"}).toUpperCase();
+    const d=new Date(Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()+3-((a.getDay()+6)%7))),w1=new Date(Date.UTC(d.getUTCFullYear(),0,4));return `${T_("Week").toUpperCase()} ${1+Math.round(((d-w1)/864e5-3+((w1.getUTCDay()+6)%7))/7)}`;})();
+  const hm=Math.round(st.focusMin),hh=Math.floor(hm/60),mm=hm%60;
+  const flame=(X,Y,z,col)=>{const p=new Path2D("M12.6 2.2c.6 3-1.6 4.6-1.6 7 0 1.2.8 2.1 1.9 2.1 1.3 0 2-1.1 1.8-2.6 2.6 1.6 4.3 4.3 4.3 7.2a6.9 6.9 0 0 1-13.9.1c0-5.4 5.8-7.6 7.5-13.8z");x.save();x.translate(X,Y);x.scale(z/24,z/24);x.fillStyle=col;x.fill(p);x.restore();};
+  const icon=(k,X,Y,z,col)=>{x.save();x.strokeStyle=col;x.fillStyle=col;x.lineWidth=z*.11;x.lineCap="round";x.lineJoin="round";const c=z/2;
+    if(k==="star"){x.beginPath();for(let i=0;i<10;i++){const r=i%2?z*.22:z*.5,a=-Math.PI/2+i*Math.PI/5;x.lineTo(X+c+Math.cos(a)*r,Y+c+Math.sin(a)*r);}x.closePath();x.fill();}
+    else if(k==="goal"){x.beginPath();x.arc(X+c,Y+c,z*.44,0,7);x.stroke();x.beginPath();x.arc(X+c,Y+c,z*.22,0,7);x.stroke();x.beginPath();x.arc(X+c,Y+c,z*.06,0,7);x.fill();}
+    else if(k==="book"){x.strokeRect(X+z*.12,Y+z*.12,z*.76,z*.76);x.beginPath();x.moveTo(X+c,Y+z*.12);x.lineTo(X+c,Y+z*.88);x.stroke();}
+    else{x.beginPath();x.moveTo(X+z*.1,Y+c);x.lineTo(X+z*.9,Y+c);x.moveTo(X+z*.22,Y+z*.3);x.lineTo(X+z*.22,Y+z*.7);x.moveTo(X+z*.78,Y+z*.3);x.lineTo(X+z*.78,Y+z*.7);x.stroke();}x.restore();};
+  const card=currentColors(),tileBg=RC.tone==="theme"&&isHex(card.card)?card.card:rcA(isHex(P.ink)?P.ink:"#ffffff",.1),tileInk=RC.tone==="theme"&&isHex(card.cardInk)?card.cardInk:P.ink;
+  const blocks=z=>{const B=[],g=v=>v*z;
+    B.push({h:g(56),d:y=>{const m=tint(ink);if(m)x.drawImage(m,IX,y,g(56),g(48));txt("DIGITAL DASH",IX+g(70),y+g(38),`800 ${g(30)}px ${F.disp}`,ink,"left",g(6));
+      x.font=`700 ${g(22)}px ${F.body}`;sp(g(4));const tw=x.measureText(tagT).width+g(40);sp(0);rr(IX+IW-tw,y,tw,g(48),g(24));x.strokeStyle=note?"rgba(34,29,23,.35)":rcA(isHex(ink)?ink:"#ffffff",.35);x.lineWidth=2;x.stroke();txt(tagT,IX+IW-tw/2,y+g(32),`700 ${g(22)}px ${F.body}`,ink,"center",g(4));}});
+    B.push({gap:g(story?60:40)});
+    const title=st.R.title.toUpperCase();const ts=fit(title,`900 $px ${F.disp}`,g(sq?120:150),IW);
+    B.push({h:ts*.82+g(54),d:y=>{txt(title,IX-2,y+ts*.8,`900 ${ts}px ${F.disp}`,ink);txt(st.range,IX,y+ts*.8+g(48),`500 ${g(30)}px ${F.body}`,muted);}});
+    B.push({gap:g(story?56:36)});
+    if(empty){const a1=T_("Your week starts with one session"),b2=T_("Press Start on the focus timer and this card fills in."),z1=g(sq?84:104);x.font=`800 ${z1}px ${F.disp}`;
+      const out=[];let ln="";a1.split(" ").forEach(w=>{const t=ln?ln+" "+w:w;if(x.measureText(t).width>IW&&ln){out.push(ln);ln=w;}else ln=t;});out.push(ln);const L=out.slice(0,4);
+      x.font=`500 ${g(32)}px ${F.body}`;const sub=[];ln="";b2.split(" ").forEach(w=>{const t=ln?ln+" "+w:w;if(x.measureText(t).width>IW&&ln){sub.push(ln);ln=w;}else ln=t;});sub.push(ln);
+      B.push({h:L.length*z1*.95+g(30)+sub.length*g(44),d:y=>{L.forEach((l,i)=>txt(l,IX,y+z1*.85+i*z1*.95,`800 ${z1}px ${F.disp}`,i===L.length-1?acc:ink));
+        sub.forEach((l,i)=>txt(l,IX,y+L.length*z1*.95+g(40)+i*g(44),`500 ${g(32)}px ${F.body}`,muted));}});}
+    else if(clock){const dg=String(hh).padStart(2,"0").split(""),mg=String(mm).padStart(2,"0").split(""),n=dg.length+2,colon=g(40),tw=(IW-colon-g(14)*(n-2))/n,th=Math.min(tw*1.42,g(story?300:230));
+      B.push({h:th+g(58),d:y=>{let X=IX;const tile=(ch)=>{rr(X,y,tw,th,g(22));x.fillStyle=tileBg;x.fill();x.save();rr(X,y,tw,th,g(22));x.clip();x.fillStyle="rgba(0,0,0,.14)";x.fillRect(X,y+th/2,tw,th/2);x.restore();
+          const fs=fit(ch,`700 $px ${F.clock}`,th*.86,tw*.86);x.font=`700 ${fs}px ${F.clock}`;x.textBaseline="middle";txt(ch,X+tw/2,y+th/2+fs*.04,`700 ${fs}px ${F.clock}`,tileInk,"center");x.textBaseline="alphabetic";
+          x.fillStyle="rgba(0,0,0,.35)";x.fillRect(X,y+th/2-1,tw,2);X+=tw+g(14);};
+        dg.forEach(tile);X-=g(14);x.fillStyle=ink;[.36,.64].forEach(f=>{x.beginPath();x.arc(X+colon/2,y+th*f,g(9),0,7);x.fill();});X+=colon;mg.forEach(tile);
+        txt(T_("hours focused").toUpperCase(),IX,y+th+g(46),`700 ${g(24)}px ${F.body}`,muted,"left",g(4));txt(T_("minutes").toUpperCase(),IX+IW,y+th+g(46),`700 ${g(24)}px ${F.body}`,muted,"right",g(4));}});}
+    else{const big=fmtMins(st.focusMin),bz=fit(big,`700 $px ${F.clock}`,g(story?250:200),IW);
+      B.push({h:g(40)+bz*.86,d:y=>{txt(T_("Focused").toUpperCase(),IX,y+g(28),`700 ${g(26)}px ${F.body}`,muted,"left",g(5));txt(big,IX-4,y+g(40)+bz*.8,`700 ${bz}px ${F.clock}`,note?ink:acc);}});}
+    if(stats.length){B.push({gap:g(story?50:34)});const cw=(IW-g(16)*(stats.length-1))/stats.length;
+      B.push({h:g(150),d:y=>{stats.forEach((s2,i)=>{const X=IX+i*(cw+g(16));rr(X,y,cw,g(150),g(28));x.fillStyle=note?"rgba(34,29,23,.07)":rcA(isHex(ink)?ink:"#ffffff",.07);x.fill();
+        let vx=X+g(26);if(s2[2]==="flame"){flame(vx,y+g(26),g(44),"#ff8a2a");vx+=g(52);}const vz=fit(s2[0],`800 $px ${F.disp}`,g(76),cw-(vx-X)-g(20));txt(s2[0],vx,y+g(84),`800 ${vz}px ${F.disp}`,ink);
+        txt(s2[1],X+g(26),y+g(124),`600 ${g(24)}px ${F.body}`,muted);});}});}
+    if(st.bars.length){B.push({gap:g(story?56:36)});const bh=g(story?250:sq?150:190);
+      B.push({h:bh,d:y=>{const n=st.bars.length,lab=n<=10,gp=n>10?g(6):g(18),bw=(IW-gp*(n-1))/n,ch=bh-(lab?g(44):0),max=Math.max(1,...st.bars.map(b=>b.v)),mi=st.bars.findIndex(b=>b.v===max&&max>0);
+        st.bars.forEach((b,i)=>{const bx=IX+i*(bw+gp),h2=b.v?Math.max(g(10),ch*b.v/max):g(6),by=y+ch-h2;rr(bx,by,bw,h2,Math.min(g(14),bw/2));
+          x.fillStyle=b.v?(b.now?ink:acc):(note?"rgba(34,29,23,.14)":rcA(isHex(ink)?ink:"#ffffff",.14));x.fill();
+          if(lab&&b.l)txt(b.l,bx+bw/2,y+bh-g(6),`700 ${g(26)}px ${F.body}`,b.now?ink:muted,"center");
+          if(i===mi&&lab)txt(fmtMins(b.v),bx+bw/2,by-g(14),`700 ${g(24)}px ${F.body}`,ink,"center");});}});}
+    if(lines.length){B.push({gap:g(story?48:30)});
+      lines.forEach((l,i)=>{B.push({h:g(64),d:y=>{icon(l[0],IX,y+g(12),g(36),acc);txt(l[1],IX+g(56),y+g(42),`600 ${g(28)}px ${F.body}`,muted);const vz=fit(l[2],`700 $px ${F.body}`,g(30),IW-g(320));txt(l[2],IX+IW,y+g(42),`700 ${vz}px ${F.body}`,ink,"right");
+        if(i<lines.length-1){x.fillStyle=note?"rgba(34,29,23,.12)":rcA(isHex(ink)?ink:"#ffffff",.1);x.fillRect(IX,y+g(63),IW,2);}}});});}
+    if(noteTxt){B.push({gap:g(story?44:28)});const nz=fit(`“${noteTxt}”`,`italic 600 $px ${F.body}`,g(38),IW);B.push({h:nz*1.3,d:y=>txt(`“${noteTxt}”`,IX,y+nz,`italic 600 ${nz}px ${F.body}`,ink)});}
+    return B;};
+  const tot=B=>B.reduce((a,b)=>a+(b.h||0)+(b.gap||0),0),avail=PH-(note?120:110);
+  let z=1,B=blocks(1);if(tot(B)>avail){z=Math.max(.55,avail/tot(B));B=blocks(z);}
+  let y=PY+(note?60:55)+Math.max(0,(avail-tot(B))*.38);
+  if(note){x.save();x.translate(W/2,PY+PH/2);x.rotate(-.018);x.translate(-W/2,-(PY+PH/2));}
+  B.forEach(b=>{if(b.gap)y+=b.gap;else{b.d(y);y+=b.h;}});
+  if(note)x.restore();
+  /* 4 the site mark, small, in the bottom corner */
+  const host="digitaldashdaily.com",fz=story?30:26;x.font=`800 ${fz}px ${F.disp}`;sp(3);const hw=x.measureText(host.toUpperCase()).width;sp(0);
+  const pw=hw+(mark?92:48),ph=fz+30,px=W-M-pw,py=H-(story?150:M+8)-ph;
+  rr(px,py,pw,ph,ph/2);x.fillStyle=rcA(bgHex,.72);x.fill();
+  const mk=tint(isHex(P.ink)?P.ink:"#ffffff");if(mk)x.drawImage(mk,px+20,py+(ph-fz*1.05)/2,fz*1.2,fz*1.03);
+  txt(host.toUpperCase(),px+pw-24,py+ph/2+fz*.36,`800 ${fz}px ${F.disp}`,isHex(P.ink)?P.ink:"#ffffff","right",3);
+}
 /* draws one design into ctx in 1080-wide units; W×H is the card size */
 function rcPaint(x,design,W,H,ctx){
+  if(RC_NEW.includes(design)||(ctx.st.focusMin<1&&design!=="sticker"&&design!=="photo")){rcPaintNew(x,RC_NEW.includes(design)?design:"clean",W,H,ctx);return;}
   const {st,P,F,mark}=ctx,tiles=rcTiles(st),fm=fmtMins(st.focusMin),tall=H>=1700,sq=H<=1100,pad=80;
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h);};
   const fit=(t,font,size,max,min=20)=>{let s=size;do{x.font=font.replace("$",s);if(x.measureText(t).width<=max)break;s-=4;}while(s>min);return s;};
@@ -4995,14 +5150,15 @@ function rcPaint(x,design,W,H,ctx){
     if(!stk){footer("rgba(255,255,255,.82)");grain(.04);}
   }
 }
-async function rcContext(){const [F,mark]=await Promise.all([rcFonts(),rcMarkImg()]);return {st:rcStats(RC.per),P:rcPalette(),F,mark};}
+async function rcClockFont(){const cf=CLF.find(f=>f[0]===S.settings.clockFont)||CLF[0];try{loadFonts([cf[4]]);await (fontCss.get(cf[4])||Promise.resolve());await document.fonts.load(`700 120px "${cf[2]}"`);}catch(e){}return `"${cf[2]}",${cf[3]}`;}
+async function rcContext(){if(!RC.bg)RC.bg=await rcBgSnap();const [F,mark,clockF]=await Promise.all([rcFonts(),rcMarkImg(),rcClockFont()]);return {st:rcStats(RC.per),P:rcPalette(),F:Object.assign({},F,{clock:clockF}),mark,bg:RC.bg};}
 async function rcDraw(){
   const ctx=await rcContext(),[W,H]=RC_SIZES[RC.size],k=RC_PREV/W;RC.ctx=ctx;
   $$("#rc-track canvas").forEach(cv=>{cv.width=RC_PREV;cv.height=Math.round(H*k);const x=cv.getContext("2d");x.setTransform(k,0,0,k,0,0);rcPaint(x,cv.dataset.d,W,H,ctx);});
   $("#rc-stage").style.aspectRatio=`${W} / ${H}`;
   const st=ctx.st,tiles=rcTiles(st),alt=`${st.R.title}, ${st.range}: ${fmtMins(st.focusMin)} focused across ${st.sessions} sessions. `+tiles.map(t=>`${t[0]}: ${t[1]}${t[2]?" ("+t[2]+")":""}`).join(". ");
   $$("#rc-track canvas").forEach(cv=>cv.setAttribute("aria-label",`${RC_DESIGNS.find(d=>d[0]===cv.dataset.d)[1]} recap. ${alt}`));$("#rc-alt").textContent=alt;
-  $("#rc-note").textContent=st.focusMin<1&&!st.done?"Not much here yet. Finish a focus session or tick off a task and it shows up on your card.":"";
+  $("#rc-note").textContent=st.focusMin<1?"No focus yet for this period, so the card invites you to start your first session.":"";
   $("#rc-photo").hidden=RC.design!=="photo";$("#rc-photo-rm").hidden=!RC.photo;
 }
 /* full-size image for export */
@@ -5021,7 +5177,7 @@ function rcGo(i,instant){
 }
 const rcIdx=()=>Math.max(0,RC_DESIGNS.findIndex(d=>d[0]===RC.design));
 function recapOpen(per){
-  RC.per=per||"week";$$("#rc-per button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===RC.per));
+  RC.per=per||"week";RC.bg=null;$("#rc-notein").hidden=RC.hide.has("note");$("#rc-notetxt").value=RC.note;$("#rc-nc").textContent=`${RC.note.length}/60`;$$("#rc-per button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===RC.per));
   $$("#rc-size button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===RC.size));$$("#rc-tone button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===RC.tone));
   $("#rc-opts").innerHTML=RC_ITEMS.map(([k,l])=>`<label class="rc-chip"><input type="checkbox" data-rco="${k}"${RC.hide.has(k)?"":" checked"}><span>${l}</span></label>`).join("");
   if(!$("#rc-track").children.length){$("#rc-track").innerHTML=RC_DESIGNS.map(([k])=>`<canvas data-d="${k}" role="img"></canvas>`).join("");
@@ -5035,7 +5191,8 @@ $("#rc-size").addEventListener("click",e=>{const b=e.target.closest("button[data
 $("#rc-tone").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;RC.tone=b.dataset.t;$$("#rc-tone button").forEach(x=>x.setAttribute("aria-pressed",x===b));rcSavePref();rcDraw();});
 $("#rc-designs").addEventListener("click",e=>{const b=e.target.closest("button[data-di]");if(b)rcGo(+b.dataset.di);});
 $("#rc-designs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;e.preventDefault();rcGo(rcIdx()+(e.key==="ArrowRight"?1:-1));$$("#rc-designs button")[rcIdx()].focus();});
-$("#rc-opts").addEventListener("change",e=>{const k=e.target.dataset.rco;if(!k)return;e.target.checked?RC.hide.delete(k):RC.hide.add(k);try{localStorage.setItem("digitaldash.rchide",JSON.stringify([...RC.hide]));}catch(err){}rcDraw();});
+$("#rc-notetxt").addEventListener("input",e=>{RC.note=e.target.value.slice(0,60);$("#rc-nc").textContent=`${RC.note.length}/60`;try{localStorage.setItem("digitaldash.rcnote",RC.note);}catch(err){}clearTimeout(RC.nt);RC.nt=setTimeout(rcDraw,250);});
+$("#rc-opts").addEventListener("change",e=>{const k=e.target.dataset.rco;if(!k)return;e.target.checked?RC.hide.delete(k):RC.hide.add(k);if(k==="note"){$("#rc-notein").hidden=!e.target.checked;if(e.target.checked)$("#rc-notetxt").focus();}try{localStorage.setItem("digitaldash.rchide",JSON.stringify([...RC.hide]));}catch(err){}rcDraw();});
 $("#rc-file").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
   try{RC.photo=await createImageBitmap(f);}catch(err){toast("Couldn't open that photo");return;}rcDraw();});
 $("#rc-photo-rm").addEventListener("click",()=>{RC.photo=null;rcDraw();});

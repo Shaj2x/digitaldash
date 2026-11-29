@@ -1673,3 +1673,20 @@
 1710|Encore {n} min pour l’objectif du jour
 1711|1 session
 1712|0 jour
+1713|Épuré
+1714|Ma note
+1715|Objectif du jour atteint
+1716|Session
+1717|Jours d’affilée
+1718|heures de concentration
+1719|minutes
+1720|Concentré
+1721|Ta semaine commence par une session
+1722|Lance le minuteur de concentration et cette carte se remplira.
+1723|Ajoute une courte note
+1724|Ta note
+1725|Par défaut, seules les stats de concentration apparaissent. L’argent, les notes et les noms de tâches n’y figurent jamais.
+1726|Pas encore de concentration sur cette période : la carte t’invite à lancer ta première session.
+1727|Ta semaine est prête à être partagée
+1728|Partager ma semaine
+1729|{n} / {m} jours

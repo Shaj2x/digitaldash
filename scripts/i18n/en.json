@@ -1715,6 +1715,23 @@
 "Keep your {n}-day streak",
 "{n} min left to reach today's goal",
 "1 session",
-"0 days"
+"0 days",
+"Clean",
+"My note",
+"Daily goal hit",
+"Session",
+"Day streak",
+"hours focused",
+"minutes",
+"Focused",
+"Your week starts with one session",
+"Press Start on the focus timer and this card fills in.",
+"Add a short note",
+"Your note",
+"Only focus stats show by default. Money, grades and task names never go on the card.",
+"No focus yet for this period, so the card invites you to start your first session.",
+"Your week is ready to share",
+"Share my week",
+"{n} / {m} days"
 ]
 }

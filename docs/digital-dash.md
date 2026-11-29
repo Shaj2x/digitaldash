@@ -529,3 +529,27 @@ Built only on what's already logged per day (`dayFocusMin`: `S.focusLog` seconds
 - **Week review KPI:** now "Goal streak".
 - **Streak reminder:** `remS().streak`, kind "streak". At 8 PM, if today's goal isn't met and there's a streak: "Keep your N-day streak · X min left to reach today's goal". Uses the same channels as the other reminders.
 - **Motion and sync:** reduced motion turns off the ring animation. Everything lives in `S`, so it syncs through `dash_state` when signed in.
+
+### Week cards (Share my week)
+
+The "Share my week" button in Calendar > Week review opens the card studio (the existing recap dialog, `#recap`). The studio has:
+- **Styles:** three new ones come first, and Clean is the default: Clean (big focus time in the user's clock font), Clock (flip tiles in the theme's clock colours) and Sticky note (pastel paper with tape, dark ink). Poster, Rings, Receipt, Calendar and Photo are still there.
+- **Sizes:** Story (1080×1920), Post (1080×1350) and Square.
+- **Periods:** This week (so far), Last week, Month and Term.
+
+What goes on the card:
+- **Content:** dates, focus time, sessions, tasks finished (a count only), goal streak (`streakInfo` at the period's last day), a bar chart, and the "digitaldashdaily.com" mark in the bottom corner.
+- **Lines you can switch off:** Best day, Daily goal hit (X / days in the period), Top course and Workouts.
+- **Note:** My note (up to 60 characters, `RC.note`, off by default).
+- **Never on the card:** money, grades and task titles. No names.
+- **Story safe zone:** content stays inside the area TikTok and Instagram stories don't cover.
+
+Background and readability:
+- With "My theme" colours, the card is drawn over a still of the user's background, taken when the studio opens (`rcBgSnap`). That covers silk (rendered fresh), other live scenes, photos (cross-origin photos that won't share fall back to the theme colour), gradients (redrawn by `rcGradPaint`) and plain colours, plus the user's dim.
+- The panel behind the text samples what's underneath and raises its opacity until text passes 4.5:1 and labels pass 3.2:1 (`rcScrimAlpha`). The accent is only used for big numbers when it passes 3:1.
+
+Other behaviour:
+- **Empty week:** with no focus in the period, every design shows a "Your week starts with one session" card with the empty week bars.
+- **Save and Share:** "Save image" downloads a full-size PNG. "Share" uses the share sheet with the image file where supported, and downloads otherwise.
+- **Sunday nudge:** from 6 PM on Sundays, once per week (`S.settings.rcAsked`) and only if there was focus, a toast says "Your week is ready to share" with a Share button.
+- **Offline and translated:** everything is made on the device and works offline. Card text uses `T_`, so it follows the app language.

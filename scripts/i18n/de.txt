@@ -1673,3 +1673,20 @@
 1710|Noch {n} Min. bis zum heutigen Ziel
 1711|1 Einheit
 1712|0 Tage
+1713|Klar
+1714|Meine Notiz
+1715|Tagesziel erreicht
+1716|Einheit
+1717|Tage in Folge
+1718|Stunden Fokus
+1719|Minuten
+1720|Fokussiert
+1721|Deine Woche beginnt mit einer Einheit
+1722|Starte den Fokus-Timer, dann füllt sich diese Karte.
+1723|Kurze Notiz hinzufügen
+1724|Deine Notiz
+1725|Standardmäßig nur Fokus-Werte. Geld, Noten und Aufgabennamen kommen nie auf die Karte.
+1726|In diesem Zeitraum noch kein Fokus, die Karte lädt dich zur ersten Einheit ein.
+1727|Deine Woche ist bereit zum Teilen
+1728|Meine Woche teilen
+1729|{n} / {m} Tage
