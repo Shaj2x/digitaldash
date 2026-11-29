@@ -1624,3 +1624,52 @@
 1661|Niente da copiare
 1662|Doppio clic per copiare · Triplo clic per modificare
 1663|Doppio clic per copiare
+1664|Obiettivo giornaliero di concentrazione
+1665|Obiettivo giornaliero:
+1666|Serie attuale
+1667|Serie migliore
+1668|Obiettivo raggiunto questa settimana
+1669|Non ancora
+1670|Protezione serie usata
+1671|Nessuna concentrazione
+1672|Protezione serie pronta. Se salti un giorno questa settimana, la serie resta.
+1673|Raggiungi l’obiettivo oggi per iniziare una serie. Ogni giorno raggiunto aggiunge uno.
+1674|Obiettivo giornaliero
+1675|Minuti al giorno
+1676|min al giorno
+1677|Imposta
+1678|Contano solo le sessioni concluse, non le pause.
+1679|Vedi la cronologia
+1680|Obiettivo raggiunto oggi
+1681|Obiettivo del giorno raggiunto
+1682|Scegli tra 5 e 600 minuti
+1683|Cronologia della concentrazione
+1684|Le ultime 26 settimane. Più scuro = più concentrazione; un punto segna i giorni con obiettivo raggiunto.
+1685|Completa una sessione e il primo quadrato si riempirà qui.
+1686|Concentrazione al giorno nelle ultime 26 settimane. Usa le frecce per spostarti.
+1687|Obiettivo raggiunto
+1688|Protezione
+1689|Media per giorno attivo
+1690|Serie di obiettivi
+1691|Giorni di fila con l’obiettivo raggiunto
+1692|Promemoria serie
+1693|Alle 20, se l’obiettivo di oggi non è ancora raggiunto
+1694|{n} / {m} min
+1695|Obiettivo raggiunto · {n} min
+1696|Serie di {n} giorni
+1697|di {n} min oggi
+1698|Mancano {n} min
+1699|{n} / 7 giorni
+1700|Obiettivo giornaliero: {0}
+1701|Obiettivo raggiunto · serie di {n} giorni
+1702|Protezione usata il {0}. Ne avrai una nuova lunedì.
+1703|Obiettivo {0}
+1704|{0}, obiettivo raggiunto
+1705|{0} su {1}
+1706|{0}: nessuna concentrazione
+1707|{0}: non ancora
+1708|{0}: protezione usata
+1709|Mantieni la serie di {n} giorni
+1710|Mancano {n} min all’obiettivo di oggi
+1711|1 sessione
+1712|0 giorni

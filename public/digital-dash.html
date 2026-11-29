@@ -1982,6 +1982,80 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .drag-ghost{position:fixed;z-index:80;pointer-events:none;margin:0;opacity:.92;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:rotate(-2deg) scale(1.03);transition:none}
 .widgets.editing .widget{cursor:grab}
 .hm{margin-top:14px}
+/* daily goal chip under the clock */
+.goal-chip{margin-top:14px;display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 6px;border-radius:999px;border:0;cursor:pointer;
+  background:color-mix(in srgb,var(--card-ink) 9%,transparent);color:var(--card-ink);font:500 13.5px/1.15 var(--ui);font-variant-numeric:tabular-nums;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color var(--t-fast,.12s) ease,transform var(--t-press,.12s) var(--ease-out,ease);min-height:36px}
+.goal-chip:hover{background:color-mix(in srgb,var(--card-ink) 15%,transparent)}
+.goal-chip:active{transform:scale(.97)}
+.goal-chip:focus-visible{outline:2px solid var(--card-ink);outline-offset:3px}
+.goal-chip .gc-st{display:inline-flex;align-items:center;gap:5px;padding-left:10px;border-left:1px solid color-mix(in srgb,currentColor 22%,transparent);font-weight:600}
+.goal-chip .gc-st[hidden]{display:none}
+.gc-st svg,.gd-flame{color:#ff9a3d;filter:drop-shadow(0 0 6px color-mix(in srgb,#ff9a3d 45%,transparent))}
+.th-prev .goal-chip{display:none}
+@media (pointer:coarse){.goal-chip{min-height:44px;padding-right:16px}}
+.gring{flex:none;display:block}
+.gring .tr{stroke:color-mix(in srgb,currentColor 18%,transparent)}
+.gring .pg{stroke:var(--accent);transition:stroke-dashoffset .8s cubic-bezier(.23,1,.32,1),opacity .2s ease}
+.gring .ck{stroke:var(--accent);opacity:0;transition:opacity .25s ease .3s}
+.gring.done .ck{opacity:1}
+.goal-chip .gring .pg,.goal-chip .gring .ck{stroke:color-mix(in srgb,var(--accent) 80%,var(--card-ink))}
+@media (prefers-reduced-motion:reduce){.gring .pg,.gring .ck{transition:none}}
+/* goal dialog */
+.goal-d .acd-body{gap:18px}
+.gd-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.gd-hero .gring{color:var(--ink)}
+.gd-num{display:grid;gap:2px;min-width:0}
+.gd-num b{font:700 44px/1 var(--clock,var(--ui));font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.gd-num span{color:var(--muted);font-size:14px}
+.gd-num em{font-style:normal;font-weight:600;font-size:14.5px;margin-top:6px}
+.gd-num em.ok{color:var(--accent)}
+.gd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gd-stats div{background:var(--panel2);border-radius:12px;padding:10px 12px;display:grid;gap:2px;min-width:0}
+.gd-stats small{color:var(--muted);font-size:12px}
+.gd-stats b{font-size:19px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px}
+@media (max-width:420px){.gd-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-stats div:last-child{grid-column:1/-1}}
+.gd-week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.gd-week li{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.gd-week li.now .gd-dl{color:var(--ink);font-weight:700}
+.gd-week .gring{color:var(--ink)}
+.gd-week li.fut .gring{opacity:.35}
+.gd-frz{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,#4a9be0 22%,transparent);color:#4a9be0}
+.gd-freeze{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);background:var(--panel2);border-radius:12px;padding:10px 12px;margin:0}
+.gd-freeze svg{flex:none;color:#4a9be0;margin-top:2px}
+.gd-set{display:grid;gap:8px}
+.gd-set .lab{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.gd-opts{display:flex;flex-wrap:wrap;gap:6px}
+.gd-opts button{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);font:500 13.5px/1 var(--ui);padding:9px 14px;border-radius:999px;cursor:pointer;min-height:38px;font-variant-numeric:tabular-nums}
+.gd-opts button[aria-pressed="true"]{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--panel2))}
+.gd-custom{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gd-custom[hidden]{display:none}
+.gd-custom input{width:96px}
+.gd-note{font-size:13px;color:var(--muted);margin:0}
+@media (pointer:coarse){.gd-opts button{min-height:44px}}
+/* heatmap: goal-aware, 26 weeks */
+.hm{min-width:0;max-width:100%}.hm-scroll{max-width:100%}
+.hm-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.hm-scroll svg{width:100%;height:auto}
+.hm-c{cursor:pointer;transition:stroke-width .12s ease}
+.hm-c.sel{stroke:var(--ink);stroke-width:2}
+.hm-c.frz{fill:color-mix(in srgb,#4a9be0 16%,transparent);stroke:#4a9be0;stroke-width:1.5;stroke-dasharray:2.5 2}
+.hm-met{fill:color-mix(in srgb,var(--panel) 85%,transparent);pointer-events:none}
+.hm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:8px}
+.hm-det{margin:0;font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
+.hm-det .hm-sep{color:var(--muted);margin:0 6px}
+.hm-det .ok{color:var(--accent);font-weight:600}
+.hm-foot .hm-legend{margin-top:0}
+.hm-legend .hm-lm{display:inline-flex;align-items:center;gap:5px;margin-left:10px}
+.hm-legend .hm-lm i{display:grid;place-items:center;background:var(--accent)!important}
+.hm-legend .hm-lf i{background:color-mix(in srgb,#4a9be0 16%,transparent)!important;outline:1.5px dashed #4a9be0;outline-offset:-1.5px}.hm-legend .hm-lf i::after{display:none}
+.hm-legend .hm-lm i::after{content:"";width:4px;height:4px;border-radius:50%;background:color-mix(in srgb,var(--panel) 85%,transparent)}
+.hm-empty{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.hm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.hm-stats div{background:var(--panel2);border-radius:12px;padding:10px 12px;display:grid;gap:2px;min-width:0}
+.hm-stats small{color:var(--muted);font-size:12px}
+.hm-stats b{font-size:18px;font-variant-numeric:tabular-nums}
+.hm-stats span{font-size:12px;color:var(--muted)}
+@media (max-width:640px){.hm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hm-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .hm-head h3{margin:0;font-size:15px}
 .hm-head p{margin:0;font-size:13px}
@@ -2326,6 +2400,7 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
         </div>
         <div class="clock-wrap" id="clock"></div>
         <div class="now-task" id="now-task"></div>
+        <button type="button" class="goal-chip" id="goal-chip" aria-haspopup="dialog" title="Daily focus goal"></button>
         <div class="pressure" id="pressure" aria-hidden="true"></div>
         <div class="dayline"><i id="dayline"></i><span class="ticks" id="dayticks"></span></div>
       </div>
@@ -2764,6 +2839,12 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
 </dialog>
 <dialog class="acd acd-sm" id="tour" aria-labelledby="tour-h">
   <div class="acd-in"><div class="acd-body" id="tour-body"></div></div>
+</dialog>
+<dialog class="acd goal-d" id="goal-d" aria-labelledby="goal-h">
+  <div class="acd-in">
+    <div class="acd-top"><h2 id="goal-h">Daily focus goal</h2><button class="icon-btn" type="button" data-gd="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="acd-body" id="goal-body"></div>
+  </div>
 </dialog>
 <dialog class="acd rc-d" id="recap" aria-labelledby="recap-h">
   <div class="acd-in">
@@ -4027,7 +4108,7 @@ function updTimer(){
   if(T.running){T.left=Math.max(0,Math.round((T.end-Date.now())/1000));
     if(T.left!==T.lastLeft&&T.left>0){const st=tsS();if(st.tick&&!document.hidden)tsPlay("tick");if(st.warn&&T.len>=180&&T.lastLeft>60&&T.left<=60)tsPlay("warn");}
     T.lastLeft=T.left;
-    if(T.left===0){T.running=false;timerEndSound(T.kind);if(T.kind==="focus"){const k=dkey(new Date());S.sessions[k]=(S.sessions[k]||0)+1;S.focusLog=S.focusLog||{};S.focusLog[k]=(S.focusLog[k]||0)+T.len;logFocus(T.len);save();renderMini();toast("Session done. Nice work.");}else toast("Break's over. Back at it.");T.left=T.len;jbTimerSync();}}
+    if(T.left===0){T.running=false;timerEndSound(T.kind);if(T.kind==="focus"){const k=dkey(new Date()),gm0=dayFocusMin(k);S.sessions[k]=(S.sessions[k]||0)+1;S.focusLog=S.focusLog||{};S.focusLog[k]=(S.focusLog[k]||0)+T.len;logFocus(T.len);save();renderMini();toast("Session done. Nice work.");goalAfter(k,gm0);}else toast("Break's over. Back at it.");T.left=T.len;jbTimerSync();}}
   if(clockKind!=="timer")return;
   const t=$("#tm-t");if(!t)return;
   const hh=Math.floor(T.left/3600);t.textContent=(hh?hh+":"+pad(Math.floor(T.left%3600/60)):pad(Math.floor(T.left/60)))+":"+pad(T.left%60);
@@ -4038,6 +4119,7 @@ function updTimer(){
 
 let lastSec=-1;
 function tick(force){
+  if(tick._dk!==(tick._dk=dkey(new Date())))renderGoal(); /* midnight: a new day starts at 0 */
   const d=new Date(), s=d.getSeconds();
   if(s===lastSec&&!force)return; lastSec=s;
   rmTick();remTick();
@@ -4457,6 +4539,99 @@ function weekStats(start,upTo=7){
   const endK=keys[upTo-1],prevK=dkey(addDays(start,-1)),a=nwAt(prevK),b=nwAt(endK);
   return {start,keys,perDay,done:done.length,doneList:done,sessions:perDay.reduce((n,x)=>n+x.ses,0),focusMin:perDay.reduce((n,x)=>n+x.min,0),nw:a!=null&&b!=null?{from:a,to:b}:null};
 }
+/* ---------- daily focus goal and streak ----------
+   Built only on what is already logged per day (dayFocusMin: S.focusLog seconds, or sessions × 25 for old days).
+   The goal is S.settings.focusGoal (minutes, default 60). S.settings.goalHist keeps [fromDay, minutes] so changing
+   the goal doesn't rewrite past days. A day counts when its focus minutes reach that day's goal.
+   Streak freeze: one missed day per week (Mon–Sun) is covered when the day before it counts and the day after it
+   counts (or is today, still going). Today never breaks a streak while it's running, and while a focus session
+   that started before midnight is still going, the day it started stays "today". */
+const GOAL_OPTS=[15,30,60,90,120,180];
+const goalNow=()=>{const g=+S.settings.focusGoal;return g>=5&&g<=600?Math.round(g):60;};
+function goalOn(k){const h=S.settings.goalHist;if(!Array.isArray(h)||!h.length)return goalNow();let g=h[0][1];for(const e of h){if(e[0]<=k)g=e[1];else break;}return g;}
+function goalSet(m){
+  m=Math.max(5,Math.min(600,Math.round(+m||0)));const old=goalNow();if(m===old)return;const t=dkey(new Date());
+  let h=Array.isArray(S.settings.goalHist)?S.settings.goalHist.slice():[];if(!h.length)h=[["0000-01-01",old]];
+  if(h[h.length-1][0]===t)h[h.length-1]=[t,m];else h.push([t,m]);
+  S.settings.goalHist=h;S.settings.focusGoal=m;save();renderGoal();renderGoalDlg();if(calMode==="week")renderWeek();toast(`Daily goal set to ${fmtMins(m)}`);
+}
+const dayMet=k=>{const m=dayFocusMin(k);return m>0&&m>=goalOn(k);};
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+function goalRef(){if(typeof T!=="undefined"&&T.running&&T.kind==="focus"){const st=new Date(T.end-T.len*1000);if(dkey(st)<dkey(new Date()))return st;}return new Date();}
+function streakInfo(ref){
+  /* one pass in date order, so each week's freeze goes to the first single missed day that needs it */
+  ref=day0(ref||goalRef());const todayK=dkey(ref),todayMet=dayMet(todayK);
+  const keys=Object.keys(S.focusLog||{}).concat(Object.keys(S.sessions||{})).filter(k=>k<=todayK).sort();
+  let run=0,best=0,frozen=[];
+  if(keys.length){const u=new Set();
+    for(let x=day0(kDate(keys[0]));dkey(x)<=todayK;x=addDays(x,1)){const k=dkey(x);
+      if(dayMet(k)){run++;if(run>best)best=run;continue;}
+      if(k===todayK)break; /* today is still going */
+      const nk=dkey(addDays(x,1)),wk=dkey(weekStart(x));
+      if(run>0&&!u.has(wk)&&dayMet(dkey(addDays(x,-1)))&&(dayMet(nk)||(nk===todayK&&!todayMet))){u.add(wk);frozen.push(k);continue;}
+      run=0;frozen=[];}}
+  const wk=dkey(weekStart(ref));
+  return {cur:run,best,frozen,usedThisWeek:frozen.find(k=>dkey(weekStart(kDate(k)))===wk)||"",todayMet,todayK,todayMin:dayFocusMin(todayK),goal:goalOn(todayK)};
+}
+function goalRing(min,goal,size,sw,cls){
+  const r=(size-sw)/2,c=2*Math.PI*r,p=Math.min(1,goal?min/goal:0),h=size/2;
+  return `<svg class="gring${p>=1?" done":""}${cls?" "+cls:""}" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle class="tr" cx="${h}" cy="${h}" r="${r}" fill="none" stroke-width="${sw}"/><circle class="pg" cx="${h}" cy="${h}" r="${r}" fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" style="stroke-dashoffset:${(c*(1-p)).toFixed(2)};opacity:${p>0?1:0}" transform="rotate(-90 ${h} ${h})"/><path class="ck" d="M${(size*.34).toFixed(1)} ${(size*.52).toFixed(1)}l${(size*.11).toFixed(1)} ${(size*.11).toFixed(1)} ${(size*.21).toFixed(1)} -${(size*.24).toFixed(1)}" fill="none" stroke-width="${Math.max(1.8,sw*.75).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+const FLAME_SVG='<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.6 2.2c.6 3-1.6 4.6-1.6 7 0 1.2.8 2.1 1.9 2.1 1.3 0 2-1.1 1.8-2.6 2.6 1.6 4.3 4.3 4.3 7.2a6.9 6.9 0 0 1-13.9.1c0-5.4 5.8-7.6 7.5-13.8z"/></svg>';
+const SNOW_SVG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>';
+function renderGoal(){
+  const b=$("#goal-chip");if(!b)return;const s=streakInfo(),min=Math.floor(s.todayMin),g=s.goal,p=Math.min(1,min/g);
+  if(!b._ok){b.innerHTML=`${goalRing(0,g,26,3.2)}<span class="sr-only">Daily focus goal:</span><span class="gc-v"></span><span class="gc-st" hidden>${FLAME_SVG}<span class="gc-sn"></span></span>`;b._ok=1;}
+  const ring=b.querySelector(".gring"),pg=ring.querySelector(".pg"),c=+pg.getAttribute("stroke-dasharray");
+  pg.style.strokeDashoffset=(c*(1-p)).toFixed(2);pg.style.opacity=p>0?1:0;ring.classList.toggle("done",p>=1);b.classList.toggle("met",s.todayMet);
+  b.querySelector(".gc-v").textContent=s.todayMet?`Goal done · ${min} min`:`${min} / ${g} min`;
+  const st=b.querySelector(".gc-st");st.hidden=!s.cur;b.querySelector(".gc-sn").textContent=`${s.cur}-day streak`;
+  if($("#goal-d")&&$("#goal-d").open)renderGoalDlg();
+}
+function goalOpen(){renderGoalDlg();const d=$("#goal-d");if(!d.open){try{d.showModal();}catch(e){d.setAttribute("open","");}}}
+let gdCustom=false;
+function renderGoalDlg(){
+  const el=$("#goal-body");if(!el)return;const s=streakInfo(),min=Math.floor(s.todayMin),g=s.goal,left=Math.max(0,Math.ceil(g-s.todayMin)),today=dkey(new Date());
+  const ws=weekStart(goalRef());let metWk=0;
+  const week=[...Array(7)].map((_,i)=>{const d=addDays(ws,i),k=dkey(d),m=dayFocusMin(k),gg=goalOn(k),fut=k>today,fr=s.frozen.includes(k),met=dayMet(k);if(met)metWk++;
+    const desc=fut?"Not yet":met?`${fmtMins(m)}, goal met`:fr?"Streak freeze used":m>0?`${fmtMins(m)} of ${fmtMins(gg)}`:"No focus";
+    return `<li class="${fut?"fut":""}${k===today?" now":""}">${fr?`<span class="gd-frz">${SNOW_SVG}</span>`:goalRing(fut?0:m,gg,30,3.5)}<span class="gd-dl" aria-hidden="true">${d.toLocaleDateString(undefined,{weekday:"narrow"})}</span><span class="sr-only">${d.toLocaleDateString(undefined,{weekday:"long"})}: ${desc}</span></li>`;}).join("");
+  const isPreset=GOAL_OPTS.includes(g);
+  const frz=s.usedThisWeek?`Streak freeze used on ${kDate(s.usedThisWeek).toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})}. You get a new one on Monday.`
+    :`Streak freeze ready. Miss one day this week and your streak stays.`;
+  el.innerHTML=`
+    <div class="gd-hero">${goalRing(min,g,112,10)}
+      <div class="gd-num"><b>${min}</b><span>of ${g} min today</span>${s.todayMet?`<em class="ok">Goal done today</em>`:`<em>${left} min to go</em>`}</div></div>
+    <div class="gd-stats">
+      <div><small>Current streak</small><b>${s.cur?`<span class="gd-flame">${FLAME_SVG}</span>`:""}<span>${s.cur} day${s.cur===1?"":"s"}</span></b></div>
+      <div><small>Best streak</small><b><span>${s.best} day${s.best===1?"":"s"}</span></b></div>
+      <div><small>Goal met this week</small><b><span>${metWk} / 7 days</span></b></div>
+    </div>
+    <ul class="gd-week" aria-label="This week">${week}</ul>
+    <p class="gd-freeze">${SNOW_SVG}<span>${frz}</span></p>
+    ${!s.cur&&!s.best?`<p class="gd-note">Reach your goal today to start a streak. Each day you hit it adds one.</p>`:""}
+    <div class="gd-set"><span class="lab" id="gd-lab">Daily goal</span>
+      <div class="gd-opts" role="group" aria-labelledby="gd-lab">${GOAL_OPTS.map(m=>`<button type="button" data-gm="${m}" aria-pressed="${!gdCustom&&g===m}">${fmtMins(m)}</button>`).join("")}<button type="button" data-gm="custom" aria-pressed="${gdCustom||!isPreset}">Custom</button></div>
+      <div class="gd-custom"${gdCustom||!isPreset?"":" hidden"}><label class="sr-only" for="gd-min">Minutes per day</label><input type="number" id="gd-min" min="5" max="600" step="5" value="${g}" inputmode="numeric"><span class="muted">min a day</span><button type="button" class="btn small" data-gm="save">Set goal</button></div>
+      <p class="gd-note">Only finished focus sessions count. Breaks don't.</p></div>
+    <button type="button" class="btn ghost" data-gd="history">See your focus history</button>`;
+}
+$("#goal-chip").addEventListener("click",goalOpen);
+$("#goal-d").addEventListener("click",e=>{
+  if(e.target===e.currentTarget||e.target.closest('[data-gd="close"]')){e.currentTarget.close();return;}
+  if(e.target.closest('[data-gd="history"]')){e.currentTarget.close();show("calendar");setCalMode("week");wkStart=weekStart(new Date());renderWeek();setTimeout(()=>{const h=$("#hm");if(h)h.scrollIntoView({behavior:rmq.matches?"auto":"smooth",block:"center"});},80);return;}
+  const b=e.target.closest("[data-gm]");if(!b)return;const v=b.dataset.gm;
+  if(v==="custom"){gdCustom=true;renderGoalDlg();const i=$("#gd-min");if(i){i.focus();i.select();}return;}
+  if(v==="save"){const i=$("#gd-min"),n=+i.value;if(!(n>=5&&n<=600)){toast("Pick between 5 and 600 minutes");i.focus();return;}goalSet(n);return;}
+  gdCustom=false;goalSet(+v);renderGoalDlg();});
+$("#goal-d").addEventListener("keydown",e=>{if(e.target.id==="gd-min"&&e.key==="Enter"){e.preventDefault();$('[data-gm="save"]').click();}});
+$("#goal-d").addEventListener("close",()=>{gdCustom=false;});
+/* a focus session just finished on day k; gm0 = that day's minutes before it */
+function goalAfter(k,gm0){
+  const g=goalOn(k),now=dayFocusMin(k);renderGoal();
+  if(gm0<g&&now>=g)setTimeout(()=>{const st=tsS();if(st.vol>0)tsPlay("harp",{vol:Math.round(st.vol*.7)});
+    const s=streakInfo();toast(s.cur>1?`Daily goal done · ${s.cur}-day streak`:"Daily goal done");},1800);
+}
 function streakTo(end){let n=0,d=new Date(end);if(!(S.sessions[dkey(d)]>0))d=addDays(d,-1);while(S.sessions[dkey(d)]>0){n++;d=addDays(d,-1);}return n;}
 let dlVs="vs last week";
 function deltaHtml(cur,prev,fmt,goodUp=true){
@@ -4517,7 +4692,7 @@ function renderWeek(){
       <div class="kpi"><small>Focus sessions</small><b>${cur.sessions}</b>${deltaHtml(cur.sessions,prev.sessions,n=>String(n))}</div>
       <div class="kpi"><small>Tasks finished</small><b>${cur.done}</b>${deltaHtml(cur.done,prev.done,n=>String(n))}</div>
       ${nwTile}
-      <div class="kpi"><small>Focus streak</small><b>${streakTo(isThis?new Date():addDays(wkStart,6))} day${streakTo(isThis?new Date():addDays(wkStart,6))===1?"":"s"}</b><span class="dl same">Days in a row with a session</span></div>
+      ${(()=>{const n=streakInfo(isThis?undefined:addDays(wkStart,6)).cur;return `<div class="kpi"><small>Goal streak</small><b>${n} day${n===1?"":"s"}</b><span class="dl same">Days in a row hitting your goal</span></div>`;})()}
     </div>
     <div class="wk-charts">
       <div class="panel"><h3>Focus minutes</h3>${barChart(cur.perDay,d=>d.min,v=>fmtMins(v),"Focus minutes per day")}</div>
@@ -4531,6 +4706,7 @@ function renderWeek(){
       <div class="panel"><h3>Slipped <span class="muted">${slipped.length}</span></h3>${slipped.length?`<ul class="wl">${slipped.map(t=>li(t,"was due "+niceDate(t.due))).join("")}</ul>`:`<p class="empty">Nothing slipped. Nice.</p>`}</div>
       <div class="panel"><h3>Coming up next week <span class="muted">${next.length}</span></h3>${next.length?`<ul class="wl">${next.slice(0,8).map(t=>li(t,niceDate(t.due))).join("")}</ul>`:`<p class="empty">Nothing due next week yet.</p>`}</div>
     </div>`;
+  const hs=$("#hm-scroll");if(hs)hs.scrollLeft=hs.scrollWidth;
 }
 /* ---------- month review ----------
    Calendar > Month review: the week review's layout for a whole month, compared with last month
@@ -5816,7 +5992,7 @@ function updWidgetHints(){
   $$("[data-whint]").forEach(p=>{const w=S.widgets.find(x=>x.id===p.dataset.whint);if(!w)return;const c=w.cfg||{},box=p.closest(".widget");
     const H={s:140,m:220,l:320}[c.height]||220;p.innerHTML=sizeHint(box.clientWidth-24,H,c.src?{w:c.iw,h:c.ih}:null,c.fit);});
 }
-function renderMini(){renderWidgets();}
+function renderMini(){renderWidgets();renderGoal();}
 $("#w-edit").addEventListener("click",()=>{wEdit=!wEdit;wCfg=null;renderWidgets(true);});
 $("#w-add").addEventListener("click",()=>{const m=$("#w-menu");m.hidden=!m.hidden;if(!m.hidden)m.innerHTML=Object.entries(WT).map(([k,t])=>`<button data-add="${k}">${t.name}<small>${t.desc}</small></button>`).join("");});
 $("#w-menu").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const w={id:uid(),type:b.dataset.add,size:b.dataset.add==="spotify"?"w":"s"};if(WT[w.type].cfg)w.cfg=Object.assign({},WT[w.type].cfg);S.widgets.push(w);if(w.type==="countdown"||w.type==="world"||w.type==="quote"||w.type==="image")wCfg=w.id;$("#w-menu").hidden=true;save();renderWidgets(true);toast(WT[w.type].name+" added");});
@@ -7224,14 +7400,14 @@ $("#room").addEventListener("input",e=>{if(e.target.id==="rm-code"){const v=rmCl
    Settings sync in S.settings.rem; whether this particular device receives them is the browser's
    own push subscription. iPhone and iPad only allow push for apps added to the Home Screen. */
 const REM={sub:null,checked:false,busy:false,sig:"",timer:0,tsig:"",hadTask:true,perm:typeof Notification!=="undefined"?Notification.permission:"unsupported"};
-const remS=()=>{const d={on:false,due:60,morning:"08:00",events:true,timer:true,weekly:true,budget:true};const r=S.settings.rem=Object.assign(d,S.settings.rem||{});
-  r.ch=Object.assign({due:["push"],morning:["push"],event:["push"],timer:["push"],weekly:["push"],budget:["push"]},r.ch||{});return r;};
+const remS=()=>{const d={on:false,due:60,morning:"08:00",events:true,timer:true,weekly:true,budget:true,streak:true};const r=S.settings.rem=Object.assign(d,S.settings.rem||{});
+  r.ch=Object.assign({due:["push"],morning:["push"],event:["push"],timer:["push"],weekly:["push"],budget:["push"],streak:["push"]},r.ch||{});return r;};
 /* Which ways each kind of notification goes out: "push" (devices with reminders on), "email", "sms".
    Email and texts only actually send once they're set up below (dash_contacts); the server checks again. */
 /* Text messages are switched off until the site's SMS provider is set up; flip to true to bring them back.
    Saved choices that include "sms" are kept as they are and simply ignored while this is off. */
 const SMS_ON=false;
-const NT_KINDS=["due","morning","event","timer","weekly","budget"];
+const NT_KINDS=["due","morning","event","timer","weekly","budget","streak"];
 const remCh=k=>{const r=remS();return (r.ch[k]||[]).filter(c=>c==="push"?r.on:c==="email"||(SMS_ON&&c==="sms"));};
 const remWanted=()=>NT_KINDS.some(k=>remCh(k).length)||S.tasks.some(t=>t.remind&&!t.done);
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
@@ -7290,6 +7466,9 @@ function remBuild(){
       const body=bits.join(" · ");out.push({kind:"weekly",tag:"weekly-"+dkey(ws)+"-"+H(body),at,ch,title:"Your week",body,url:U+"#calendar"});}}
   /* budget alerts, fired once when this week's spending passes 80% and 100% of the budget (spAlerts) */
   if(r.budget&&(ch=remCh("budget")).length)Object.entries(S.spAlerts||{}).forEach(([key,v])=>{if(v.at>now)out.push({kind:"budget",tag:"budget-"+key,at:v.at,ch,title:v.title,body:v.body,url:U+"#money"});});
+  /* streak reminder: 8 PM today, only while today's goal isn't met and there's a streak to keep */
+  if(r.streak&&(ch=remCh("streak")).length){const si=streakInfo(new Date()),n0=new Date(),at=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate(),20,0).getTime();
+    if(at>now&&!si.todayMet&&si.cur>0){const left=Math.max(1,Math.ceil(si.goal-si.todayMin));out.push({kind:"streak",tag:"streak-"+si.todayK+"-"+left,at,ch,title:`Keep your ${si.cur}-day streak`,body:`${left} min left to reach today's goal`,url:U+"#focus"});}}
   return out.sort((a,b)=>a.at-b.at).slice(0,150);
 }
 async function remSync(force){ /* write the next 7 days of reminders; only when something changed */
@@ -7299,7 +7478,7 @@ async function remSync(force){ /* write the next 7 days of reminders; only when 
   const sig=stableStr(rows);if(!force&&sig===REM.sig)return;REM.sig=sig;
   try{
     if(rows.length){const {error}=await AC.sb.from("dash_reminders").upsert(rows,{onConflict:"user_id,id",ignoreDuplicates:true});if(error)throw error;}
-    let q=AC.sb.from("dash_reminders").delete().eq("user_id",uid).is("sent_at",null).in("kind",["due","event","morning","task","weekly","budget"]);
+    let q=AC.sb.from("dash_reminders").delete().eq("user_id",uid).is("sent_at",null).in("kind",["due","event","morning","task","weekly","budget","streak"]);
     if(rows.length)q=q.not("id","in",`(${rows.map(r=>`"${r.id}"`).join(",")})`);
     await q;
   }catch(e){REM.sig="";}
@@ -7311,7 +7490,7 @@ function remTick(){ /* the focus timer: schedule "session done" while it runs, c
   if(T.running&&T.end-Date.now()>20000)AC.sb.from("dash_reminders").upsert({id,user_id:AC.user.id,at:new Date(T.end).toISOString(),kind:"timer",title:T.kind==="focus"?"Focus session done":"Break's over",body:T.kind==="focus"?"Nice work. Take a short break.":"Time to get back to it.",tag:"timer",url:"/digital-dash",channels:remCh("timer"),sent_at:null},{onConflict:"user_id,id"}).then(()=>{},()=>{});
   else AC.sb.from("dash_reminders").delete().eq("user_id",AC.user.id).eq("id",id).is("sent_at",null).then(()=>{},()=>{});
 }
-const NT_ROWS=[["due","Task due"],["morning","Morning summary","What's due today, on days something is"],["event","Calendar events","15 minutes before"],["timer","Focus timer done"],["weekly","Weekly recap","Sunday 7 PM: focus time, tasks done and spending"],["budget","Budget alerts","When you pass 80% and 100% of your weekly budget"]];
+const NT_ROWS=[["due","Task due"],["morning","Morning summary","What's due today, on days something is"],["event","Calendar events","15 minutes before"],["timer","Focus timer done"],["weekly","Weekly recap","Sunday 7 PM: focus time, tasks done and spending"],["budget","Budget alerts","When you pass 80% and 100% of your weekly budget"],["streak","Streak reminder","8 PM, if today's focus goal isn't done yet"]];
 function remRender(){
   const el=$("#rem-body");if(!el)return;const r=remS(),on=!!REM.sub;
   if(AC.state==="unavailable"){el.innerHTML=`<p class="rem-note">${AC.why==="preview"?"Reminders work on your own site, not in this preview.":"Reminders need the account service, which isn't connected on this site yet."}</p>`;return;}
@@ -7328,8 +7507,8 @@ function remRender(){
   const ctl={due:`<select data-rem="due" aria-label="When">${[[0,"Off"],[15,"15 min before"],[30,"30 min before"],[60,"1 hour before"],[180,"3 hours before"],[1440,"1 day before"]].map(([v,l])=>`<option value="${v}"${r.due===v?" selected":""}>${l}</option>`).join("")}</select>`,
     morning:`<span class="rem-pair"><input type="checkbox" data-rem="morning-on" ${r.morning?"checked":""} aria-label="Morning summary"><input type="time" data-rem="morning" value="${r.morning||"08:00"}" ${r.morning?"":"disabled"} aria-label="Summary time"></span>`,
     event:`<input type="checkbox" data-rem="events" ${r.events?"checked":""} aria-label="Calendar events">`,timer:`<input type="checkbox" data-rem="timer" ${r.timer?"checked":""} aria-label="Focus timer done">`,
-    weekly:`<input type="checkbox" data-rem="weekly" ${r.weekly?"checked":""} aria-label="Weekly recap">`,budget:`<input type="checkbox" data-rem="budget" ${r.budget?"checked":""} aria-label="Budget alerts">`};
-  const isOn={due:r.due>0,morning:!!r.morning,event:r.events,timer:r.timer,weekly:r.weekly,budget:r.budget};
+    weekly:`<input type="checkbox" data-rem="weekly" ${r.weekly?"checked":""} aria-label="Weekly recap">`,budget:`<input type="checkbox" data-rem="budget" ${r.budget?"checked":""} aria-label="Budget alerts">`,streak:`<input type="checkbox" data-rem="streak" ${r.streak?"checked":""} aria-label="Streak reminder">`};
+  const isOn={due:r.due>0,morning:!!r.morning,event:r.events,timer:r.timer,weekly:r.weekly,budget:r.budget,streak:r.streak};
   const warn=NT_ROWS.some(([k])=>isOn[k]&&(r.ch[k]||[]).some(x=>!ready[x]&&(SMS_ON||x!=="sms")));
   el.innerHTML=dev+`<h4 class="ct-h" style="margin-top:14px">What to send, and how</h4>`+NT_ROWS.map(([k,l,sub])=>`<div class="rem-nt${isOn[k]?"":" off"}"><div class="field"><span>${l}${sub?`<small class="muted" style="display:block;font-size:12.5px">${sub}${k==="budget"&&!S.settings.wkBudget?` <span>(set a budget on Net)</span>`:""}</small>`:""}</span>${ctl[k]}</div>${chips(k)}</div>`).join("")+
     (warn?`<p class="hint rem-warn">Choices marked <span class="warn-dot"></span> won't send until that way is set up${c?" below":""}.</p>`:"")+
@@ -7348,7 +7527,7 @@ $("#rem-panel").addEventListener("click",async e=>{
 $("#rem-panel").addEventListener("change",e=>{
   const a=e.target.dataset.rem;if(!a)return;const r=remS();
   if(a==="due"){r.due=+e.target.value;remRender();}
-  else if(a==="events"||a==="timer"||a==="weekly"||a==="budget"){r[a]=e.target.checked;remRender();}
+  else if(a==="events"||a==="timer"||a==="weekly"||a==="budget"||a==="streak"){r[a]=e.target.checked;remRender();}
   else if(a==="morning-on"){r.morning=e.target.checked?($('#rem-panel [data-rem="morning"]').value||"08:00"):"";remRender();}
   else if(a==="morning")r.morning=e.target.value||"08:00";
   if(a==="timer"){REM.tsig="x";remTick();}
@@ -9105,21 +9284,46 @@ dragable($("#widgets"),".widget",{target:".widget",when:()=>wEdit,drop:(src,over
 /* ---------- focus heatmap ----------
    A year of focus minutes, one cell per day, weeks as columns (Monday first). One hue, five steps,
    empty days stay neutral; a legend and a text summary carry the same story. */
-function focusHeatmap(){
-  const end=addDays(weekStart(new Date()),6),start=addDays(weekStart(new Date()),-52*7),days=[];
-  for(let d=new Date(start);d<=end;d=addDays(d,1))days.push(d);
-  const today=dkey(new Date()),mins=days.map(d=>dayFocusMin(dkey(d)));
-  const lvl=m=>m<=0?0:m<25?1:m<60?2:m<120?3:4,C=13,G=3,W=53*(C+G)+28,H=7*(C+G)+20;
-  let cells="",months="",lastM=-1,active=0,best=0,run=0,total=0;
-  days.forEach((d,i)=>{const k=dkey(d),m=mins[i],col=Math.floor(i/7),row=i%7,fut=k>today;
-    if(!fut){total+=m;if(m>0){active++;run++;best=Math.max(best,run);}else run=0;}
-    if(row===0&&d.getMonth()!==lastM&&d.getDate()<=7){lastM=d.getMonth();months+=`<text class="hm-m" x="${28+col*(C+G)}" y="10">${d.toLocaleDateString(undefined,{month:"short"})}</text>`;}
-    if(!fut)cells+=`<rect class="hm-c l${lvl(m)}${k===today?" now":""}" x="${28+col*(C+G)}" y="${16+row*(C+G)}" width="${C}" height="${C}" rx="3" data-tip="${esc(d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})+": "+(m?fmtMins(m):"no focus"))}"/>`;});
-  const dl=["Mon","","Wed","","Fri","",""].map((t,i)=>t?`<text class="hm-m" x="0" y="${16+i*(C+G)+10}">${t}</text>`:"").join("");
-  return `<div class="panel hm"><div class="hm-head"><h3>A year of focus</h3><p class="muted">${active} day${active===1?"":"s"} with focus · longest run ${best} day${best===1?"":"s"} · ${fmtMins(total)} in total</p></div>
-    <div class="hm-scroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Focus per day over the last year. ${active} days with focus, longest run ${best} days.">${months}${dl}${cells}</svg></div>
-    <div class="hm-legend" aria-hidden="true"><span>Less</span>${[0,1,2,3,4].map(l=>`<i class="l${l}"></i>`).join("")}<span>More</span></div></div>`;
+let hmSel=null;
+function hmDetail(k){
+  const m=dayFocusMin(k),ses=(S.sessions||{})[k]||0,g=goalOn(k),met=dayMet(k),sep='<span class="hm-sep" aria-hidden="true">·</span>';
+  return `<b>${kDate(k).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}</b>${sep}<span>${m?fmtMins(m):"No focus"}</span>${ses?`${sep}<span>${ses} session${ses===1?"":"s"}</span>`:""}${sep}${met?`<span class="ok">Goal met</span>`:streakInfo().frozen.includes(k)?`<span>Streak freeze used</span>`:`<span>Goal ${fmtMins(g)}</span>`}`;
 }
+function focusHeatmap(){
+  const WK=26,today=dkey(new Date()),ws=weekStart(new Date()),start=addDays(ws,-(WK-1)*7),days=[];
+  for(let i=0;i<WK*7;i++)days.push(addDays(start,i));
+  const C=14,G=4,L=30,TP=18,W=L+WK*(C+G),H=TP+7*(C+G);
+  const any=Object.keys(S.focusLog||{}).length||Object.keys(S.sessions||{}).length;
+  const lvl=(m,g)=>m<=0?0:m<g*.5?1:m<g?2:m<g*1.5?3:4;
+  if(!hmSel||hmSel>today||hmSel<dkey(start))hmSel=today;
+  const si=streakInfo(new Date()),frz=new Set(si.frozen);
+  let cells="",months="",lastM=-1,best=0,bestK="",active=0,total=0;const mk=today.slice(0,7);let month=0;
+  days.forEach((d,i)=>{const k=dkey(d),col=Math.floor(i/7),row=i%7,x=L+col*(C+G),y=TP+row*(C+G);
+    if(row===0&&d.getMonth()!==lastM&&(col===0||d.getDate()<=7)){lastM=d.getMonth();if(col<WK-1)months+=`<text class="hm-m" x="${x}" y="11">${d.toLocaleDateString(undefined,{month:"short"})}</text>`;}
+    if(k>today)return;const m=dayFocusMin(k),g=goalOn(k),l=lvl(m,g);
+    if(m>0){active++;total+=m;if(m>best){best=m;bestK=k;}}if(k.slice(0,7)===mk)month+=m;
+    cells+=`<rect class="hm-c l${l}${frz.has(k)?" frz":""}${k===today?" now":""}${k===hmSel?" sel":""}" data-k="${k}" x="${x}" y="${y}" width="${C}" height="${C}" rx="3.5"/>${l>=3?`<circle class="hm-met" cx="${x+C/2}" cy="${y+C/2}" r="2.2"/>`:""}`;});
+  const dl=["Mon","","Wed","","Fri","",""].map((t,i)=>t?`<text class="hm-m" x="0" y="${TP+i*(C+G)+11}">${t}</text>`:"").join("");
+  return `<div class="panel hm" id="hm"><div class="hm-head"><h3>Focus history</h3><p class="muted">The last 26 weeks. Darker means more focus; a dot marks days you hit your goal.</p></div>
+    ${any?"":`<p class="hm-empty">Finish a focus session and your first square fills in here.</p>`}
+    <div class="hm-scroll" id="hm-scroll" tabindex="0" role="group" aria-label="Focus per day for the last 26 weeks. Use the arrow keys to move between days." aria-describedby="hm-det">
+      <svg viewBox="0 0 ${W} ${H}" style="min-width:${W}px;max-width:${Math.round(W*2.05)}px" aria-hidden="true">${months}${dl}${cells}</svg></div>
+    <div class="hm-foot"><p class="hm-det" id="hm-det" aria-live="polite">${hmDetail(hmSel)}</p>
+      <div class="hm-legend" aria-hidden="true"><span>Less</span>${[0,1,2,3,4].map(l=>`<i class="l${l}"></i>`).join("")}<span>More</span><span class="hm-lm"><i></i>Goal met</span><span class="hm-lm hm-lf"><i></i>Freeze</span></div></div>
+    <div class="hm-stats">
+      <div><small>This month</small><b>${fmtMins(month)}</b></div>
+      <div><small>Best day</small><b>${best?fmtMins(best):"—"}</b>${bestK?`<span>${kDate(bestK).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span>`:""}</div>
+      <div><small>Average per active day</small><b>${active?fmtMins(total/active):"—"}</b></div>
+      <div><small>Longest streak</small><b>${si.best} day${si.best===1?"":"s"}</b></div>
+    </div></div>`;
+}
+function hmPick(k){const sc=$("#hm-scroll");if(!sc)return;const today=dkey(new Date());if(k>today)return;const r=sc.querySelector(`[data-k="${k}"]`);if(!r)return;
+  hmSel=k;sc.querySelectorAll(".hm-c.sel").forEach(x=>x.classList.remove("sel"));r.classList.add("sel");$("#hm-det").innerHTML=hmDetail(k);
+  const bb=r.getBoundingClientRect(),sb=sc.getBoundingClientRect();if(bb.left<sb.left+8)sc.scrollLeft-=sb.left+8-bb.left;else if(bb.right>sb.right-8)sc.scrollLeft+=bb.right-sb.right+8;}
+$("#week").addEventListener("click",e=>{const r=e.target.closest(".hm-c");if(r)hmPick(r.dataset.k);});
+$("#week").addEventListener("keydown",e=>{if(e.target.id!=="hm-scroll")return;const mv={ArrowUp:-1,ArrowDown:1,ArrowLeft:-7,ArrowRight:7}[e.key];
+  if(e.key==="Home"||e.key==="End"){e.preventDefault();const all=[...e.target.querySelectorAll(".hm-c")];const r=e.key==="Home"?all[0]:all[all.length-1];if(r)hmPick(r.dataset.k);return;}
+  if(mv==null)return;e.preventDefault();const n=dkey(addDays(kDate(hmSel||dkey(new Date())),mv));if(e.target.querySelector(`[data-k="${n}"]`))hmPick(n);});
 
 /* ---------- AI helper ----------
    Calls the dash-ai Supabase Edge Function (supabase/functions/dash-ai), which talks to Claude with the

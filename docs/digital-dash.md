@@ -509,3 +509,23 @@ Themes, Background, Live, Silk. A WebGL scene on its own canvas (`#bg-silk`, `si
 - Settings live in `S.settings.bg.silk` (`silkCfg()` fills in defaults): `v` style (satin, ribbon, liquid, curtain, chiffon, velvet), `pal` (one of `SILK_PALS` or "custom"), `c` [shadow, silk, sheen], `scale` fold size, `sheen`, `hue` and `cycle` (slow colour shift).
 - Shared background controls still apply: motion speed, dim, blur, film grain and Match colours (the palette comes from the silk colours through `liveScene()`).
 - **Copy and edit gestures.** On a note's text, a double-click or double-tap copies the whole note (checklist items as `- item` / `- [x] item`), and a triple-click or triple-tap opens it for editing (`padTap`, `padCopy`). A single click does nothing, so links and selecting text work normally. Enter or Space on a focused note still edits. In the floating panel, a double-click copies.
+
+### Daily focus goal, streak and focus history
+
+Built only on what's already logged per day (`dayFocusMin`: `S.focusLog` seconds, or sessions × 25 min for older days). Nothing saved is changed.
+
+- **Goal:** `S.settings.focusGoal` (minutes, default 60; presets 15/30/60/90/120/180 or custom 5–600). `S.settings.goalHist` keeps `[fromDay, minutes]`, so changing the goal only applies from that day on (`goalOn(k)`).
+- **Chip:** `#goal-chip` sits under the clock (also in full screen) with a ring for today, e.g. "38 / 60 min", plus the streak. It opens the goal dialog (`#goal-d`), which has today's ring, current and best streak, this week as small rings, freeze status, the goal setting, and a link to the history.
+- **Goal hit:** when a finished focus session pushes today past the goal, `goalAfter` plays a soft harp at 70% of the timer volume (silent if timer volume is 0) and shows "Daily goal done". Breaks never count. A session counts toward the day it ended.
+- **Streak (`streakInfo`):** consecutive days that reach their goal, counted in date order.
+  - Streak freeze: one missed day per Mon–Sun week is covered when the days on both sides count, or the next day is today and still going.
+  - Today never breaks a streak while it's still going.
+  - While a focus session that started before midnight is running, the day it started stays "today".
+- **Focus history (`focusHeatmap`):** Calendar > Week review, last 26 weeks.
+  - Each day is shaded in 5 steps relative to that day's goal (none, under half, under goal, goal, 1.5× goal). A dot marks goal days and a dashed blue outline marks freeze days.
+  - Click or tap a day, or use the arrow keys (Home/End too), to see the date, minutes, sessions and goal status in a live region.
+  - Below it: this month, best day, average per active day and longest streak.
+  - On phones the grid scrolls inside its panel and starts at the newest week.
+- **Week review KPI:** now "Goal streak".
+- **Streak reminder:** `remS().streak`, kind "streak". At 8 PM, if today's goal isn't met and there's a streak: "Keep your N-day streak · X min left to reach today's goal". Uses the same channels as the other reminders.
+- **Motion and sync:** reduced motion turns off the ring animation. Everything lives in `S`, so it syncs through `dash_state` when signed in.

@@ -1624,3 +1624,52 @@
 1661|No hay nada que copiar
 1662|Doble clic para copiar · Triple clic para editar
 1663|Doble clic para copiar
+1664|Meta diaria de enfoque
+1665|Meta diaria de enfoque:
+1666|Racha actual
+1667|Mejor racha
+1668|Meta cumplida esta semana
+1669|Todavía no
+1670|Protector de racha usado
+1671|Sin enfoque
+1672|Protector de racha listo. Si fallas un día esta semana, tu racha sigue.
+1673|Alcanza tu meta hoy para empezar una racha. Cada día que la cumplas suma uno.
+1674|Meta diaria
+1675|Minutos por día
+1676|min al día
+1677|Fijar meta
+1678|Solo cuentan las sesiones de enfoque terminadas. Los descansos no.
+1679|Ver tu historial de enfoque
+1680|Meta cumplida hoy
+1681|Meta diaria cumplida
+1682|Elige entre 5 y 600 minutos
+1683|Historial de enfoque
+1684|Las últimas 26 semanas. Más oscuro es más enfoque; un punto marca los días en que cumpliste la meta.
+1685|Termina una sesión de enfoque y tu primer cuadro se llenará aquí.
+1686|Enfoque por día de las últimas 26 semanas. Usa las flechas para moverte entre días.
+1687|Meta cumplida
+1688|Protector
+1689|Promedio por día activo
+1690|Racha de metas
+1691|Días seguidos cumpliendo tu meta
+1692|Recordatorio de racha
+1693|A las 8 p. m., si aún no cumpliste la meta de hoy
+1694|{n} / {m} min
+1695|Meta cumplida · {n} min
+1696|Racha de {n} días
+1697|de {n} min hoy
+1698|Faltan {n} min
+1699|{n} / 7 días
+1700|Meta diaria: {0}
+1701|Meta diaria cumplida · racha de {n} días
+1702|Protector de racha usado el {0}. Tendrás uno nuevo el lunes.
+1703|Meta {0}
+1704|{0}, meta cumplida
+1705|{0} de {1}
+1706|{0}: sin enfoque
+1707|{0}: todavía no
+1708|{0}: protector de racha usado
+1709|Mantén tu racha de {n} días
+1710|Faltan {n} min para la meta de hoy
+1711|1 sesión
+1712|0 días

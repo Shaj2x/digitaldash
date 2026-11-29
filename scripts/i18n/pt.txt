@@ -1624,3 +1624,52 @@
 1661|Nada para copiar
 1662|Clique duas vezes para copiar · três vezes para editar
 1663|Clique duas vezes para copiar
+1664|Meta diária de foco
+1665|Meta diária de foco:
+1666|Sequência atual
+1667|Melhor sequência
+1668|Meta cumprida nesta semana
+1669|Ainda não
+1670|Proteção de sequência usada
+1671|Sem foco
+1672|Proteção de sequência pronta. Se faltar um dia nesta semana, sua sequência continua.
+1673|Bata sua meta hoje para começar uma sequência. Cada dia cumprido soma um.
+1674|Meta diária
+1675|Minutos por dia
+1676|min por dia
+1677|Definir meta
+1678|Só contam sessões de foco concluídas. Pausas não.
+1679|Ver seu histórico de foco
+1680|Meta cumprida hoje
+1681|Meta diária cumprida
+1682|Escolha entre 5 e 600 minutos
+1683|Histórico de foco
+1684|As últimas 26 semanas. Mais escuro é mais foco; um ponto marca os dias em que você bateu a meta.
+1685|Conclua uma sessão de foco e seu primeiro quadrado aparece aqui.
+1686|Foco por dia nas últimas 26 semanas. Use as setas para mudar de dia.
+1687|Meta cumprida
+1688|Proteção
+1689|Média por dia ativo
+1690|Sequência de metas
+1691|Dias seguidos batendo a meta
+1692|Lembrete de sequência
+1693|Às 20h, se a meta de hoje ainda não foi cumprida
+1694|{n} / {m} min
+1695|Meta cumprida · {n} min
+1696|Sequência de {n} dias
+1697|de {n} min hoje
+1698|Faltam {n} min
+1699|{n} / 7 dias
+1700|Meta diária: {0}
+1701|Meta diária cumprida · sequência de {n} dias
+1702|Proteção usada em {0}. Você ganha outra na segunda.
+1703|Meta {0}
+1704|{0}, meta cumprida
+1705|{0} de {1}
+1706|{0}: sem foco
+1707|{0}: ainda não
+1708|{0}: proteção usada
+1709|Mantenha sua sequência de {n} dias
+1710|Faltam {n} min para a meta de hoje
+1711|1 sessão
+1712|0 dias

@@ -1624,3 +1624,52 @@
 1661|Không có gì để sao chép
 1662|Nhấp đúp để sao chép · Nhấp ba lần để sửa
 1663|Nhấp đúp để sao chép
+1664|Mục tiêu tập trung mỗi ngày
+1665|Mục tiêu mỗi ngày:
+1666|Chuỗi hiện tại
+1667|Chuỗi dài nhất
+1668|Đạt mục tiêu tuần này
+1669|Chưa đến
+1670|Đã dùng lượt giữ chuỗi
+1671|Không tập trung
+1672|Lượt giữ chuỗi sẵn sàng. Lỡ một ngày trong tuần này thì chuỗi vẫn giữ.
+1673|Đạt mục tiêu hôm nay để bắt đầu chuỗi. Mỗi ngày đạt được cộng thêm một.
+1674|Mục tiêu mỗi ngày
+1675|Số phút mỗi ngày
+1676|phút mỗi ngày
+1677|Đặt mục tiêu
+1678|Chỉ tính các phiên tập trung đã xong, không tính giờ nghỉ.
+1679|Xem lịch sử tập trung
+1680|Hôm nay đã đạt mục tiêu
+1681|Đã đạt mục tiêu hôm nay
+1682|Chọn từ 5 đến 600 phút
+1683|Lịch sử tập trung
+1684|26 tuần gần nhất. Càng đậm càng tập trung nhiều; dấu chấm là ngày đạt mục tiêu.
+1685|Hoàn thành một phiên tập trung để ô đầu tiên hiện ở đây.
+1686|Thời gian tập trung mỗi ngày trong 26 tuần. Dùng phím mũi tên để chuyển ngày.
+1687|Đạt mục tiêu
+1688|Giữ chuỗi
+1689|Trung bình mỗi ngày có tập trung
+1690|Chuỗi đạt mục tiêu
+1691|Số ngày liên tiếp đạt mục tiêu
+1692|Nhắc giữ chuỗi
+1693|8 giờ tối, nếu chưa đạt mục tiêu hôm nay
+1694|{n} / {m} phút
+1695|Đạt mục tiêu · {n} phút
+1696|Chuỗi {n} ngày
+1697|trên {n} phút hôm nay
+1698|Còn {n} phút
+1699|{n} / 7 ngày
+1700|Mục tiêu mỗi ngày: {0}
+1701|Đạt mục tiêu hôm nay · chuỗi {n} ngày
+1702|Đã dùng lượt giữ chuỗi vào {0}. Thứ Hai bạn có lượt mới.
+1703|Mục tiêu {0}
+1704|{0}, đạt mục tiêu
+1705|{0} trên {1}
+1706|{0}: không tập trung
+1707|{0}: chưa đến
+1708|{0}: đã dùng lượt giữ chuỗi
+1709|Giữ chuỗi {n} ngày của bạn
+1710|Còn {n} phút để đạt mục tiêu hôm nay
+1711|1 phiên
+1712|0 ngày

@@ -1624,3 +1624,52 @@
 1661|Rien à copier
 1662|Double-clic pour copier · Triple-clic pour modifier
 1663|Double-clic pour copier
+1664|Objectif de concentration du jour
+1665|Objectif du jour :
+1666|Série en cours
+1667|Meilleure série
+1668|Objectif atteint cette semaine
+1669|Pas encore
+1670|Gel de série utilisé
+1671|Aucune concentration
+1672|Gel de série prêt. Si tu manques un jour cette semaine, ta série continue.
+1673|Atteins ton objectif aujourd’hui pour lancer une série. Chaque jour réussi ajoute un.
+1674|Objectif du jour
+1675|Minutes par jour
+1676|min par jour
+1677|Définir
+1678|Seules les sessions de concentration terminées comptent. Pas les pauses.
+1679|Voir ton historique
+1680|Objectif atteint aujourd’hui
+1681|Objectif du jour atteint
+1682|Choisis entre 5 et 600 minutes
+1683|Historique de concentration
+1684|Les 26 dernières semaines. Plus foncé = plus de concentration ; un point marque les jours où tu as atteint ton objectif.
+1685|Termine une session et ta première case se remplit ici.
+1686|Concentration par jour sur 26 semaines. Utilise les flèches pour changer de jour.
+1687|Objectif atteint
+1688|Gel
+1689|Moyenne par jour actif
+1690|Série d’objectifs
+1691|Jours d’affilée avec l’objectif atteint
+1692|Rappel de série
+1693|À 20 h, si l’objectif du jour n’est pas encore atteint
+1694|{n} / {m} min
+1695|Objectif atteint · {n} min
+1696|Série de {n} jours
+1697|sur {n} min aujourd’hui
+1698|Encore {n} min
+1699|{n} / 7 jours
+1700|Objectif du jour : {0}
+1701|Objectif du jour atteint · série de {n} jours
+1702|Gel de série utilisé le {0}. Tu en as un nouveau lundi.
+1703|Objectif {0}
+1704|{0}, objectif atteint
+1705|{0} sur {1}
+1706|{0} : aucune concentration
+1707|{0} : pas encore
+1708|{0} : gel de série utilisé
+1709|Garde ta série de {n} jours
+1710|Encore {n} min pour l’objectif du jour
+1711|1 session
+1712|0 jour

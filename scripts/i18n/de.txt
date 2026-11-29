@@ -1624,3 +1624,52 @@
 1661|Nichts zum Kopieren
 1662|Doppelklick zum Kopieren · Dreifachklick zum Bearbeiten
 1663|Doppelklick zum Kopieren
+1664|Tägliches Fokusziel
+1665|Tägliches Fokusziel:
+1666|Aktuelle Serie
+1667|Beste Serie
+1668|Ziel diese Woche erreicht
+1669|Noch nicht
+1670|Serienschutz genutzt
+1671|Kein Fokus
+1672|Serienschutz bereit. Verpasst du diese Woche einen Tag, bleibt deine Serie.
+1673|Erreiche heute dein Ziel, um eine Serie zu starten. Jeder geschaffte Tag zählt eins dazu.
+1674|Tagesziel
+1675|Minuten pro Tag
+1676|Min. pro Tag
+1677|Ziel setzen
+1678|Nur beendete Fokuseinheiten zählen, Pausen nicht.
+1679|Deinen Fokusverlauf ansehen
+1680|Ziel heute erreicht
+1681|Tagesziel erreicht
+1682|Wähle zwischen 5 und 600 Minuten
+1683|Fokusverlauf
+1684|Die letzten 26 Wochen. Dunkler heißt mehr Fokus; ein Punkt markiert Tage mit erreichtem Ziel.
+1685|Beende eine Fokuseinheit, dann füllt sich hier dein erstes Kästchen.
+1686|Fokus pro Tag der letzten 26 Wochen. Mit den Pfeiltasten wechselst du den Tag.
+1687|Ziel erreicht
+1688|Schutz
+1689|Schnitt pro aktivem Tag
+1690|Zielserie
+1691|Tage in Folge mit erreichtem Ziel
+1692|Serien-Erinnerung
+1693|Um 20 Uhr, wenn das heutige Ziel noch offen ist
+1694|{n} / {m} Min.
+1695|Ziel erreicht · {n} Min.
+1696|{n}-Tage-Serie
+1697|von {n} Min. heute
+1698|Noch {n} Min.
+1699|{n} / 7 Tage
+1700|Tagesziel: {0}
+1701|Tagesziel erreicht · {n}-Tage-Serie
+1702|Serienschutz am {0} genutzt. Am Montag gibt es einen neuen.
+1703|Ziel {0}
+1704|{0}, Ziel erreicht
+1705|{0} von {1}
+1706|{0}: kein Fokus
+1707|{0}: noch nicht
+1708|{0}: Serienschutz genutzt
+1709|Halte deine {n}-Tage-Serie
+1710|Noch {n} Min. bis zum heutigen Ziel
+1711|1 Einheit
+1712|0 Tage
