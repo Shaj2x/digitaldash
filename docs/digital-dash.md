@@ -582,3 +582,21 @@ Other behaviour:
 - **Caching.** Files are named `digital-dash-assets/<name>.<hash>.js|css` and cached for a year (`vercel.json`). The service worker precaches them under a cache name that changes with every build, and serves them cache-first. If a chunk is missing because a new version was deployed while a tab was open, the page reloads once.
 - **Checking the split.** `DASH_SPLIT_REPORT=1 npm run build` lists what stayed in core and why, which core calls reach into chunks at start, chunk dependencies and contents. `__ddA.calls` in the browser shows which stand-ins had to load their chunk.
 
+## Search and share previews
+
+- Titles, descriptions, share-image alt text and canonical paths for every public page are in `scripts/seo.json`.
+- Run `python3 scripts/seo.py` after editing it. That rewrites the tag block (between `<!-- share tags: scripts/seo.py -->` and `<!-- /share tags -->`) in the app, home, privacy and terms pages.
+- The tool pages, `sitemap.xml` and `robots.txt` come from `python3 scripts/gen-tools.py`, which uses the same file.
+- Each page gets the following, all on `https://www.digitaldashdaily.com`:
+  - `<title>`, description and canonical
+  - Open Graph (`og:title`, `og:description`, `og:image` with size and alt, `og:url`, `og:type`, `og:site_name`)
+  - Twitter `summary_large_image` tags
+  - JSON-LD: the app is a free `WebApplication`, the home page adds `WebSite`, and the tools keep their `WebApplication` and `FAQPage`
+- `vercel.json` sends `digitaldashdaily.com` to `www` permanently, so links don't split.
+- Share images are 1200×630 PNGs under 300 KB:
+  - `public/og-app.png`: flip clock, goal ring and 7-day streak on midnight silk
+  - `public/og-home.png`: three clock themes on champagne silk
+  - `public/og-tools.png`: tool results on teal silk
+- The silk backgrounds are screenshots of the app's own silk background.
+- After changing an image, keep the file name the same and refresh the caches (Facebook Sharing Debugger, LinkedIn Post Inspector), or give it a new name so every site fetches it fresh.
+

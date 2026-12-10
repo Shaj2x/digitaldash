@@ -1,8 +1,10 @@
 """Writes the free tool pages (public/<tool>/index.html, public/tools/index.html), sitemap.xml and robots.txt.
 Shared look and maths: public/tools/tools.css and tools.js. Edit here, then re-run."""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import seo  # titles, descriptions, share images and canonical URLs: scripts/seo.json
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","public")  # run: python3 scripts/gen-tools.py
-SITE="https://digitaldashdaily.com"
+SITE=seo.SITE
 TOOLS=[("grade-calculator","Grade calculator","Weighted average, letter grade and GPA"),
        ("final-grade-calculator","Final grade calculator","What you need on the final"),
        ("pomodoro-timer","Pomodoro timer","25-minute focus sessions with breaks"),
@@ -15,16 +17,8 @@ def head(slug,title,desc,ld):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+{seo.tags(slug or "tools", ld)}
 <meta name="theme-color" content="#1B1B1B">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/brand/og.png">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/digital-dash-apple-180.png">
 <script src="/i18n/i18n.js"></script>
@@ -32,7 +26,6 @@ def head(slug,title,desc,ld):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/tools/tools.css">
-<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -48,7 +41,7 @@ def foot(slug):
     rel="".join(f'<a href="/{s}"><b>{n}</b><span>{d}</span></a>' for s,n,d in TOOLS if s!=slug)
     return f'''<section class="wrap more-tools" aria-labelledby="more-h"><h2 id="more-h">More free tools</h2><div class="related">{rel}</div></section>
 </main>
-<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/tools">All free tools</a><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/digital-dash-privacy">Privacy</a></nav></div></footer>
+<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/tools">All free tools</a><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
 <script src="/tools/tools.js"></script>
 '''
 def ld(slug,name,desc,faq):
@@ -59,10 +52,12 @@ def save(title,text,btn,extra=""):
     return f'''<div class="save" role="region" aria-label="Save this in Digital Dash"><b>{title}</b><p>{text}</p><div class="go">{extra}<button type="button" class="btn pri" id="save">{btn}</button></div></div>'''
 def page(slug,title,desc,eyebrow,h1,lead,tool,prose,faq,script):
     name=next(n for s,n,_ in TOOLS if s==slug)
+    desc=seo.PAGES[slug]["desc"]  # the page's search and share text (scripts/seo.json)
     html=head(slug,title,desc,ld(slug,name,desc,faq))+f'''<div class="wrap hero"><span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p>{lead}</p></div>
 <div class="wrap tool">{tool}</div>
 <article class="wrap prose">{prose}<h2>Questions</h2>{faqhtml(faq)}</article>
 '''+foot(slug)+f"<script>\n{script}\n</script>\n</body>\n</html>\n"
+    if slug=="pomodoro-timer":html=html.replace("</details></article>",'</details><p class="note" style="margin-top:28px;font-size:13px">Pomodoro Technique® and Pomodoro™ are trademarks of Francesco Cirillo. Digital Dash is not affiliated with or endorsed by him.</p></article>',1)
     os.makedirs(f"{ROOT}/{slug}",exist_ok=True);open(f"{ROOT}/{slug}/index.html","w").write(html)
 
 # ---------------- grade calculator ----------------
@@ -157,7 +152,7 @@ page("pomodoro-timer","Pomodoro Timer: Free Online Focus Timer · Digital Dash",
   <div style="height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden;margin:0 auto 18px;max-width:420px"><i id="bar" style="display:block;height:100%;width:0;background:var(--ink);transition:width 1s linear"></i></div>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn pri" id="go" style="min-width:140px">Start</button><button type="button" class="btn" id="skip">Skip</button><button type="button" class="btn" id="reset">Reset</button></div>
   <p class="note" id="count" aria-live="polite">Session 1 of 4 before a long break</p>
-  <label style="display:inline-flex;grid-auto-flow:column;align-items:center;gap:8px;margin-top:10px;font-weight:600"><input type="checkbox" id="snd" checked style="width:20px;min-height:20px"> Chime when time's up</label>
+  <label style="display:inline-flex;grid-auto-flow:column;align-items:center;gap:8px;margin-top:10px;font-weight:600;min-height:44px;cursor:pointer"><input type="checkbox" id="snd" checked style="width:20px;min-height:20px"> Chime when time's up</label>
  </section>
  <section class="card out" aria-labelledby="out-h"><h2 id="out-h">Today</h2><div id="today" aria-live="polite"><p class="muted">No sessions yet. Press Start.</p></div>
   '''+save("Save this in Digital Dash","Get these timers with study music, a session log, study rooms with friends and a weekly recap.","Add these timers to my dashboard")+'''</section>''',
@@ -274,7 +269,7 @@ out();''')
 # ---------------- hub ----------------
 hub=head("", "Free Student Tools: Grade, Final, Pomodoro, BMI and Calorie Calculators · Digital Dash",
  "Free tools for students: a weighted grade calculator, a final exam calculator, a Pomodoro timer, and BMI and calorie calculators. No sign-up.",
- {"@context":"https://schema.org","@type":"CollectionPage","name":"Free student tools","url":f"{SITE}/tools"})+'''<div class="wrap hero hub-hero"><span class="eyebrow">Free · No sign-up · Works offline</span><h1>Free student tools</h1><p>Quick calculators and a focus timer, built into Digital Dash and free to use on their own.</p></div>
+ {"@context":"https://schema.org","@type":"CollectionPage","name":"Free student tools","url":f"{SITE}/tools","description":seo.PAGES["tools"]["desc"],"isPartOf":{"@type":"WebSite","name":"Digital Dash","url":f"{SITE}/"}})+'''<div class="wrap hero hub-hero"><span class="eyebrow">Free · No sign-up · Works offline</span><h1>Free student tools</h1><p>Quick calculators and a focus timer, built into Digital Dash and free to use on their own.</p></div>
 <section class="wrap" aria-label="Tools"><ol class="tl">
 <li class="tr rv"><a href="/grade-calculator"><span class="tn" aria-hidden="true">01</span><span class="tx"><b>Grade calculator</b><span>Weighted average, letter grade and GPA</span></span>
  <span class="tdemo" aria-hidden="true"><span class="g-rows"><i>Assignments</i><em>80% × 30</em><i>Midterm</i><em>90% × 30</em></span><span class="g-out"><strong>85%</strong><small>B · GPA 3.0</small></span></span><svg class="go" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -290,7 +285,7 @@ hub=head("", "Free Student Tools: Grade, Final, Pomodoro, BMI and Calorie Calcul
 <section class="wrap hub-cta rv" aria-labelledby="cta-h"><div><div><h2 id="cta-h">Keep it all in one place</h2><p>Every tool can save straight into Digital Dash, next to your tasks, week planner and gym log.</p>
  <ul><li>Works offline</li><li>Syncs if you sign in</li><li>10 languages</li></ul></div><a class="btn pri lg" href="/digital-dash">Open Digital Dash</a></div></section>
 </main>
-<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/digital-dash-privacy">Privacy</a></nav></div></footer>
+<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
 <script src="/tools/tools.js"></script>
 <script>
 /* hub: rows rise in as they scroll into view; the timer preview counts down (still with reduced motion) */
@@ -305,7 +300,7 @@ hub=head("", "Free Student Tools: Grade, Final, Pomodoro, BMI and Calorie Calcul
 '''
 open(f"{ROOT}/tools/index.html","w").write(hub)
 # sitemap + robots
-urls=["", "tools"]+[s for s,_,_ in TOOLS]+["digital-dash-privacy.html"]
+urls=["", "digital-dash", "tools"]+[s for s,_,_ in TOOLS]+["digital-dash-privacy", "terms"]
 open(f"{ROOT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls)+"</urlset>\n")
 open(f"{ROOT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /preview\n\nSitemap: {SITE}/sitemap.xml\n")
 print("done")

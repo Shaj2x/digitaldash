@@ -5,6 +5,17 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "digitaldashdaily.com"
+        }
+      ],
+      "destination": "https://www.digitaldashdaily.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/app",
       "destination": "/digital-dash",
       "permanent": false

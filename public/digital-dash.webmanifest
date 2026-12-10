@@ -1,7 +1,11 @@
 {
   "name": "Digital Dash",
   "short_name": "Dash",
-  "description": "A study dashboard: focus timers, tasks, courses and grades, calendar and reminders.",
+  "description": "Free aesthetic study timer and planner: focus timer, tasks, streaks, a week planner and beautiful themes. Works offline.",
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "id": "/digital-dash",
   "start_url": "/digital-dash",
   "scope": "/digital-dash",
