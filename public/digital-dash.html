@@ -7,6 +7,7 @@
 <meta name="description" content="Clocks, focus timers, tasks, calendar and net worth in one customizable dashboard.">
 <meta name="theme-color" content="#1B1B1B">
 <link rel="manifest" href="/digital-dash.webmanifest">
+<script>/* paint the saved theme before the app loads (see ddBootSave) */try{var B=JSON.parse(localStorage.getItem("dd.boot")||"null");if(B){var H=document.documentElement;B.c.forEach(function(c){H.classList.add(c)});if(B.st)H.setAttribute("style",B.st);if(B.d.skin)H.dataset.skin=B.d.skin;if(B.d.style)H.dataset.style=B.d.style;window.__ddBoot=B;}else if(!localStorage.getItem("grindboard.v1")){var P=document.createElement("link");P.rel="preload";P.as="image";P.href="/brand/dd-lockup-ink.png";document.head.appendChild(P);} /* first visit: the welcome tour shows the logo */}catch(e){}</script>
 <script src="/i18n/i18n.js"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="/digital-dash-icon-192.png">
 <link rel="apple-touch-icon" href="/digital-dash-apple-180.png">
@@ -16,7 +17,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Big+Shoulders+Display:wght@500;700;800&display=swap" rel="stylesheet">
+<script>/* fonts for the saved theme only (the font picker's other fonts load when Themes opens); added by script so it never blocks the first paint */(function(){var f=["Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700","Big+Shoulders+Display:wght@500;700;800"];try{var B=window.__ddBoot;if(B&&B.f&&B.f.length)f=B.f}catch(e){}var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family="+f.join("&family=")+"&display=swap";document.head.appendChild(l)})()</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&family=Big+Shoulders+Display:wght@500;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   box-sizing:border-box;
@@ -678,7 +680,7 @@ textarea{width:100%;min-height:90px;font-size:12px}
 .brand{display:flex;align-items:center;gap:10px;font-size:22px;line-height:.92;letter-spacing:.01em;text-transform:uppercase;padding:0 8px 26px}
 .brand .mark{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:11px;background:var(--panel2);color:var(--ink)}
 .brand .mark svg{width:26px;height:26px}
-.brand .mark .mk{display:block;width:28px;height:24px;background:currentColor;-webkit-mask:url(/brand/dd-mark-256.png) center/contain no-repeat;mask:url(/brand/dd-mark-256.png) center/contain no-repeat}
+.brand .mark .mk{display:block;width:28px;height:24px;background:currentColor;-webkit-mask:url(/brand/dd-mark-64.png) center/contain no-repeat;mask:url(/brand/dd-mark-64.png) center/contain no-repeat}
 .rail{background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
 .nav{position:relative;z-index:1;transition:color var(--t-fast) ease,transform var(--t-press) var(--ease-out)}
 .nav:active{transform:scale(.97)}
@@ -1572,7 +1574,9 @@ html.lg .cal-list li{background:var(--glass-tint)}
 .tour-ic svg{width:28px;height:28px}
 #tour h2{margin:4px 0 0;font-size:20px}
 .tour-b{font-size:15px;line-height:1.55;margin:0}
-.tour-logo{width:min(300px,82%);aspect-ratio:1338/456;background:var(--ink);-webkit-mask:url(/brand/dd-lockup-640.png) center/contain no-repeat;mask:url(/brand/dd-lockup-640.png) center/contain no-repeat;margin:4px 0 6px}
+.dd-sk-stage{display:none}
+.tour-logo-img{-webkit-mask:none;mask:none;background:none;display:block;height:auto} /* the first-visit copy written into the page (default theme colours) */
+.tour-logo{width:min(300px,82%);aspect-ratio:1338/456;background:var(--ink);-webkit-mask:url(/brand/dd-lockup-mask.png) center/contain no-repeat;mask:url(/brand/dd-lockup-mask.png) center/contain no-repeat;margin:4px 0 6px}
 .tour-pick{display:grid;gap:8px}
 .tour-sub{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .tour-sk{display:flex;flex-wrap:wrap;gap:6px}
@@ -2360,7 +2364,7 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
 </style>
 </head>
 <body>
-<div id="bg-layer" aria-hidden="true"></div><canvas id="bg-live" aria-hidden="true"></canvas><canvas id="bg-silk" aria-hidden="true"></canvas><div id="bg-dim" aria-hidden="true"></div>
+<div id="bg-layer" aria-hidden="true"></div><canvas id="bg-live" aria-hidden="true"></canvas><canvas id="bg-silk" aria-hidden="true"></canvas><div id="bg-dim" aria-hidden="true"></div><script>try{if(window.__ddBoot){document.getElementById("bg-layer").style.cssText=__ddBoot.bg;document.getElementById("bg-dim").style.cssText=__ddBoot.dim;}}catch(e){}</script>
 <div class="app">
   <nav class="rail" aria-label="Sections">
     <button class="nav" data-view="focus" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lbl">Focus</span></button>
@@ -2388,6 +2392,7 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     <section class="view on" id="v-focus">
       <h1 id="greet" data-sub="t-focus">Let's get to work</h1>
       <p class="sub" id="greet-sub" data-sub="focus">Pick a clock, put your phone down, go.</p>
+      <div class="dd-sk-stage" aria-hidden="true"></div><!-- loading placeholder for the clock, shown only by the fast-start build -->
       <section class="panel getapp" id="getapp" aria-labelledby="getapp-h" hidden>
         <div class="ga-row"><span class="ga-ic" aria-hidden="true"></span><div class="ga-t"><b id="getapp-h">Get the Digital Dash app</b><span>Add it to your home screen. It opens full screen and works offline.</span></div>
           <button type="button" class="icon-btn ga-x" id="getapp-x" aria-label="Not now" title="Not now"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -2839,8 +2844,11 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
   <div class="acd-body" id="news-body"></div></div>
 </dialog>
 <dialog class="acd acd-sm" id="tour" aria-labelledby="tour-h">
-  <div class="acd-in"><div class="acd-body" id="tour-body"></div></div>
+  <div class="acd-in"><div class="acd-body" id="tour-body"><img class="tour-logo tour-logo-img" src="/brand/dd-lockup-ink.png" alt="Digital Dash" width="300" height="102"><h2 id="tour-h">Welcome to Digital Dash</h2><p class="tour-b">Your focus timer, tasks, week planner, grades and gym log in one place, made to look exactly the way you want.</p><div class="tour-dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="sr-only">Step 1 of 6</p><div class="tour-act"><button type="button" class="btn ghost" data-tour="skip">Skip</button><button type="button" class="btn" data-tour="next">Next</button></div></div></div>
 </dialog>
+<script>/* first visit: show the welcome straight away (step 1 is written out above); the app takes it over once it starts.
+   Same rules as the app's own check: not for a sign-in, room, look or tool-page link, or the home page demo. */
+try{if(!window.DASH_DEMO&&!localStorage.getItem("grindboard.v1")&&!localStorage.getItem("dd.import")&&!/access_token=|error_description=|error_code=/.test(location.hash)&&!/[?&](room|look)=/.test(location.search)&&!(JSON.parse(localStorage.getItem("digitaldash.room")||"null")||{}).code){document.getElementById("tour").showModal();window.__ddTourEarly=1;}}catch(e){}</script>
 <dialog class="acd goal-d" id="goal-d" aria-labelledby="goal-h">
   <div class="acd-in">
     <div class="acd-top"><h2 id="goal-h">Daily focus goal</h2><button class="icon-btn" type="button" data-gd="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -3397,7 +3405,7 @@ async function fitFonts(uf,cf){
   // Line box is 1.12em; move the glyphs so the digits' ink, not the font's em box, is centred
   const dy=((c.fD-c.fA)+(c.aA-c.aD))/2;h.style.setProperty("--dy",Math.max(-.2,Math.min(.2,dy)).toFixed(3)+"em");
   h.style.setProperty("--us",Math.max(.86,Math.min(1.04,Math.pow(ur.low/u.low,.8))).toFixed(3));
-  fitFontPreviews();fitClock();
+  if(themesBuilt)fitFontPreviews();fitClock();
   if(typeof moveInd==="function"){moveInd(true);document.querySelectorAll(".seg").forEach(s=>glide(s,true));}
 }
 // Each option in the font pickers shows "12:45" in its own face; size them so wide faces fit their tile
@@ -3435,7 +3443,7 @@ function applyBg(){
   L.style.background=css;
   const fl=css&&b.blur?`blur(${b.blur}px)`:"",ins=css&&b.blur?`-${b.blur*2}px`:"0";
   L.style.filter=fl;L.style.inset=ins;["#bg-live","#bg-silk"].forEach(q=>{const lc=$(q);if(lc){lc.style.filter=fl;lc.style.inset=ins;}});
-  if(b.type==="live")liveStart();else liveStop();
+  if(b.type==="live")liveStart();else if(LV.raf||LV.scene||document.documentElement.classList.contains("bg-live")||document.documentElement.classList.contains("bg-silk"))liveStop();
   h.classList.toggle("grain",!!(css&&b.grain));
   D.style.background=css?`color-mix(in srgb,var(--bg) ${b.dim}%,transparent)`:"";
   h.classList.toggle("has-bg",!!css);
@@ -3461,6 +3469,10 @@ function applyHover(){
   html.dataset.hv=st;html.style.setProperty("--hv-k",HVS.k);html.style.setProperty("--hv-dur",Math.round(200*HVS.dur)+"ms");
   html.classList.toggle("hv-light",HVS.light);
 }
+/* boot snapshot: the <html> theme attributes and the background colour, read by a tiny script in <head>
+   so the first paint already has the user's theme (live canvases are left out; they draw once the app runs) */
+function ddBootSave(){try{const h=document.documentElement,L=$("#bg-layer"),D=$("#bg-dim"),st=S.settings,uf=UIF.find(f=>f[0]===st.uiFont)||UIF[0],cf=CLF.find(f=>f[0]===st.clockFont)||CLF[0];
+  localStorage.setItem("dd.boot",JSON.stringify({c:[...h.classList].filter(c=>!/^(bg-live|bg-silk|vt-|th-)/.test(c)),st:h.getAttribute("style")||"",d:{skin:h.dataset.skin||"",style:h.dataset.style||""},bg:L?L.style.cssText:"",dim:D?D.style.cssText:"",f:[uf[4],cf[4]].filter(Boolean)}));}catch(e){}}
 function applyTheme(){
   const s=S.settings,h=document.documentElement;
   THEME_VARS.forEach(v=>h.style.removeProperty(v));
@@ -3490,14 +3502,15 @@ function applyTheme(){
   $$("#styles .sty").forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===(s.style||"soft")));
   const wasLg=h.classList.contains("lg");h.classList.toggle("lg",s.surface==="glass");
   if(wasLg!==h.classList.contains("lg"))lgModeChanged();
-  applyHover();if(HV_READY)renderHover();if(typeof renderSfx==="function"&&$("#sfx-kind"))try{renderSfx();}catch(e){}
+  applyHover();if(HV_READY&&themesBuilt)renderHover();if(typeof renderSfx==="function"&&$("#sfx-kind"))try{renderSfx();}catch(e){}
   // Native pop-ups (select menus, date and colour pickers) follow the theme's lightness
   {const bgc=getComputedStyle(h).getPropertyValue("--bg").trim(),dk=!(isHex(bgc)&&lum(bgc)>.4);h.style.colorScheme=dk?"dark":"light";
    CAL_SLOTS.forEach((c,i)=>h.style.setProperty("--cal"+i,c[dk?1:0]));
    const tc=document.querySelector('meta[name="theme-color"]');if(tc&&isHex(bgc))tc.content=bgc;}
   $$("#surface button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s.surface));
   $("#refract-f").hidden=!(LGR_OK&&s.surface==="glass");$("#refract").checked=s.refract!==false;
-  if(typeof markPresets==="function")markPresets();
+  if(themesBuilt)markPresets();
+  ddBootSave();
   const ma=matchActive();$$(".skin").forEach(b=>b.setAttribute("aria-pressed",!ma&&b.dataset.skin===s.skin));
   $("#bg-match").checked=!!s.bg.match;
   const mn=$("#match-note");mn.hidden=!ma;if(ma)mn.textContent="Your colours are matched to your background right now. Pick a theme below to switch back to a fixed scheme, or tweak the matched colours in the editor and save them as your own.";
@@ -3531,6 +3544,8 @@ function buildSkins(){
 function buildSchemeEditor(vals){
   $("#cgrid").innerHTML=SCHEME_FIELDS.map(([k,n])=>`<label><input type="color" data-ck="${k}" value="${vals[k]}">${n}</label>`).join("");
 }
+var themesBuilt=false;
+function ensureThemes(){if(themesBuilt)return;themesBuilt=true;buildThemes();applyTheme();}
 function buildThemes(){
   buildSkins();
   $("#skins").addEventListener("click",e=>{
@@ -3798,12 +3813,17 @@ function show(v){
   $$(".view").forEach(s=>{const on=s.id==="v-"+v;if(!(same&&on))s.classList.toggle("on",on);});
   $$(".nav").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));
   moveInd();
+  if(v==="themes")ensureThemes();
   if(v==="themes"){loadFonts(UIF.map(f=>f[4]).concat(CLF.map(f=>f[4])));fitFontPreviews();}
   thPreview(v==="themes");
   if(v==="calendar"){renderCal();renderWeek();renderMonthRev();} if(v==="money"){renderMoney();if(!same)drawChart();} if(v==="tasks")renderTasks();if(v==="health")renderHealth();
-  if(typeof renderPadFloat==="function")renderPadFloat();
+  if(padFloatNeeded())renderPadFloat();
   $("main").scrollTop=0;
 }
+/* Draw a panel the first time it's about to be seen (below the fold or on another tab), so startup
+   only does what's on screen. Calling the draw function directly still works any time. */
+function whenNear(sel,fn){const el=$(sel);if(!el)return;if(!("IntersectionObserver" in window)){fn();return;}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn();}},{root:$("main"),rootMargin:"150px 0px"});io.observe(el);}
 const VIEWS=["focus","tasks","calendar","money","health","themes"];
 /* Live preview in Themes: move the real #stage (clock, date, Up next, clock background) into the pinned slot
    while Themes is open, and back to its place on Focus otherwise. Moving keeps every listener and timer. */
@@ -3820,7 +3840,7 @@ if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||""))document
 // Tabs live in the URL hash (#tasks): refresh keeps your place, Back returns to the previous tab, links can point at a tab
 // The URL update is best effort: sandboxed previews (srcdoc iframes) refuse pushState, and that must never block switching tabs
 $$(".nav").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.view;show(v);if(location.hash.slice(1)!==v){try{history.pushState(null,"","#"+v);}catch(e){}}}));
-window.addEventListener("popstate",()=>{const v=location.hash.slice(1);if(shortcutLink(v))return;if(v==="week"){show("calendar");setCalMode("week",true);return;}show(VIEWS.includes(v)?v:"focus");});
+window.addEventListener("popstate",()=>{const v=location.hash.slice(1);if(shortcutLink(v))return;if(v==="week"||v==="month-review"){show("calendar");setCalMode(v==="week"?"week":"mrev",true);return;}show(VIEWS.includes(v)?v:"focus");});
 /* Home screen shortcuts (long-press the app icon): #new-task, #start-focus, #today */
 function shortcutLink(v){
   if(/^(new-task|today|start-focus)$/.test(v))try{history.replaceState(null,"",v==="start-focus"?"#focus":"#tasks");}catch(e){} /* so a reload doesn't repeat it */
@@ -4122,11 +4142,11 @@ function updTimer(){
 
 let lastSec=-1;
 function tick(force){
-  if(!tick._rc||Date.now()-tick._rc>60000){tick._rc=Date.now();rcSundayAsk();}
+  if(!tick._rc||Date.now()-tick._rc>60000){tick._rc=Date.now();const n=new Date();if(n.getDay()===0&&n.getHours()>=18)rcSundayAsk();}
   if(tick._dk!==(tick._dk=dkey(new Date())))renderGoal(); /* midnight: a new day starts at 0 */
   const d=new Date(), s=d.getSeconds();
   if(s===lastSec&&!force)return; lastSec=s;
-  rmTick();remTick();
+  if(RM.ch)rmTick();remTick();
   if(clockKind==="analog"&&s===0)syncAnalog();
   {const stg=$("#stage");if(stg&&stg.offsetWidth&&(stg.offsetWidth!==lastStage.w||stg.offsetHeight!==lastStage.h)){lastStage={w:stg.offsetWidth,h:stg.offsetHeight};}}
   const hh=hours(d), mm=d.getMinutes(), ap=S.settings.h24?"":(d.getHours()<12?"AM":"PM");
@@ -4283,7 +4303,7 @@ function renderTasks(mode){
     ${openSteps.has(t.id)?stepsHtml(t):""}${graceBar(t)}
   </div>`;}).join("");
   },mode);
-  renderPlan(); /* only draws while the week plan is showing */
+  if(!$("#plan-pane").hidden)renderPlan(); /* only draws while the week plan is showing */
   archBar();
 }
 // Let the tick draw and the strike-through land before the row moves or leaves.
@@ -5921,7 +5941,7 @@ function spAlertCheck(){const B=+S.settings.wkBudget||0;if(!B)return;const ws=we
     if(W.out<B*p)return false;const key=wk+"-"+Math.round(p*100);if(!A[key])A[key]={at:Date.now()+45000,title,body};return true;});}
 function spAdd(o){(S.spend=S.spend||[]).push(Object.assign({id:uid(),t:Date.now()},o));if(S.spend.length>5000)S.spend.splice(0,S.spend.length-5000);if(!o.inc)spAlertCheck();
   const [y,m,d]=o.d.split("-").map(Number);spWk=weekStart(new Date(y,m-1,d));save();renderSpend();renderMini();}
-$("#sp-date").value=dkey(new Date());spCats();
+$("#sp-date").value=dkey(new Date());whenNear("#v-money",spCats);
 $("#sp-kind").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;spKind=b.dataset.k;spCatTouched=false;
   $("#sp-kind").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));spCat=spKind==="in"?"pay":"food";spCats();});
 $("#sp-cats").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;spCat=b.dataset.c;spCatTouched=true;spCats();});
@@ -6225,7 +6245,7 @@ function renderAll(){
   $$("#clock-seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===S.settings.clock));
   $("#def-clock").value=S.settings.clock;
   buildClock(S.settings.clock);
-  archSweep(true);if(typeof renderHealth==="function")renderHealth();renderTasks();renderNowTask();renderMini();renderCal();renderMoney();renderSubs();renderCoursesPane();if(typeof renderShop==="function")renderShop();
+  archSweep(true);if(typeof renderHealth==="function"&&curView==="health")renderHealth();renderTasks();renderNowTask();renderMini();if(curView==="calendar")renderCal();if(curView==="money")renderMoney();renderSubs();renderCoursesPane();if(!$("#shop-pane").hidden)renderShop();
   labelFields();appBadge();
 }
 
@@ -6527,8 +6547,7 @@ $("#hv-save").addEventListener("submit",e=>{e.preventDefault();
   if(same)same.v=v;else{if(list.length>=12){toast("You can keep 12 hover presets. Delete one first.");return;}list.push({id:uid(),name,v});}
   $("#hv-name").value="";save();renderHover();toast(same?`Updated ${name}`:`Saved ${name}`);
 });
-rmq.addEventListener&&rmq.addEventListener("change",renderHover);
-renderHover();
+rmq.addEventListener&&rmq.addEventListener("change",()=>{if(themesBuilt)renderHover();});
 /* ---------- sound effects ----------
    S.settings.sfx = {on, kind, tap, tick, vol}; off until turned on in Themes. Typing sounds follow input events,
    so phone keyboards work too (never password fields), taps play on pointerdown for instant feedback, and ticking
@@ -6952,9 +6971,9 @@ async function acInit(){
   if(!window.DASH_CONFIG){ /* fetched and parsed rather than run: hosts that answer unknown paths with index.html would otherwise throw */
     try{const r=await fetch("/digital-dash-config.js",{cache:"no-store"});const t=r.ok?await r.text():"";const m=t.match(/^window\.DASH_CONFIG=(\{.*\});?\s*$/s);if(m)window.DASH_CONFIG=JSON.parse(m[1]);}catch(e){}}
   const cf=window.DASH_CONFIG;
-  try{lfRender();lfFetch();}catch(e){}
+  try{if(lfSeen||spS().lfm){lfRender();lfFetch();}}catch(e){}
   if(npSiteCid()&&npHas()&&!NP.tok)npPaint(true);
-  if(!cf||!cf.supabaseUrl||!cf.supabaseKey){AC.state="unavailable";AC.why="config";acRenderBtn();rmRender();remRender();return;}
+  if(!cf||!cf.supabaseUrl||!cf.supabaseKey){AC.state="unavailable";AC.why="config";acRenderBtn();if(!$("#room").hidden)rmRender();remRender();return;}
   /* The sign-in library is ~50 KB. Someone who has never signed in and isn't opening a room or a sign-in
      link doesn't need it for the first paint, so fetch it once the browser is idle. */
   let hasSession=false;try{hasSession=!!localStorage.getItem("digitaldash.auth");}catch(e){}
@@ -7995,6 +8014,8 @@ function padTick(n,i){const L=(n.text||"").split("\n"),m=CK_RE.exec(L[i]||"");if
 function padAddItem(n,v){v=String(v||"").replace(/[\r\n]+/g," ").trim().slice(0,300);if(!v)return;n.text=((n.text||"").replace(/\n+$/,"")+((n.text||"").trim()?"\n":"")+"[ ] "+v).slice(0,2000);n.u=Date.now();save();renderPad();}
 function padAge(ms){const m=Math.round((Date.now()-ms)/60000);return m<1?"now":m<60?m+"m":m<1440?Math.round(m/60)+"h":niceDate(dkey(new Date(ms)));}
 var padQ="",padFilt="all",padCkMode=false,padFloatOK=false;
+/* is there anything for the stuck-notes layer to show or hide? (cheap check, so startup skips it otherwise) */
+function padFloatNeeded(){return padFloatOK&&!!(S.settings.padStick||S.settings.padOnClock||document.getElementById("pad-float")||padNotes().some(n=>n.float));}
 function renderPad(){
   renderPadFloat();
   const el=$("#pad-grid");if(!el||$("#pad-pane").hidden)return;const N=padNotes();
@@ -8143,7 +8164,7 @@ function padFloatWire(el){
   el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
   addEventListener("resize",()=>{if(!el.hidden)padFloatPlace(el);});
 }
-padFloatOK=true;renderPadFloat();
+padFloatOK=true;if(padFloatNeeded())renderPadFloat();
 $("#stage-pad").addEventListener("click",()=>{S.settings.padOnClock=!S.settings.padOnClock;save();renderPad();
   if(S.settings.padOnClock){const i=$("#pad-float .pf-add input");if(i&&!padNotes().some(n=>!n.done))i.focus();toast("Quick pad is on the clock");}else toast("Quick pad is off the clock");});
 $("#pad-grid").addEventListener("click",e=>{
@@ -8169,7 +8190,7 @@ $("#pad-grid").addEventListener("click",e=>{
 $("#pad-view").addEventListener("click",e=>{if(e.target.closest('[data-pv="close"]')||e.target===e.currentTarget)e.currentTarget.close();});
 function setTaskMode(m){
   taskMode=m;$$("#task-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));glide($("#task-mode"));
-  $("#tasks-pane").hidden=m!=="tasks";$("#courses-pane").hidden=m!=="courses";$("#plan-pane").hidden=m!=="plan";$("#shop-pane").hidden=m!=="shop";$("#pad-pane").hidden=m!=="pad";if(m==="pad")renderPad();else renderPadFloat();if(m==="courses"){renderCoursesPane();gcShow();}if(m==="plan")renderPlan();if(m==="shop")renderShop();
+  $("#tasks-pane").hidden=m!=="tasks";$("#courses-pane").hidden=m!=="courses";$("#plan-pane").hidden=m!=="plan";$("#shop-pane").hidden=m!=="shop";$("#pad-pane").hidden=m!=="pad";if(m==="pad")renderPad();else if(padFloatNeeded())renderPadFloat();if(m==="courses"){renderCoursesPane();gcShow();}if(m==="plan")renderPlan();if(m==="shop")renderShop();
 }
 function renderCoursesPane(){
   if($("#courses-pane").hidden)return;const el=$("#crs-body");S.courses=S.courses||[];
@@ -8296,10 +8317,11 @@ $("#spx-live").addEventListener("click",e=>{const b=e.target.closest("[data-lf]"
   if(a==="change"){LF.edit=true;lfRender();const i=$("#lf-user");if(i){i.focus();i.select();}}
   if(a==="cancel"){LF.edit=false;lfRender();}
   if(a==="off"){const was=spS().lfm;spS().lfm="";LF.data=null;save();lfRender();toast("Stopped showing your listening",{run(){spS().lfm=was;save();lfRender();lfFetch();}});}});
+let lfSeen=false;
 const lfWant=()=>!document.hidden&&spS().lfm&&(curView==="focus"||spS().island);
 setInterval(()=>{if(lfWant())lfFetch();},15000);
 document.addEventListener("visibilitychange",()=>{if(lfWant())lfFetch();});
-lfRender();if(lfKey()&&spS().lfm)lfFetch();
+whenNear("#spx",()=>{lfSeen=true;lfRender();});if(lfKey()&&spS().lfm)lfFetch();
 /* ---------- what's new ----------
    NEWS lists releases, newest first. Each update, add an entry at the top with a new id (a date works). People who
    used the app before see the new entries once in a dialog (the last one seen is S.settings.news, so it syncs across
@@ -9606,15 +9628,18 @@ try{const pk=window.DASH_DEMO?null:JSON.parse(localStorage.getItem("dd.pick")||"
     if(typeof pk.glass==="boolean")st.surface=pk.glass?"glass":"solid";
     if(STYLES.some(x=>x[0]===pk.style))st.style=pk.style;
     pickApplied=true;localStorage.removeItem("dd.pick");}}catch(e){}
-buildThemes();fillCats();
+whenNear("#v-money",fillCats); /* category lists fill in when Net first opens */
+/* Themes is built on first open (show), or in idle time later, so startup only does what Focus needs */
+setTimeout(()=>(window.requestIdleCallback||(f=>setTimeout(f,1)))(()=>ensureThemes(),{timeout:4000}),6000);
 railInd=document.createElement("div");railInd.className="ind";railInd.setAttribute("aria-hidden","true");
 $(".rail").prepend(railInd);$(".rail").classList.add("has-ind");
 {const bd=document.createElement("div");bd.className="hbead";bd.setAttribute("aria-hidden","true");$(".rail").prepend(bd);$(".rail")._bead=bd;}
 if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>moveInd(true)).observe($(".rail"));
 ["#clock-seg","#task-filter","#bg-type","#st-type","#surface","#task-mode","#wp-mode","#crs-mode","#hl-mode"].forEach(q=>initSeg($(q)));
 if(S.accounts.length)snapshot();
-renderAll();jbRender();renderCals();renderCourses();
-npInit();
+S.goals=S.goals||[]; /* money goals list, as the Net tab used to set up at start (it now draws when opened) */
+renderAll();whenNear("#jukebox",jbRender);renderCals();renderCourses();
+if(lsGet(SPK)||/[?&](code|error)=/.test(location.search))npInit(); /* Spotify: only when connected or coming back from its sign-in */
 acBoot();
 {const v=location.hash.slice(1);if(!shortcutLink(v)){if(v==="week"||v==="month-review"){show("calendar");setCalMode(v==="week"?"week":"mrev",true);}else if(VIEWS.includes(v)&&v!=="focus")show(v);}} // deep link, e.g. digital-dash.html#tasks
 moveInd(true);
@@ -9639,7 +9664,12 @@ if(window.DASH_DEMO)window.dashDemo={
 $("#demo-rm").hidden=!S.tasks.some(t=>t.demo);
 if(!window.DASH_DEMO){if(firstRun)S.settings.news=NEWS[0].id; /* new here: the tour covers it, start caught up */
   else if((S.settings.news||"")<NEWS[0].id&&!acAuthHash)setTimeout(()=>{if(!document.querySelector("dialog[open]"))newsOpen();},1400);}
-if(firstRun&&!S.settings.welcomed&&!imported&&!acAuthHash&&!/[?&]room=/.test(location.href)&&!(lsGet(RMK)||{}).code)setTimeout(()=>{if(!$("#acct-pick").open&&!$("#acct").open&&!$("#look").open)tourOpen();},600); /* not over a sign-in or room link */
+{const want=firstRun&&!S.settings.welcomed&&!imported&&!acAuthHash&&!/[?&]room=/.test(location.href)&&!(lsGet(RMK)||{}).code; /* not over a sign-in or room link */
+  const clear=()=>!$("#acct-pick").open&&!$("#acct").open&&!$("#look").open;
+  if(window.__ddTourEarly){const d=$("#tour"); /* the page already opened step 1 */
+    if(!want||!clear()){try{d.close();}catch(e){}}else if(!d.open)tourClose(); /* closed with Esc before the app started: same as Skip */
+    else if(S.settings.skin!=="brand"){const L=$("#tour-body .tour-logo-img");if(L)L.outerHTML='<div class="tour-logo" role="img" aria-label="Digital Dash"></div>';} /* a look picked on the home page: logo in its colours */}
+  else if(want)setTimeout(()=>{if(clear())tourOpen();},600);}
 })();
 </script>
 </body>

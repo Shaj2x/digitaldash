@@ -1,9 +1,9 @@
 /* Digital Dash service worker: makes the dashboard installable and usable offline.
-   The app itself is network-first (you always get the latest version when online, the cached
+   The app page is network-first (you always get the latest version when online, the cached
    copy when not); Google Fonts are cache-first since they never change. Scope: /digital-dash* only,
    so any other pages on the same site are untouched.
    It also shows push reminders (sent by the dash-push Supabase function) and opens the app when one is tapped. */
-const CACHE = "digital-dash-v4";
+const CACHE = "digital-dash-v5";
 const FONTS = "digital-dash-fonts";
 const CORE = [
   "/digital-dash",
@@ -12,7 +12,11 @@ const CORE = [
   "/digital-dash-icon-512.png",
   "/digital-dash-maskable-512.png",
   "/digital-dash-apple-180.png",
-  "/i18n/i18n.js"
+  "/i18n/i18n.js",
+  "/brand/dd-mark-64.png",
+  "/brand/dd-lockup-mask.png",
+  "/brand/dd-lockup-ink.png",
+  /* BUILD_ASSETS */
 ];
 
 self.addEventListener("install", (e) => {
@@ -32,7 +36,18 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  if (url.origin === self.location.origin && (url.pathname.startsWith("/digital-dash") || url.pathname.startsWith("/i18n/") || url.pathname.startsWith("/fonts/"))) {
+  /* this build's split files never change under the same name: cache first */
+  if (url.origin === self.location.origin && url.pathname.startsWith("/digital-dash-assets/")) {
+    e.respondWith(
+      caches.match(req).then((m) => m || fetch(req).then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  if (url.origin === self.location.origin && (url.pathname.startsWith("/digital-dash") || url.pathname.startsWith("/i18n/") || url.pathname.startsWith("/fonts/") || url.pathname.startsWith("/brand/"))) {
     e.respondWith(
       fetch(req)
         .then((res) => {

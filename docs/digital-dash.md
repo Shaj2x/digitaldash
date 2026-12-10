@@ -2,7 +2,7 @@
 
 A personal productivity dashboard: live clocks to stay motivated while working, a to-do list with urgency levels, a calendar, a net worth tracker, and deep visual customization (themes, custom colour schemes, backgrounds, fonts, widgets).
 
-Everything lives in a single self-contained file, `public/digital-dash.html` (served at `/digital-dash.html`), with inline CSS and JS. The only build step copies `public/` to `dist/` and writes the Supabase settings file.
+Everything lives in a single self-contained file, `public/digital-dash.html` (served at `/digital-dash.html`), with inline CSS and JS. That file is the only one you edit and it runs as is. The build copies `public/` to `dist/`, writes the Supabase settings file, and splits the page for a fast first load (see "Fast start" below).
 
 ## Brand
 
@@ -442,7 +442,7 @@ The goal is that nothing teleports and nothing waits on you. Rules the code foll
 
 - Main domain: `https://digitaldashdaily.com` (Vercel, DNS at Spaceship). `usedigitaldash.vercel.app` keeps working.
 - `vercel.json` has `cleanUrls`, so pages are served without `.html`: the app is `/digital-dash` and `/app` forwards to it. Old `.html` links forward automatically (308), keeping the query and `#tab`.
-- The service worker scope stays `/digital-dash`, so offline support and push reminders carry on unchanged. Its cache is `digital-dash-v4`, which precaches `/digital-dash`.
+- The service worker scope stays `/digital-dash`, so offline support and push reminders carry on unchanged. Its cache is `digital-dash-v5-<build id>`, which precaches `/digital-dash` and every file of that build.
 - Spotify sign-in uses the page address as its redirect, so a Spotify app set up for the old address needs `https://digitaldashdaily.com/digital-dash` added as a redirect URI.
 
 ## October updates
@@ -553,3 +553,32 @@ Other behaviour:
 - **Save and Share:** "Save image" downloads a full-size PNG. "Share" uses the share sheet with the image file where supported, and downloads otherwise.
 - **Sunday nudge:** from 6 PM on Sundays, once per week (`S.settings.rcAsked`) and only if there was focus, a toast says "Your week is ready to share" with a Share button.
 - **Offline and translated:** everything is made on the device and works offline. Card text uses `T_`, so it follows the app language.
+
+## Fast start (split build)
+
+`scripts/build-dash.mjs` runs at the end of `npm run build` and rewrites only `dist/digital-dash.html`. The source file is unchanged and still works on its own.
+
+- **Script.** The app script runs as one shared global scope. Code the Focus tab needs ships in `core`. Feature code moves to chunk files, picked by name in `CHUNKS`:
+  - money and spending
+  - health
+  - AI helper
+  - study rooms
+  - share cards
+  - silk and live backgrounds
+  - sounds and timer melodies
+  - planner (week plan, shopping, courses and grades, month review, calendar import)
+  - quick pad
+  - command bar
+  - Spotify
+  - tour
+  - Themes extras
+- **Stand-ins.** In core, each moved function is a stand-in that loads its chunk on first call, then runs the real one (`scripts/dash-runtime.js`).
+- **What may move.** A function only moves if every use of it outside its chunk is a call whose result isn't used, or a listener or timer callback. Values move only if nothing outside the chunk touches them. Everything else is pulled back into core automatically. Chunks that need answers from each other load their dependencies first; ones that need each other are merged.
+- **Idle and skeletons.** After the page is idle, chunks load one by one, so tabs open instantly later. A tab waiting on a chunk shows a small skeleton (`.dd-wait`).
+- **Panels below the fold.** Panels drawn by a chunk (sounds, Spotify, the Net forms) draw the first time they're about to be seen (`whenNear`). Startup calls that do nothing for most people have cheap guards, for example `padFloatNeeded()` and `themesBuilt`.
+- **CSS.** The rules for the static first screen stay inline (`#dd-critical`). The full stylesheet loads without blocking and replaces them, and scripts only start once it's in, so nothing script-drawn is ever unstyled.
+- **First paint.** The full stylesheet and core start downloading after the first paint, so a slow connection draws the page first. On a first visit the welcome's first step is written into the page and opens straight away (`__ddTourEarly`); the app takes it over when it starts. Until core is ready, Focus shows the greeting and a clock-shaped placeholder. It's revealed in its final layout once the theme's fonts are in (capped at 1.5s), so nothing jumps.
+- **Fonts.** Only the current theme's two fonts load at start; the font picker's fonts load when Themes opens. The head script remembers the theme (`dd.boot`: html classes, colours, background, font list) so a reload paints in the right theme before any script runs.
+- **Caching.** Files are named `digital-dash-assets/<name>.<hash>.js|css` and cached for a year (`vercel.json`). The service worker precaches them under a cache name that changes with every build, and serves them cache-first. If a chunk is missing because a new version was deployed while a tab was open, the page reloads once.
+- **Checking the split.** `DASH_SPLIT_REPORT=1 npm run build` lists what stayed in core and why, which core calls reach into chunks at start, chunk dependencies and contents. `__ddA.calls` in the browser shows which stand-ins had to load their chunk.
+
