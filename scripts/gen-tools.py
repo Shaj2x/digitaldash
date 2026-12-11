@@ -24,7 +24,10 @@ def head(slug,title,desc,ld):
 <script src="/i18n/i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/dd-display-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dd-text.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/tools/tools.css">
 </head>
 <body>
@@ -41,7 +44,7 @@ def foot(slug):
     rel="".join(f'<a href="/{s}"><b>{n}</b><span>{d}</span></a>' for s,n,d in TOOLS if s!=slug)
     return f'''<section class="wrap more-tools" aria-labelledby="more-h"><h2 id="more-h">More free tools</h2><div class="related">{rel}</div></section>
 </main>
-<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/tools">All free tools</a><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/tools">All free tools</a><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/aesthetic-study-timer">Study timer</a><a href="/study-streak-tracker">Streak tracker</a><a href="/free-study-planner">Study planner</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
 <script src="/tools/tools.js"></script>
 '''
 def ld(slug,name,desc,faq):
@@ -285,7 +288,7 @@ hub=head("", "Free Student Tools: Grade, Final, Pomodoro, BMI and Calorie Calcul
 <section class="wrap hub-cta rv" aria-labelledby="cta-h"><div><div><h2 id="cta-h">Keep it all in one place</h2><p>Every tool can save straight into Digital Dash, next to your tasks, week planner and gym log.</p>
  <ul><li>Works offline</li><li>Syncs if you sign in</li><li>10 languages</li></ul></div><a class="btn pri lg" href="/digital-dash">Open Digital Dash</a></div></section>
 </main>
-<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/aesthetic-study-timer">Study timer</a><a href="/study-streak-tracker">Streak tracker</a><a href="/free-study-planner">Study planner</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
 <script src="/tools/tools.js"></script>
 <script>
 /* hub: rows rise in as they scroll into view; the timer preview counts down (still with reduced motion) */
@@ -299,8 +302,85 @@ hub=head("", "Free Student Tools: Grade, Final, Pomodoro, BMI and Calorie Calcul
 </html>
 '''
 open(f"{ROOT}/tools/index.html","w").write(hub)
+
+# ---------------- landing pages: what students search for ----------------
+LANDING=[("aesthetic-study-timer","Aesthetic study timer","Flip clock, themes, lo-fi and rain"),
+         ("study-streak-tracker","Study streak tracker","Daily goal, streaks and a focus heatmap"),
+         ("free-study-planner","Free study planner","Tasks, week plan, courses and grades")]
+def shot(src,w,h,alt,first=False):
+    return f'<img src="/media/pages/{src}.webp" width="{w}" height="{h}" alt="{alt}" decoding="async"'+(' fetchpriority="high"' if first else ' loading="lazy"')+'>'
+def feats(items): return '<ul class="feat">'+"".join(f"<li><b>{t}</b>{d}</li>" for t,d in items)+"</ul>"
+def steps(items): return '<ol class="steps">'+"".join(f"<li>{s}</li>" for s in items)+"</ol>"
+def landing(slug,eyebrow,h1,lead,cta,href,shots,body,faq,note=""):
+    p=seo.PAGES[slug];two=" two" if len(shots)>1 else ""
+    ld=[seo.app_ld(),{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]
+    rel="".join(f'<a href="/{s}"><b>{n}</b><span>{d}</span></a>' for s,n,d in LANDING if s!=slug)+'<a href="/tools"><b>Free tools</b><span>Grade, final exam, Pomodoro, BMI and calories</span></a>'
+    html=head(slug,p["title"],p["desc"],ld)+f'''<div class="wrap hero"><span class="eyebrow">{eyebrow}</span><h1>{h1}</h1><p>{lead}</p>
+<div class="cta-row"><a class="btn pri lg" href="{href}">{cta}</a><a class="btn lg" href="/">See everything it does</a></div></div>
+<div class="wrap shot{two}">{"".join(shots)}</div>
+<article class="wrap prose">{body}<h2>Questions</h2>{faqhtml(faq)}{note}</article>
+<section class="wrap more-tools" aria-labelledby="keep-h"><h2 id="keep-h">Keep exploring</h2><div class="related">{rel}</div></section>
+'''+foot(slug).split('<section class="wrap more-tools"',1)[0]+'</main>'+foot(slug).split('</main>',1)[1]+"</body>\n</html>\n"
+    os.makedirs(f"{ROOT}/{slug}",exist_ok=True);open(f"{ROOT}/{slug}/index.html","w").write(html)
+
+landing("aesthetic-study-timer","Free · No account needed","An aesthetic study timer",
+ "A flip-clock focus timer you can style down to the font on the clock. Pick a look, put on lo-fi or rain, and start a 25-minute session.",
+ "Start focusing","/digital-dash#focus",
+ [shot("timer",1400,902,"The Digital Dash focus timer at 25:00 in the Midnight theme on a purple silk background",True)],
+ "<h2>Made to look the way you study</h2><p>Most study timers are a number on a white page. Digital Dash is a <strong>Pomodoro timer you actually want on your screen</strong>: big flip digits, your colours, and a background that moves.</p>"+feats([
+  ("6 clock styles","Flip, digital, analog, words, progress rings and the focus timer."),
+  ("19 themes","Midnight, Paper, Sakura, Terminal, Velvet and more, or build your own colour scheme."),
+  ("12 clock fonts","From tall condensed numbers to mono and serif faces."),
+  ("Live backgrounds","Silk, aurora, starfield, waves, fireflies and more, or your own photo."),
+  ("Study music","Lo-fi beats, soft piano, ambient drift and kalimba, made live so it never repeats."),
+  ("Ambience","Rain, ocean, café, fireplace and brown, pink or white noise, mixed your way.")])+
+ "<h2>How it works</h2>"+steps(["Open Digital Dash. There's nothing to download and no account to make.","Pick a theme, a clock font and a background, or try a ready-made look.","Choose Focus 25, Deep 50 or your own timer and press Start. Breaks of 5 and 15 minutes are one tap away."]),
+ [("Is this study timer free?","Yes. The timer, themes, sounds and the rest of Digital Dash are free, and you don't need an account."),
+  ("Can I use it as a Pomodoro timer?","Yes. Focus 25 is a classic Pomodoro, there's Deep 50 for longer sessions, 5 and 15 minute breaks, and you can add your own timers from 10 seconds to 10 hours."),
+  ("Does it work on my phone?","Yes. It runs in any modern browser. On iPhone or Android you can add it to your home screen so it opens full screen and works offline."),
+  ("Where do the sounds come from?","They're generated live in your browser, so nothing downloads and they never loop. Mix study music with ambience like rain or café noise and set each volume."),
+  ("Can I track how much I study?","Yes. Finished focus sessions are logged, so you can set a daily goal, keep a streak and see your week.")])
+
+landing("study-streak-tracker","Free · No sign-up","A study streak tracker that keeps you going",
+ "Set a daily focus goal, keep your streak alive and watch 26 weeks of focus fill in. Miss one day? A weekly freeze has your back.",
+ "Set my daily goal","/digital-dash#focus",
+ [shot("streak",1120,1140,"Daily focus goal: 45 of 60 minutes today, a 41-day streak and this week's progress",True),shot("heatmap",1400,652,"Focus history: a 26-week heatmap with the days the goal was met marked")],
+ "<h2>Streaks that are fair</h2><p>A streak should reward showing up, not punish one bad day. Digital Dash counts <strong>finished focus sessions</strong> toward a daily goal you pick, and gives you <strong>one freeze a week</strong> for a single missed day.</p>"+feats([
+  ("Daily focus goal","15 minutes to 3 hours, or a custom amount. A ring on the Focus page fills as you go."),
+  ("Streaks and a freeze","Your current and best streak, plus a freeze each week that covers one missed day."),
+  ("26-week heatmap","Every day of the last six months. Darker means more focus, and a dot marks days you hit your goal."),
+  ("Week review","Focus time, tasks done and time by course, compared with last week."),
+  ("Share your week","Make a card with your focus time and streak to post or send to friends."),
+  ("Study rooms","Focus alongside friends and see who's working right now.")])+
+ "<h2>How it works</h2>"+steps(["Open Digital Dash and tap the goal ring on the Focus page.","Pick a daily goal, like 1 hour.","Run focus sessions. When you hit your goal, the day counts and your streak grows."]),
+ [("What counts toward my streak?","Finished focus sessions. When your focus time for the day reaches your goal, the day counts. Breaks don't."),
+  ("What's a streak freeze?","You get one each week. If you miss a single day between goal days, the freeze covers it and your streak keeps going. A new one arrives every Monday."),
+  ("Can I change my daily goal?","Yes, any time: 15 minutes, 30 minutes, 1, 1.5, 2 or 3 hours, or a custom amount. Past days keep the goal they had."),
+  ("Can it remind me?","Yes. Sign in (free) and turn on reminders to get a notification or email before your streak would end. On iPhone, add Digital Dash to your home screen first."),
+  ("Is it free?","Yes. Streaks, the heatmap, sharing and everything else are free, with no account needed.")])
+
+landing("free-study-planner","Free · Ready to use","A free study planner, Notion-style without the setup",
+ "Tasks, a week plan, courses and grades in one place that already looks good. Type “lab report friday high” and it's planned.",
+ "Plan my week","/digital-dash#plan",
+ [shot("planner",1400,831,"The Digital Dash week plan in the Paper theme with tasks on each day",True)],
+ "<h2>Everything a student planner needs, already set up</h2><p>Template planners are great if you enjoy building your system. If you'd rather <strong>start planning in the next minute</strong>, Digital Dash comes ready: a task list, a week and month plan, courses with grades and a focus timer, all in one app.</p>"+feats([
+  ("Type it, it's planned","“gym every mon wed fri 6pm” or “essay sep 30 high” becomes a task with a date, time, repeat and urgency."),
+  ("Week and month plan","Drag tasks onto days, see what's unfinished and move it to today in one tap."),
+  ("Courses and grades","Track each course and work out your grade, and what you need on the rest."),
+  ("Checklists and repeats","Break big tasks into steps and repeat tasks daily, weekly or monthly."),
+  ("Calendar","Add events and import your class schedule from an .ics file or link."),
+  ("Quick pad","Jot notes and checklists, then stick them on screen or on the clock.")])+
+ "<h2>Why not a template?</h2><p>A workspace like Notion lets you build anything, which also means building it, then maintaining it. Digital Dash is built just for studying: the planner, a focus timer, streaks and grades already work together, it saves on your device with no account, and it works offline. Sign in only if you want it to sync.</p>"+
+ "<h2>How it works</h2>"+steps(["Open Digital Dash and press Ctrl K (⌘K on a Mac) or tap search.","Type a task the way you'd say it, like “bio quiz thursday 9am”.","Open Week plan to see your week and drag tasks onto the days that work."]),
+ [("Is it really free?","Yes. Every feature is free and you don't need an account. Sign in only if you want to sync between devices."),
+  ("How is it different from a Notion template?","Notion is a flexible workspace where you build your own system. Digital Dash is ready the moment you open it, with a planner, focus timer, streaks and grades already set up for studying."),
+  ("Does it sync between my phone and laptop?","Without an account everything stays on your device. Sign in with an email link or Google and it syncs."),
+  ("Can I import my class schedule?","Yes. Import a calendar (.ics) file or link, and recurring classes show up on your calendar."),
+  ("Does it work offline?","Yes. After your first visit it works without a connection, and you can add it to your phone's home screen.")],
+ '<p class="note" style="margin-top:28px;font-size:13px">Notion is a trademark of Notion Labs, Inc. Digital Dash is not affiliated with or endorsed by Notion.</p>')
+
 # sitemap + robots
-urls=["", "digital-dash", "tools"]+[s for s,_,_ in TOOLS]+["digital-dash-privacy", "terms"]
+urls=["", "digital-dash", "tools"]+[s for s,_,_ in TOOLS]+[s for s,_,_ in LANDING]+["digital-dash-privacy", "terms"]
 open(f"{ROOT}/sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls)+"</urlset>\n")
 open(f"{ROOT}/robots.txt","w").write(f"User-agent: *\nAllow: /\nDisallow: /preview\n\nSitemap: {SITE}/sitemap.xml\n")
 print("done")

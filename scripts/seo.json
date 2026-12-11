@@ -1,35 +1,96 @@
 {
  "site": "https://www.digitaldashdaily.com",
  "pages": {
-  "app": {"path": "/digital-dash", "image": "og-app", "title": "Digital Dash: free aesthetic study timer and planner",
+  "app": {
+   "path": "/digital-dash",
+   "image": "og-app",
+   "title": "Digital Dash: free aesthetic study timer and planner",
    "desc": "A free study app for students: focus timer, tasks, streaks and a week planner, with beautiful themes. No account needed, and it works offline.",
-   "alt": "Digital Dash: a 25:00 flip-clock focus timer, a daily goal ring and a 7-day streak on a dark silk background"},
-  "home": {"path": "/", "image": "og-home", "title": "Digital Dash: the study dashboard you make your own",
+   "alt": "Digital Dash: a 25:00 flip-clock focus timer, a daily goal ring and a 7-day streak on a dark silk background"
+  },
+  "home": {
+   "path": "/",
+   "image": "og-home",
+   "title": "Digital Dash: the study dashboard you make your own",
    "desc": "Plan it, focus, make it yours. A free study dashboard with a focus timer, tasks, streaks, a week planner and grades, in themes you style. No sign-up.",
-   "alt": "Digital Dash: Plan it. Focus. Make it yours. Three clock themes side by side on a silk background"},
-  "tools": {"path": "/tools", "image": "og-tools", "title": "Free Student Tools: Grades, Pomodoro, BMI · Digital Dash",
+   "alt": "Digital Dash: Plan it. Focus. Make it yours. Three clock themes side by side on a silk background"
+  },
+  "tools": {
+   "path": "/tools",
+   "image": "og-tools",
+   "title": "Free Student Tools: Grades, Pomodoro, BMI · Digital Dash",
    "desc": "Free student tools: a weighted grade calculator, final exam calculator, Pomodoro timer, and BMI and calorie calculators. No sign-up, works on any phone.",
-   "alt": "Digital Dash free student tools: grade, final exam, Pomodoro, BMI and calorie calculators"},
-  "grade-calculator": {"path": "/grade-calculator", "image": "og-tools", "title": "Grade Calculator: Weighted Average & GPA · Digital Dash",
+   "alt": "Digital Dash free student tools: grade, final exam, Pomodoro, BMI and calorie calculators"
+  },
+  "grade-calculator": {
+   "path": "/grade-calculator",
+   "image": "og-tools",
+   "title": "Grade Calculator: Weighted Average & GPA · Digital Dash",
    "desc": "Free weighted grade calculator. Enter grades and weights to get your average, letter grade and GPA, and what you need on the rest of the course.",
-   "alt": "Digital Dash grade calculator showing an A- at 91%"},
-  "final-grade-calculator": {"path": "/final-grade-calculator", "image": "og-tools", "title": "Final Grade Calculator: What Do I Need? · Digital Dash",
+   "alt": "Digital Dash grade calculator showing an A- at 91%"
+  },
+  "final-grade-calculator": {
+   "path": "/final-grade-calculator",
+   "image": "og-tools",
+   "title": "Final Grade Calculator: What Do I Need? · Digital Dash",
    "desc": "Find out exactly what you need on your final exam. Enter your current grade, the grade you want and what the final is worth. Free, no sign-up.",
-   "alt": "Digital Dash final grade calculator showing you need 78% on the final"},
-  "pomodoro-timer": {"path": "/pomodoro-timer", "image": "og-tools", "title": "Pomodoro Timer: Free Online Focus Timer · Digital Dash",
+   "alt": "Digital Dash final grade calculator showing you need 78% on the final"
+  },
+  "pomodoro-timer": {
+   "path": "/pomodoro-timer",
+   "image": "og-tools",
+   "title": "Pomodoro Timer: Free Online Focus Timer · Digital Dash",
    "desc": "A free online Pomodoro timer: 25-minute focus sessions, 5-minute breaks and a longer break every four, with a gentle chime. Works on phone and laptop.",
-   "alt": "Digital Dash Pomodoro timer showing 25:00"},
-  "bmi-calculator": {"path": "/bmi-calculator", "image": "og-tools", "title": "BMI Calculator: BMI and Healthy Weight · Digital Dash",
+   "alt": "Digital Dash Pomodoro timer showing 25:00"
+  },
+  "bmi-calculator": {
+   "path": "/bmi-calculator",
+   "image": "og-tools",
+   "title": "BMI Calculator: BMI and Healthy Weight · Digital Dash",
    "desc": "Free BMI calculator in US or metric units. See your BMI, its category and the healthy weight range for your height, plus BMI Prime and Ponderal index.",
-   "alt": "Digital Dash BMI calculator showing a BMI of 22.1"},
-  "calorie-calculator": {"path": "/calorie-calculator", "image": "og-tools", "title": "Calorie Calculator: Maintenance, Cut or Bulk · Digital Dash",
+   "alt": "Digital Dash BMI calculator showing a BMI of 22.1"
+  },
+  "calorie-calculator": {
+   "path": "/calorie-calculator",
+   "image": "og-tools",
+   "title": "Calorie Calculator: Maintenance, Cut or Bulk · Digital Dash",
    "desc": "Free calorie calculator: find your maintenance calories (TDEE) and BMR, and how much to eat to cut, maintain or bulk, with a suggested macro split.",
-   "alt": "Digital Dash calorie calculator showing 2,340 calories a day"},
-  "privacy": {"path": "/digital-dash-privacy", "image": "og-home", "title": "Privacy Policy · Digital Dash",
+   "alt": "Digital Dash calorie calculator showing 2,340 calories a day"
+  },
+  "privacy": {
+   "path": "/digital-dash-privacy",
+   "image": "og-home",
+   "title": "Privacy Policy · Digital Dash",
    "desc": "What Digital Dash stores, where it goes and how to delete it. Signed out, everything stays on your device; signed in, it syncs to your own account.",
-   "alt": "Digital Dash: Plan it. Focus. Make it yours."},
-  "terms": {"path": "/terms", "image": "og-home", "title": "Terms of Use · Digital Dash",
+   "alt": "Digital Dash: Plan it. Focus. Make it yours."
+  },
+  "terms": {
+   "path": "/terms",
+   "image": "og-home",
+   "title": "Terms of Use · Digital Dash",
    "desc": "The rules for using Digital Dash: who can use it, what you can and can't do with it, and the limits of what we promise. Plain English, short read.",
-   "alt": "Digital Dash: Plan it. Focus. Make it yours."}
+   "alt": "Digital Dash: Plan it. Focus. Make it yours."
+  },
+  "aesthetic-study-timer": {
+   "path": "/aesthetic-study-timer",
+   "image": "og-timer",
+   "title": "Aesthetic Study Timer, Free and No Sign-Up · Digital Dash",
+   "desc": "A free aesthetic study timer: a flip-clock Pomodoro you can style with 19 themes, 12 clock fonts and silk backgrounds, plus lo-fi and rain. No account.",
+   "alt": "Digital Dash aesthetic study timer: a 25:00 flip clock with theme swatches on a purple silk background"
+  },
+  "study-streak-tracker": {
+   "path": "/study-streak-tracker",
+   "image": "og-streak",
+   "title": "Study Streak Tracker: Daily Focus Goal · Digital Dash",
+   "desc": "Track your study streak for free. Set a daily focus goal, keep your streak with a weekly freeze, and see 26 weeks of focus in a heatmap. No sign-up.",
+   "alt": "Digital Dash study streak tracker: a 41-day streak above a 26-week focus heatmap on an orange silk background"
+  },
+  "free-study-planner": {
+   "path": "/free-study-planner",
+   "image": "og-planner",
+   "title": "Free Notion-Style Study Planner, No Setup · Digital Dash",
+   "desc": "A free study planner that's ready to use, like a Notion template without the setup: tasks, a week plan, courses and grades, and a focus timer. No account.",
+   "alt": "Digital Dash free study planner: a week plan with tasks on each day on a pink silk background"
+  }
  }
 }

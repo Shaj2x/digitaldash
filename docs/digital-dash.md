@@ -598,5 +598,12 @@ Other behaviour:
   - `public/og-home.png`: three clock themes on champagne silk
   - `public/og-tools.png`: tool results on teal silk
 - The silk backgrounds are screenshots of the app's own silk background.
+- **Landing pages** for what students search for: `/aesthetic-study-timer`, `/study-streak-tracker` and `/free-study-planner`.
+  - They're made by `LANDING` in `scripts/gen-tools.py`, with their text in `scripts/seo.json`.
+  - Each has its own share image (`og-timer.png`, `og-streak.png`, `og-planner.png`) and real app screenshots in `public/media/pages/` (WebP).
+  - The screenshots are taken in demo mode with sample data only.
+  - They're linked from the footers of the home, tools and landing pages, and listed in the sitemap.
+  - To add another: add it to `seo.json` and `LANDING`, call `landing(...)`, then run the generator.
+- **Fonts on the home, tools and landing pages:** Big Shoulders and Bricolage are served from `/fonts` (Latin, preloaded) as "DD Display" and "DD Text". Google Fonts only fills in other scripts and loads without blocking.
 - After changing an image, keep the file name the same and refresh the caches (Facebook Sharing Debugger, LinkedIn Post Inspector), or give it a new name so every site fetches it fresh.
 

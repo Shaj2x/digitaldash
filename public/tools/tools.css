@@ -1,10 +1,14 @@
+/* the site's own copies of its fonts (Latin) load first; Google Fonts only fill in other scripts, without blocking the page */
+@font-face{font-family:"DD Display";font-weight:900;font-display:swap;src:url(/fonts/dd-display-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"DD Display";font-weight:500 800;font-display:swap;src:url(/fonts/dd-display-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"DD Text";font-weight:200 800;font-display:swap;src:url(/fonts/dd-text.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 /* Shared look for the free tool pages (grade, final, Pomodoro, BMI, calorie). Matches the home page. */
-:root{--bg:#1B1B1B;--bg2:#151515;--panel:#232323;--panel2:#2D2D2C;--ink:#EFEEE8;--muted:#A6A59E;--line:#3A3A38;--accent:#EFEEE8;--accent-ink:#1B1B1B;--display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);color-scheme:dark}
+:root{--bg:#1B1B1B;--bg2:#151515;--panel:#232323;--panel2:#2D2D2C;--ink:#EFEEE8;--muted:#A6A59E;--line:#3A3A38;--accent:#EFEEE8;--accent-ink:#1B1B1B;--display:"DD Display","Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--ease-out:cubic-bezier(0.23,1,0.32,1);color-scheme:dark}
 @media (prefers-color-scheme:light){:root:not(.themed){--bg:#EFEEE8;--bg2:#E5E4DD;--panel:#F8F7F3;--panel2:#E6E5DE;--ink:#1B1B1B;--muted:#55544F;--line:#D3D2CA;--accent:#1B1B1B;--accent-ink:#EFEEE8;color-scheme:light}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DD Text","Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,32px);padding-left:max(clamp(16px,4vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,32px),env(safe-area-inset-right,0px))}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px;z-index:200}
@@ -151,3 +155,15 @@ footer a:hover{color:var(--ink)}
 /* rows rise in as they scroll into view */
 .rvjs .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
 .rvjs .rv.in{opacity:1;transform:none}
+/* landing pages: app screenshots, feature grid, numbered steps */
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.shot{margin-top:8px;margin-bottom:clamp(8px,2vw,20px)}
+.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1.5px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.45);background:var(--panel)}
+.shot.two{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:start}
+@media (max-width:760px){.shot.two{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;list-style:none;padding:0;margin:18px 0 0}
+.feat li{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:16px 16px 14px;color:var(--muted);font-size:15px;line-height:1.5}
+.feat b{display:block;font:900 22px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--ink);margin-bottom:8px}
+.steps{list-style:none;counter-reset:st;padding:0;margin:14px 0 0}
+.steps li{counter-increment:st;position:relative;padding-left:46px;margin:12px 0;min-height:32px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:900 17px/1 var(--display);color:var(--ink)}

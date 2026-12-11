@@ -31,7 +31,10 @@
 <script src="/i18n/i18n.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/dd-display-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dd-text.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/tools/tools.css">
 </head>
 <body>
@@ -59,7 +62,7 @@
 <section class="wrap hub-cta rv" aria-labelledby="cta-h"><div><div><h2 id="cta-h">Keep it all in one place</h2><p>Every tool can save straight into Digital Dash, next to your tasks, week planner and gym log.</p>
  <ul><li>Works offline</li><li>Syncs if you sign in</li><li>10 languages</li></ul></div><a class="btn pri lg" href="/digital-dash">Open Digital Dash</a></div></section>
 </main>
-<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/">Home</a><a href="/digital-dash">Open app</a><a href="/aesthetic-study-timer">Study timer</a><a href="/study-streak-tracker">Streak tracker</a><a href="/free-study-planner">Study planner</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
 <script src="/tools/tools.js"></script>
 <script>
 /* hub: rows rise in as they scroll into view; the timer preview counts down (still with reduced motion) */

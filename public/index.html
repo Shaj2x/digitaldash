@@ -45,19 +45,23 @@
 <script src="/i18n/i18n.js"></script>
 <link rel="preload" href="/fonts/dd-display-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dd-display-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dd-text.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/brand/phone-poster.webp" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<!-- Google Fonts only fill in letters the site's own font files don't have (Vietnamese and other scripts), so it never holds up the page -->
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* the headline face, served from this site (Latin) so the hero never waits on Google; other scripts fall through to Big Shoulders */
 @font-face{font-family:"DD Display";font-weight:900;font-display:swap;src:url(/fonts/dd-display-900.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"DD Text";font-weight:200 800;font-display:swap;src:url(/fonts/dd-text.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:"DD Display";font-weight:500 800;font-display:swap;src:url(/fonts/dd-display-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 :root{--bg:#1B1B1B;--bg2:#151515;--panel:#232323;--panel2:#2D2D2C;--ink:#EFEEE8;--muted:#A6A59E;--line:#3A3A38;--accent:#EFEEE8;--accent-ink:#1B1B1B;--display:"DD Display","Big Shoulders Display",Impact,"Arial Narrow",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*:not(.rv),*::before{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DD Text","Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative}
 /* the logo's printed, worn texture as a faint film grain over the page */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
@@ -66,8 +70,8 @@ a{color:inherit}
 .skip:focus{left:12px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .mk,.lockup{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.mk{--m:url(/brand/dd-mark-256.png)}
-.lockup{--m:url(/brand/dd-lockup-640.png);aspect-ratio:1338/456}
+.mk{--m:url(/brand/dd-mark-128.png)}
+.lockup{--m:url(/brand/dd-lockup-mask.png);aspect-ratio:1338/456}
 /* nav */
 .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);padding-top:env(safe-area-inset-top,0px)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:66px}
@@ -320,6 +324,8 @@ footer a:hover{color:var(--ink)}
 /* reveals: hidden only when JS runs, staggered 60ms; the hero waits for the intro split (--d0) */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--d0,0s) + var(--i,0) * 60ms)}
 .js .rv.in{opacity:1;transform:none}
+/* during the first-visit intro the hero is already drawn under the panels (they reveal it as they split), so it only rises */
+.js.intro .top .rv{opacity:1}
 .js .phone.rv{transform:translateY(28px) scale(.97)}
 .js .phone.rv.in{transform:none}
 h1 .rv{display:inline-block}
@@ -373,7 +379,7 @@ html.cur,html.cur *{cursor:none!important}
 #cur{view-transition-name:cur}::view-transition-group(cur),::view-transition-new(cur){animation:none}::view-transition-old(cur){display:none}
 #cur .cd,#cur .cr,#cur .cm{position:fixed;left:0;top:0;will-change:translate}
 /* at rest: the DD mark itself, leaning a little with the way you move */
-#cur .cm{width:22px;height:19px;margin:-9.5px 0 0 -11px;background:var(--ink);-webkit-mask:url(/brand/dd-mark-256.png) center/contain no-repeat;mask:url(/brand/dd-mark-256.png) center/contain no-repeat;
+#cur .cm{width:22px;height:19px;margin:-9.5px 0 0 -11px;background:var(--ink);-webkit-mask:url(/brand/dd-mark-64.png) center/contain no-repeat;mask:url(/brand/dd-mark-64.png) center/contain no-repeat;
   filter:drop-shadow(0 0 1px color-mix(in srgb,var(--bg) 70%,transparent));scale:var(--big,1);transition:opacity .15s ease,scale .2s var(--ease-out)}
 /* shake the mouse and the mark grows big so you can find it, like a Mac cursor; JS springs --big */
 #cur.grow .cm{transition:opacity .15s ease}
@@ -499,7 +505,7 @@ html.cur,html.cur *{cursor:none!important}
     <div class="wrap">
       <div class="sec-h rv"><span class="eyebrow">Demo</span><h2 id="v-h">See it <br>in action.</h2><p>A real run through the app, recorded as it's used. No mock-ups.</p></div>
       <figure class="vid rv" id="vid-box">
-        <video id="vid" muted playsinline loop preload="none" poster="/media/demo-poster.jpg" aria-label="Digital Dash demo video" data-tall="/media/digital-dash-demo-vertical.mp4" data-tall-poster="/media/demo-poster-vertical.jpg"><source src="/media/digital-dash-demo.mp4" type="video/mp4"></video>
+        <video id="vid" muted playsinline loop preload="none" data-poster="/media/demo-poster.jpg" aria-label="Digital Dash demo video" data-tall="/media/digital-dash-demo-vertical.mp4" data-tall-poster="/media/demo-poster-vertical.jpg"><source src="/media/digital-dash-demo.mp4" type="video/mp4"></video>
         <button type="button" class="vid-big" id="vid-big" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
       </figure>
       <div class="vid-ui" id="vid-ui"><button type="button" class="btn vid-b" id="vid-play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="vid-seek"><input type="range" id="vid-seek" min="0" max="82.8" step="0.1" value="0" aria-label="Video position"><span class="vid-t" id="vid-t" translate="no" aria-hidden="true">0:00 / 1:23</span></div><button type="button" class="btn vid-b" id="vid-snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg><span>Sound on</span></button></div>
@@ -595,7 +601,7 @@ html.cur,html.cur *{cursor:none!important}
 
   <div class="cta-end wrap rv"><span class="mk" aria-hidden="true"></span><h2>Make it yours.</h2><p>Open it now. It takes seconds.</p><div class="ctas"><a class="btn pri big" href="/digital-dash">Open Digital Dash</a></div></div>
 </main>
-<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/digital-dash">Open app</a><a href="/tools">Free tools</a><a href="/grade-calculator">Grade calculator</a><a href="/pomodoro-timer">Pomodoro timer</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
+<footer><div class="wrap"><span class="mk" aria-hidden="true"></span><span>© <span id="yr"></span> Digital Dash</span><nav aria-label="Footer"><a href="/digital-dash">Open app</a><a href="/tools">Free tools</a><a href="/grade-calculator">Grade calculator</a><a href="/pomodoro-timer">Pomodoro timer</a><a href="/aesthetic-study-timer">Study timer</a><a href="/study-streak-tracker">Streak tracker</a><a href="/free-study-planner">Study planner</a><a href="/digital-dash-privacy">Privacy</a><a href="/terms">Terms</a></nav></div></footer>
 <script>
 (()=>{
   const $=s=>document.querySelector(s);
@@ -696,13 +702,13 @@ html.cur,html.cur *{cursor:none!important}
   function introEnd(){if(!intro.classList.contains("on"))return;intro.classList.remove("on");clearTimeout(introT);document.documentElement.style.overflow="";
     document.documentElement.style.setProperty("--d0","0s");}
   if(!reduce&&!ls.get("dd.intro")&&!returning){
-    ls.set("dd.intro","1");intro.classList.add("on");document.documentElement.style.overflow="hidden";introT=setTimeout(introEnd,2050);
+    ls.set("dd.intro","1");intro.classList.add("on");document.documentElement.classList.add("intro");document.documentElement.style.overflow="hidden";introT=setTimeout(introEnd,2050);
     document.documentElement.style.setProperty("--d0","1.2s");
     intro.addEventListener("click",introEnd);addEventListener("keydown",e=>{if(e.key==="Escape")introEnd();});}
 
   /* ---------- motion ---------- */
   /* reveals: the hero rises in on load (after the intro split on a first visit); everything else as it scrolls in, staggered */
-  const fontsIn=document.fonts?Promise.race([Promise.all([document.fonts.load('900 1em "DD Display"'),document.fonts.load('400 1em "Bricolage Grotesque"')]),new Promise(r=>setTimeout(r,800))]).catch(()=>{}):Promise.resolve();
+  const fontsIn=document.fonts?Promise.race([Promise.all([document.fonts.load('900 1em "DD Display"'),document.fonts.load('400 1em "DD Text"')]),new Promise(r=>setTimeout(r,600))]).catch(()=>{}):Promise.resolve();
   fontsIn.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".top .rv").forEach(el=>el.classList.add("in")))));
   const countUp=el=>{const n=+el.dataset.n,t0=performance.now();(function f(now){const p=Math.min(1,(now-t0)/900),e=1-Math.pow(1-p,4);el.textContent=Math.round(n*e);if(p<1)requestAnimationFrame(f);})(t0);};
   if("IntersectionObserver" in window){
@@ -863,11 +869,13 @@ html.cur,html.cur *{cursor:none!important}
 (()=>{const v=document.getElementById("vid");if(!v)return;
   const box=document.getElementById("vid-box"),big=document.getElementById("vid-big"),pl=document.getElementById("vid-play"),snd=document.getElementById("vid-snd");
   const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-  if(matchMedia("(max-width: 640px) and (orientation: portrait)").matches){box.classList.add("tall");v.poster=v.dataset.tallPoster;v.querySelector("source").src=v.dataset.tall;v.load();}
+  const tall=matchMedia("(max-width: 640px) and (orientation: portrait)").matches;
+  if(tall){box.classList.add("tall");v.querySelector("source").src=v.dataset.tall;v.load();}
+  const poster=()=>{if(!v.poster)v.poster=tall?v.dataset.tallPoster:v.dataset.poster;}; /* the poster loads when the video is near, not with the first screen */
   const auto=!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(navigator.connection&&navigator.connection.saveData);
   let user=false,seen=false;
   const sync=()=>{const on=!v.paused;box.classList.toggle("playing",on);pl.innerHTML=on?PAUSE:PLAY;pl.setAttribute("aria-label",on?"Pause":"Play");};
-  const go=()=>{v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+  const go=()=>{poster();v.preload="auto";const p=v.play();if(p&&p.catch)p.catch(()=>{});};
   v.addEventListener("play",sync);v.addEventListener("pause",sync);
   const toggle=()=>{user=true;if(v.paused)go();else v.pause();};
   big.addEventListener("click",toggle);pl.addEventListener("click",toggle);v.addEventListener("click",toggle);
@@ -892,11 +900,11 @@ html.cur,html.cur *{cursor:none!important}
   snd.addEventListener("click",()=>{v.muted=!v.muted;snd.setAttribute("aria-pressed",String(!v.muted));snd.querySelector("span").textContent=v.muted?"Sound on":"Sound off";if(!v.muted&&v.paused){user=true;go();}});
   if("IntersectionObserver" in window){
     new IntersectionObserver(es=>es.forEach(e=>{
-      if(e.isIntersecting&&!seen){seen=true;v.preload="metadata";}
+      if(e.isIntersecting&&!seen){seen=true;poster();v.preload="metadata";}
       if(e.intersectionRatio>=.5){if(auto&&!user&&v.paused)go();}
       else if(!v.paused&&(v.muted||!e.isIntersecting))v.pause();
     }),{threshold:[0,.5],rootMargin:"200px 0px"}).observe(box);
-  }
+  }else poster();
   sync();
 })();
 </script>
