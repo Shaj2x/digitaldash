@@ -1823,3 +1823,29 @@
 1860|Ce message n'est plus là
 1861|Message précédent
 1862|Aller au message précédent
+1863|À ta table
+1864|Ta table d'étude
+1865|Table d'étude
+1866|Ouvrir la table
+1867|Lancer une table
+1868|{n} ami en ligne
+1869|{n} amis en ligne
+1870|Invite des amis à étudier ensemble
+1871|Demander à rejoindre
+1872|Demandé
+1873|+ Inviter
+1874|Faire entrer
+1875|À une table
+1876|Activité des amis
+1877|Quand tes amis se concentrent, font une pause ou atteignent leur objectif, ça s'affiche ici.
+1878|{n} concentré(s) en ce moment
+1879|{0} est en ligne
+1880|{0} a lancé {n} min de concentration
+1881|{0} a fini une session de {n} min
+1882|{0} a fini une session
+1883|{0} s'est installé à une table
+1884|{0} veut rejoindre ta table
+1885|{0} t'a fait entrer
+1886|{0} ne peut faire entrer personne pour l'instant
+1887|Demande envoyée à {0}
+1888|{0} entre

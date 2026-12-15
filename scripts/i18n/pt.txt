@@ -1823,3 +1823,29 @@
 1860|Essa mensagem não está mais aqui
 1861|Mensagem anterior
 1862|Ir para a mensagem anterior
+1863|Na sua mesa
+1864|Sua mesa de estudos
+1865|Mesa de estudos
+1866|Abrir mesa
+1867|Começar uma mesa
+1868|{n} amigo online agora
+1869|{n} amigos online agora
+1870|Convide amigos para estudar juntos
+1871|Pedir para entrar
+1872|Pedido
+1873|+ Convidar
+1874|Deixar entrar
+1875|Numa mesa
+1876|Atividade dos amigos
+1877|Quando amigos começarem a focar, fizerem uma pausa ou baterem a meta, aparece aqui.
+1878|{n} focando agora
+1879|{0} está online
+1880|{0} começou um foco de {n} min
+1881|{0} terminou uma sessão de {n} min
+1882|{0} terminou uma sessão de foco
+1883|{0} sentou numa mesa
+1884|{0} quer entrar na sua mesa
+1885|{0} deixou você entrar
+1886|{0} não pode deixar ninguém entrar agora
+1887|Você pediu para {0} deixar você entrar
+1888|Deixando {0} entrar

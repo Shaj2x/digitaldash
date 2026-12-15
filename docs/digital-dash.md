@@ -643,7 +643,32 @@ Study rooms show as a table with up to 8 chairs and the room timer in the middle
 - **Friend invites:** signed in with Friends, each person joins their own `dash-inbox-<user id>` channel and is present there while the app is open.
   - "Invite friends" (room header) lists accepted friends with an online dot. It watches their inbox channels without showing up there, up to 25.
   - One tap sends `invite {from,code,at}` to that friend's inbox and creates a room first if you aren't in one. You can invite each friend again after 60 s.
-  - Friend rows in the weekly board also have Invite.
+  - Friend rows in the weekly board have Invite in their own column, which changes to "Invited" or "At your table" (`rmRowInv`). A green dot by the name shows who's online. On narrow screens the button shows only its icon.
+  - **Table preview** (`#fr-mini`, `rmMini`): a night study café at the top of the Friends panel. It keeps its own night colours in every theme.
+    - Warm string lights hang along the top, and a pendant lamp lights a round wooden table with a plaque.
+    - Up to 7 people sit around it as name cards (`RM_CAFE` positions; you're at the front). Focusing cards glow amber with a progress ring, break cards have a mint edge, and offline cards are faded.
+    - A mug with steam sits in front of anyone focusing or on a break. Activity shows as pastel sticky notes.
+    - Bulbs breathe slowly and steam drifts. Both pause off screen and stop with reduced motion.
+    - Narrow screens get compact stacked cards (container query at 560px).
+    - Not in a room: you and up to 7 friends, online first, with green dots. Tapping a friend's chair invites them and starts a table if needed. "Start a table" does the same and opens the invite list.
+    - In a room: who's at your table, live, with focus and break rings and the room timer on the plaque. Friends who aren't there sit in dashed chairs with a "+" to invite them. "Open table" scrolls to the room.
+    - It refreshes with the room, when invites are sent and when friends come online, and every 4 s.
+  - **Live status for friends:** your inbox presence carries `{on, s, e, l, t, gd}`: focus, break or here; when it ends; its length; whether you're at a table; and when you hit today's goal. It's only sent if "Show my focus time to friends" is on; otherwise just `{on}`. The room code is never in it. It's sent on change and checked every 4 s (`rmInboxSync`).
+    - Friends' seats show Offline, Online, At a table, On a break (mug, chair turned), or "Focusing · N min left" (ring, and the lamp's warm pool on the table).
+  - **Ask to join:** for a friend who's online and at a table, "Ask to join" sends `ask {from,at}` to their inbox.
+    - They see "… wants to join your table" (toast, card and "Let in" on your seat in their preview).
+    - "Let in" sends an invite with `ok:true`, which joins you right away, but only if you asked that friend in the last 5 minutes. Otherwise it's an ordinary invite card.
+    - "Not now", or no table to let you into, sends `ask-no`, and you're told they can't let anyone in.
+    - Requests count only from accepted friends and only within 2 minutes. You can ask each friend again after 60 s.
+  - **Friend activity:** changes in friends' status become lines in "Friend activity", the newest 5 shown, with "just now" or "N min ago" (`rmFriendLive`):
+    - came online (at most once per 10 minutes);
+    - started a focus;
+    - finished a session (only if it ran to the end);
+    - went on a break;
+    - hit their daily goal;
+    - sat down at a table.
+
+    Finishing a session or hitting the goal also gives that seat one shimmer. Nothing is saved, and the first look at a friend isn't announced.
   - Receiving: shown only if `from` is on your own accepted friends list (named from your list, not the message), and only if under 5 minutes old. It shows as a toast with Join, a card above the room, and a notification when the tab is hidden and notifications are allowed.
   - The inbox closes on sign-out. No tables are involved.
 - **Chat:** the "Chat" panel under the room (`rmC*` functions, "study room chat" block). Messages are broadcasts on the room channel (`chat {id,from,t,at}`, `typing {from}`) and are never stored: only people in the room at the time see them, and leaving clears them.

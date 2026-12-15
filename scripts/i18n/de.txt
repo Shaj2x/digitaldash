@@ -1823,3 +1823,29 @@
 1860|Diese Nachricht ist nicht mehr da
 1861|Frühere Nachricht
 1862|Zur früheren Nachricht
+1863|An deinem Tisch
+1864|Dein Lerntisch
+1865|Lerntisch
+1866|Tisch öffnen
+1867|Tisch starten
+1868|{n} Freund gerade online
+1869|{n} Freunde gerade online
+1870|Lade Freunde zum gemeinsamen Lernen ein
+1871|Beitritt anfragen
+1872|Angefragt
+1873|+ Einladen
+1874|Reinlassen
+1875|An einem Tisch
+1876|Aktivität von Freunden
+1877|Wenn Freunde fokussieren, Pause machen oder ihr Ziel erreichen, siehst du es hier.
+1878|{n} fokussieren gerade
+1879|{0} ist online
+1880|{0} hat {n} Min. Fokus gestartet
+1881|{0} hat eine {n}-Min.-Session beendet
+1882|{0} hat eine Fokus-Session beendet
+1883|{0} hat sich an einen Tisch gesetzt
+1884|{0} möchte an deinen Tisch
+1885|{0} hat dich reingelassen
+1886|{0} kann gerade niemanden reinlassen
+1887|{0} wurde gefragt
+1888|{0} wird reingelassen

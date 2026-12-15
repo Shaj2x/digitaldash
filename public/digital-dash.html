@@ -2134,7 +2134,7 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .room[hidden]{display:none}
 #fr-body{display:grid;gap:14px}
 .fr-board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.fr-row{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--panel2)}
+.fr-row{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--panel2)}
 .fr-row.me{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 60%,transparent)}
 .fr-rank{font:700 15px/1 var(--ui);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
 .fr-row:first-child .fr-rank{color:var(--accent)}
@@ -2384,7 +2384,13 @@ html.lg .rt-table{background-color:transparent}
 .rt-invc{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent) 12%,var(--panel2));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);animation:rt-in .3s var(--rt-e)}
 .rt-invc .rm-av{width:34px;height:34px;flex:none}
 .rt-invt{flex:1;min-width:0;font-size:13.5px;font-weight:600}
-.fr-inv{margin-left:8px;flex:none}
+.fr-inv{display:inline-flex;align-items:center;gap:6px;flex:none}
+.fr-inv svg{flex:none}
+.fr-inv[disabled]{opacity:1;color:var(--muted);cursor:default}
+.fr-inx{font-size:12px;color:var(--muted);white-space:nowrap}
+.fr-on{display:none;width:8px;height:8px;margin-left:7px;border-radius:50%;background:var(--good,#1F9D6B);vertical-align:middle;box-shadow:0 0 0 2px color-mix(in srgb,var(--good,#1F9D6B) 25%,transparent)}
+.fr-row.online .fr-on{display:inline-block}
+@media (max-width:560px){.fr-inv .fr-invl{display:none}.fr-inv{padding:0 10px}}
 html.lg .rt-invp,html.lg .rt-stats>div{background:var(--glass-tint)}
 
 /* room chat */
@@ -2442,6 +2448,94 @@ html.lg .rc{background:var(--glass-tint)}
 .rt-say.on{opacity:1;transform:translate(-50%,0)}
 .rt-say i{font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .rt-seat[data-side=t] .rt-say{bottom:auto;top:calc(100% + 4px)}
+
+/* study table preview (Friends panel): a night study caf茅. The scene keeps its own night colours in every theme */
+.rmini{display:grid;gap:14px;margin:0 0 4px;padding:16px;border-radius:18px;background:var(--panel2)}
+.rmini:empty{display:none}
+.rmini-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rmini-hd>div{display:grid;gap:2px;min-width:0}
+.rmini-hd b{font-size:15px}.rmini-hd span{font-size:12.5px;color:var(--muted)}
+.rc-cafe{--wood:#8a5a36;--wood2:#5b3a22;--brass:#c9a46a;--cream:#f6ecdc;--lamp:#ffd08a;--e:cubic-bezier(0.23,1,0.32,1);
+  position:relative;height:430px;border-radius:20px;overflow:hidden;container-type:inline-size;isolation:isolate;color:var(--cream);
+  background:radial-gradient(60% 42% at 50% 56%,rgba(255,176,96,.13),transparent 70%),radial-gradient(130% 95% at 50% 0%,#2d2448 0%,#191431 52%,#100c1f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.04)}
+.rc-cafe::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 80% at 50% 120%,rgba(0,0,0,.45),transparent 60%)}
+/* string lights */
+.rc-lights{position:absolute;left:0;right:0;top:0;height:34px;z-index:1}
+.rc-lights svg{position:absolute;inset:0 0 auto;width:100%;height:34px}
+.rc-lights i{position:absolute;left:var(--bx);top:var(--by);width:7px;height:9px;margin-left:-3.5px;border-radius:45% 45% 50% 50%;background:#ffd9a0;
+  box-shadow:0 0 6px 2px rgba(255,196,120,.55),0 0 18px 6px rgba(255,170,90,.18);animation:rc-glow 5.5s ease-in-out var(--bd) infinite alternate}
+.rc-lights i:nth-child(3n){background:#ffc2b4;box-shadow:0 0 6px 2px rgba(255,160,140,.5),0 0 18px 6px rgba(255,140,120,.16)}
+.rc-lights i:nth-child(4n){background:#fff1c9}
+@keyframes rc-glow{from{opacity:.72}to{opacity:1}}
+/* pendant lamp and its light on the table */
+.rc-cord{position:absolute;left:50%;top:0;width:1.5px;height:19%;margin-left:-.75px;background:linear-gradient(rgba(255,236,210,.15),rgba(255,236,210,.35));z-index:1}
+.rc-lamp{position:absolute;left:50%;top:19%;width:46px;height:22px;margin-left:-23px;z-index:2;border-radius:24px 24px 6px 6px;
+  background:linear-gradient(#3b2a1e,#24180f);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 14px -6px rgba(0,0,0,.7)}
+.rc-lamp::after{content:"";position:absolute;left:50%;bottom:-5px;width:16px;height:8px;margin-left:-8px;border-radius:0 0 8px 8px;background:#fff3d6;box-shadow:0 0 14px 6px rgba(255,208,140,.55)}
+.rc-cone{position:absolute;left:30%;right:30%;top:calc(19% + 20px);bottom:44%;z-index:1;pointer-events:none;
+  clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);background:linear-gradient(rgba(255,212,150,.30),rgba(255,212,150,.04) 85%);filter:blur(3px)}
+/* the round table */
+.rc-table{position:absolute;left:31%;right:31%;top:34%;bottom:30%;z-index:1;border-radius:50%;display:grid;place-items:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .19' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .11 0 0 0 0 .04 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/360px 160px,
+    radial-gradient(130% 120% at 50% 20%,color-mix(in srgb,var(--wood) 82%,var(--panel2)),color-mix(in srgb,var(--wood2) 88%,var(--panel2)));
+  border:1px solid color-mix(in srgb,var(--wood2) 70%,#000);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -8px 0 color-mix(in srgb,var(--wood2) 85%,#000),0 26px 40px -18px rgba(0,0,0,.8)}
+.rc-table::before{content:"";position:absolute;inset:8% 14%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,150,.30),transparent);pointer-events:none}
+.rc-plq{position:relative;white-space:nowrap;padding:5px 14px;border-radius:11px;background:linear-gradient(#2a1c13,#1e140d);border:1px solid color-mix(in srgb,var(--brass) 45%,transparent);color:var(--cream);font:700 12.5px/1.2 var(--ui);letter-spacing:.03em;font-variant-numeric:tabular-nums;box-shadow:0 6px 14px -6px rgba(0,0,0,.7)}
+/* friends as glowing name cards */
+.rc-card{position:absolute;left:var(--x);top:var(--y);z-index:3;width:178px;margin-left:-89px;transform:translateY(-50%);display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:4px 9px;padding:9px 10px;border-radius:14px;text-align:left;
+  background:linear-gradient(rgba(255,246,232,.09),rgba(255,246,232,.05));border:1px solid rgba(255,232,205,.16);box-shadow:0 10px 24px -14px rgba(0,0,0,.8);
+  transition:opacity .45s ease,filter .45s ease,border-color .45s ease,box-shadow .45s ease}
+.rc-card.focus{border-color:rgba(255,196,120,.6);box-shadow:0 0 0 1px rgba(255,196,120,.18),0 10px 30px -10px rgba(255,170,90,.55)}
+.rc-card.brk{border-color:rgba(130,220,180,.5);box-shadow:0 0 0 1px rgba(130,220,180,.12),0 10px 26px -12px rgba(110,210,170,.4)}
+.rc-card.off{opacity:.5;filter:saturate(.25)}
+.rc-card.ghost{background:rgba(255,246,232,.03);border-style:dashed;border-color:rgba(255,232,205,.28)}
+.rc-av{position:relative;width:40px;height:40px;display:grid;place-items:center;grid-row:span 2}
+.rc-av .rm-av{width:36px;height:36px;font-size:14px}
+.rc-card .rmini-ring{inset:-1px}
+.rc-card.brk .rmini-ring{--rc:#7fd8b0}
+.rc-tx{display:grid;gap:1px;min-width:0}
+.rc-card .rmini-n{font-size:13px;font-weight:700;color:var(--cream);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-card .rmini-l{font-size:11.5px;line-height:1.3;color:rgba(246,236,220,.66);max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rc-card.focus .rmini-l{color:#ffcf8f}.rc-card.brk .rmini-l{color:#9be3c2}
+.rc-card .rmini-a{grid-column:2;justify-self:start;margin:2px 0 0;min-height:26px;padding:0 10px;border-radius:999px;border:0;background:#f4e8d2;color:#2a1c13;font:700 11.5px/1 var(--ui);cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.rc-card .rmini-a.go{background:#ffc37a}
+.rc-card .rmini-a[disabled]{background:rgba(255,246,232,.12);color:rgba(246,236,220,.7);cursor:default}
+@media (hover:hover) and (pointer:fine){.rc-card .rmini-a:not([disabled]):hover{background:#fff6e6}}
+.rc-card::after{content:"";position:absolute;inset:-1px;border-radius:14px;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%) 0 0/260% 100% no-repeat}
+.rc-card.shine::after{animation:rt-shine .9s var(--e)}
+/* a mug on the table in front of anyone focusing or on a break, with a little steam */
+.rc-mug{position:absolute;left:var(--x);top:var(--y);z-index:2;width:20px;height:20px;margin:-10px 0 0 -10px;color:var(--cream);filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.rc-mug svg{width:20px;height:20px}
+.rc-mug i{position:absolute;left:6px;top:-9px;width:3px;height:9px;border-radius:3px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.55));opacity:0;animation:rc-steam 3.4s ease-out infinite}
+.rc-mug i+i{left:11px;animation-delay:1.7s}
+@keyframes rc-steam{0%{opacity:0;transform:translateY(4px) scaleY(.6)}35%{opacity:.6}100%{opacity:0;transform:translateY(-8px) scaleY(1.1)}}
+.rc-more{position:absolute;right:14px;bottom:12px;z-index:3;padding:3px 9px;border-radius:999px;background:rgba(255,246,232,.1);font:700 12px/1.4 var(--ui)}
+.rmini.paused .rc-lights i,.rmini.paused .rc-mug i{animation-play-state:paused}
+/* friend activity as sticky notes */
+.rmini-feed{display:grid;gap:8px}
+.rmini-fh{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rc-notes{list-style:none;margin:0;padding:10px 4px 6px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.rc-note{position:relative;flex:none;width:168px;min-height:84px;scroll-snap-align:start;display:grid;align-content:space-between;gap:8px;padding:14px 12px 10px;border-radius:3px 3px 10px 3px;
+  background:var(--nc);color:#3a2e26;transform:rotate(var(--rot));box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 16px -10px rgba(0,0,0,.55);animation:rc-note .35s var(--ease-out,ease)}
+.rc-note::before{content:"";position:absolute;left:50%;top:-7px;width:46px;height:14px;margin-left:-23px;background:rgba(255,255,255,.45);box-shadow:0 1px 2px rgba(0,0,0,.12);transform:rotate(calc(var(--rot)*-1.5))}
+.rc-note .rmini-ft{font-size:13px;line-height:1.35;font-weight:600;white-space:normal;overflow:visible}
+.rc-note time{font-size:11px;color:rgba(58,46,38,.62)}
+@keyframes rc-note{from{opacity:0;transform:translateY(-6px) rotate(var(--rot))}}
+.rmini-fe{margin:0;font-size:12.5px;color:var(--muted)}
+.rt-invc.ask{background:color-mix(in srgb,var(--good,#1F9D6B) 12%,var(--panel2));border-color:color-mix(in srgb,var(--good,#1F9D6B) 35%,transparent)}
+html.lg .rmini{background:var(--glass-tint)}
+/* narrow: compact cards (avatar, name, status, button stacked) */
+@container (max-width:560px){
+  .rc-card{left:var(--nx);top:var(--ny);width:78px;margin-left:-39px;grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:8px 6px}
+  .rc-av{grid-row:auto}.rc-card .rmini-a{grid-column:1;justify-self:center;padding:0 8px;font-size:11px}
+  .rc-card .rmini-l{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+  .rc-mug{left:var(--nx);top:var(--ny)}
+  .rc-table{left:30%;right:30%;top:43%;bottom:35%}
+  .rc-plq{padding:4px 9px;font-size:11px;white-space:nowrap}
+  .rc-cone{left:22%;right:22%;bottom:46%}
+}
+@media (max-width:560px){.rmini{padding:14px 10px}.rc-cafe{height:470px}}
+@media (prefers-reduced-motion:reduce){.rc-lights i,.rc-mug i{animation:none}.rc-mug i{opacity:.35}.rc-card.shine::after,.rc-note{animation:none}.rc-card{transition:opacity .2s ease}}
 /* phones: four chairs above the table and four below */
 @container (max-width:540px){
   .rt-stage{height:450px}
@@ -7537,6 +7631,7 @@ $("#acct").addEventListener("click",e=>{
 const RM={ch:null,code:"",peers:[],group:null,applied:0,sig:"",status:"",follow:true,share:false,me:null,sv:0,
   tv:"table",nz:true,away:null,gd:0,lp:0,pt:0,nudged:{},demo:false,
   intent:"",ck:null,ask:"",snd:-1,hear:true,inv:[],sent:{},fch:{},onl:{},inbox:null,invOpen:false,
+  fst:{},feed:[],asked:{},asks:[],fshine:{},isig:"",iT:0,
   msgs:[],mids:new Set(),ty:{},tyS:0,cs:[],rx:{},unread:0,chatOpen:true,muted:new Set(),cbase:null};
 const RMK="digitaldash.room",RM_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const rmCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>RM_ABC[b%RM_ABC.length]).join("");
@@ -7660,7 +7755,7 @@ function rmRender(note){
   if(!RM.ch){
     const me=rmMe();$("#rm-sub").textContent="Focus alongside friends. See who's working and start timers together.";hact._html="";
     hact.innerHTML=rmCanInvite()?`<button type="button" class="btn small rt-invb" data-rm="invp" aria-expanded="${RM.invOpen}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg>Invite friends</button>`:"";
-    body._html="";body._mode="";body.innerHTML=`<form class="rm-join" id="rm-join" autocomplete="off">${AC.user?"":`<label class="rm-f"><span>Your name</span><input type="text" id="rm-name" maxlength="24" value="${esc(me.name)}" placeholder="What friends see"></label>`}
+    rmMini();body._html="";body._mode="";body.innerHTML=`<form class="rm-join" id="rm-join" autocomplete="off">${AC.user?"":`<label class="rm-f"><span>Your name</span><input type="text" id="rm-name" maxlength="24" value="${esc(me.name)}" placeholder="What friends see"></label>`}
       <label class="rm-f"><span>Room code</span><input type="text" id="rm-code" maxlength="7" placeholder="ABC-123" autocapitalize="characters" spellcheck="false"></label>
       <div class="rm-btns"><button class="btn ghost" type="submit">Join</button><button class="btn" type="button" data-rm="create">Create a room</button></div></form>
       <p class="ac-priv">Anyone with the room code sees your name and whether you're focusing. Share codes only with people you know.</p>`;
@@ -7687,12 +7782,13 @@ function rmRender(note){
     rmTable(peers,g);
     const c=body.querySelector(".rm-ctl"),typing=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rm==="intent"&&c.contains(document.activeElement);
     if(c._html!==ctl&&!typing){c._html=ctl;c.innerHTML=ctl;if(fk){const n=c.querySelector(fk);if(n)n.focus();}}
-    return;
+    rmMini();return;
   }
   const html=`<ul class="rm-list">${peers.map(rmPeerHtml).join("")}</ul>`+ctl;
   if(body._mode!=="list"){body._mode="list";body._html="";}
   const typing=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rm==="intent"&&body.contains(document.activeElement);
   if(html!==body._html&&!typing){body._html=html;body.innerHTML=html;if(fk){const n=body.querySelector(fk);if(n)n.focus();}}
+  rmMini();
 }
 function rmTick(){
   if(!RM.ch)return;
@@ -8035,6 +8131,127 @@ function rmCDemoReply(m){const lines=/\?$/.test(m.t)?["good question, no idea 馃
   const id=m.re&&m.re.from!==RM.me.id&&RM.peers.some(p=>p.id===m.re.from)?m.re.from:["d1","d2","d3","d4"].find(x=>RM.peers.some(p=>p.id===x&&p.id!==RM.me.id))||"d1";
   setTimeout(()=>rmCDemoSay(id,lines[Math.floor(Math.random()*lines.length)],{id:m.id,from:m.from,t:m.t}),900);}
 
+/* ---------- study table preview in the Friends panel ----------
+   A small table: in a room it shows who's sitting there, live; otherwise you and your friends, with who's online.
+   Tapping a friend's chair invites them (and starts a table if you don't have one). */
+const RM_INVI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg>';
+function rmRowInv(x){ /* the Invite control on a leaderboard row */
+  const id=x.user_id||"",here=RM.ch&&RM.peers.some(p=>p.id===id),sent=RM.sent[id]&&Date.now()-RM.sent[id]<6e4;
+  if(here)return `<span class="fr-inx">At your table</span>`;
+  return `<button type="button" class="btn ghost small fr-inv" data-fr="inv" data-id="${esc(id)}" aria-label="Invite ${esc(x.name)} to study"${sent?" disabled":""}>${RM_INVI}<span class="fr-invl">${sent?"Invited":"Invite"}</span></button>`;
+}
+function rmMiniAv(id,name,pic){return `<span class="rm-av" style="--h:${rmHue(id)}" aria-hidden="true">${pic?`<img src="${pic}" alt="">`:esc((name||"?").charAt(0).toUpperCase())}</span>`;}
+function rmInboxSync(force){ /* what friends see about you: online, and (if you share focus time) your status */
+  const met=typeof dayMet==="function"&&dayMet(dkey(new Date()));if(met&&RM.met===false)RM.gd=Date.now();RM.met=!!met;
+  if(!RM.inbox)return;const share=!(FR.prof&&FR.prof.share_focus===false);
+  const st=share?{on:1,s:T.running?(T.kind==="focus"?"focus":"break"):"here",e:T.running?Math.round(T.end):0,l:T.running?Math.round(T.len):0,t:RM.ch&&!RM.demo?1:0,gd:RM.gd||0}:{on:1};
+  const sig=JSON.stringify(st);if(sig===RM.isig&&!force)return;RM.isig=sig;RM.inbox.track(st).catch(()=>{});
+}
+function rmToInbox(fid,event,payload){ /* send to a friend's inbox once its channel is connected (waits up to 3 s) */
+  rmWatch();const c=RM.fch[fid];if(!c)return;let n=0;
+  const go=()=>{if(c.state==="joined"||n++>=12)c.send({type:"broadcast",event,payload}).catch(()=>{});else setTimeout(go,250);};go();
+}
+function rmFriendLive(f,m){ /* a friend's live status from their inbox; changes become activity */
+  const id=f.user_id,prev=RM.fst[id],now=Date.now(),num=(v,max)=>Math.min(max,Math.max(0,Number(v)||0));
+  const cur=m&&typeof m==="object"?{on:1,s:["focus","break","here"].includes(m.s)?m.s:"",e:num(m.e,9e15),l:num(m.l,36000),t:m.t===1?1:0,gd:num(m.gd,9e15)}:{on:0,s:"",e:0,l:0,t:0,gd:0};
+  RM.fst[id]=cur;if(!prev)return; /* the first look isn't news */
+  const nm=f.name||"A friend",add=(txt,shine)=>{RM.feed.unshift({id:now+":"+id+":"+RM.feed.length,uid:id,name:nm,avatar:f.avatar||"",txt,at:now});RM.feed=RM.feed.slice(0,20);if(shine)RM.fshine[id]=now;};
+  if(cur.on&&!prev.on&&(!prev.seen||now-prev.seen>6e5)){cur.seen=now;add(`${nm} is online`);}else cur.seen=prev.seen;
+  if(cur.s==="focus"&&prev.s!=="focus")add(cur.l>=60?`${nm} started a ${Math.round(cur.l/60)} min focus`:`${nm} started focusing`);
+  if(prev.s==="focus"&&cur.s!=="focus"&&prev.e&&now>=prev.e-15000)add(prev.l>=60?`${nm} finished a ${Math.round(prev.l/60)} min session`:`${nm} finished a focus session`,true);
+  else if(cur.s==="break"&&prev.s!=="break")add(`${nm} is on a break`);
+  if(cur.gd>prev.gd&&now-cur.gd<6e5)add(`${nm} hit their daily goal`,true);
+  if(cur.t&&!prev.t)add(`${nm} sat down at a table`);
+}
+function rmAsk(fid){ /* ask a friend who's at a table to let you in */
+  const f=rmFriends().find(x=>x.user_id===fid);if(!f)return;
+  if(RM.asked[fid]&&Date.now()-RM.asked[fid]<6e4)return;
+  RM.asked[fid]=Date.now();toast(`Asked ${f.name||"your friend"} to let you in`);setTimeout(rmMini,60500);rmMini();
+  if(RM.demo){setTimeout(()=>rmGotInvite({from:fid,code:"DEMOTB",at:Date.now(),ok:true}),2200);return;}
+  rmToInbox(fid,"ask",{from:AC.user.id,at:Date.now()});
+}
+function rmGotAsk(p){
+  if(!p||typeof p!=="object")return;const from=rmStr(p.from,64),at=rmNum(p.at);
+  const f=(FR.list||[]).find(x=>x.user_id===from&&x.state==="friend");if(!f||Math.abs(Date.now()-at)>12e4)return;
+  if(!RM.ch||RM.demo){rmToInbox(from,"ask-no",{from:AC.user.id,at:Date.now()});return;} /* no table to let them into */
+  if(RM.peers.some(x=>x.id===from))return;
+  const nm=f.name||"A friend";RM.asks=[{from,name:nm,avatar:f.avatar||"",at:Date.now()}].concat(RM.asks.filter(x=>x.from!==from)).slice(0,3);
+  const msg=`${nm} wants to join your table`;toast(msg,{label:"Let in",run:()=>rmLetIn(from)});
+  if(document.hidden&&typeof Notification!=="undefined"&&Notification.permission==="granted")try{new Notification("Digital Dash",{body:T_(msg),icon:"/digital-dash-icon-192.png",tag:"dd-ask-"+from});}catch(e){}
+  rmRender();rmMini();
+}
+function rmLetIn(from){
+  const a=RM.asks.find(x=>x.from===from);if(!a||!RM.ch)return;RM.asks=RM.asks.filter(x=>x!==a);
+  rmToInbox(from,"invite",{from:AC.user.id,code:RM.code,at:Date.now(),ok:true});toast(`Letting ${a.name} in`);rmRender();rmMini();
+}
+function rmNotNow(from){
+  const a=RM.asks.find(x=>x.from===from);if(!a)return;RM.asks=RM.asks.filter(x=>x!==a);
+  rmToInbox(from,"ask-no",{from:AC.user.id,at:Date.now()});rmRender();rmMini();
+}
+function rmGotAskNo(p){
+  if(!p||typeof p!=="object")return;const from=rmStr(p.from,64),f=(FR.list||[]).find(x=>x.user_id===from&&x.state==="friend");
+  if(!f||!RM.asked[from])return;delete RM.asked[from];toast(`${f.name||"Your friend"} can't let anyone in right now`);rmMini();
+}
+const rmAgo=at=>{const m=Math.floor((Date.now()-at)/6e4);return m<1?T_("just now"):m<60?T_(`${m} min ago`):T_(`${Math.floor(m/60)} h ago`);};
+const RM_MUG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h9v5.5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="rgba(176,112,74,.75)"/><path d="M13 10h1.4a2 2 0 0 1 0 4H13"/><path d="M7 6.2c0-1.1 1-1.1 1-2.2M10.2 6.2c0-1.1 1-1.1 1-2.2" opacity=".6"/></svg>';
+function rmMini(){
+  const box=$("#fr-mini");
+  $$("#friends .fr-row[data-uid]").forEach(r=>{const id=r.dataset.uid;r.classList.toggle("online",!!RM.onl[id]);
+    const x=(FR.board||[]).find(b=>b.user_id===id),c=r.lastElementChild;if(x&&!x.is_me&&c&&(c.classList.contains("fr-inv")||c.classList.contains("fr-inx"))){const h=rmRowInv(x);if(c.outerHTML!==h)c.outerHTML=h;}});
+  if(!box)return;
+  if(!RM.demo&&AC.user&&AC.sb)rmWatch(); /* who's online (listens quietly on friends' inboxes) */
+  const fr=rmFriends(),seats=[],now=Date.now();let title,sub,btn,plaque;
+  /* a friend's seat, from their live status */
+  const friendSeat=(f,ghost)=>{const st=RM.fst[f.user_id]||{},on=!!RM.onl[f.user_id],ask=RM.asks.find(x=>x.from===f.user_id);
+    let k=!on?"off":st.s==="focus"&&st.e>now?"focus":st.s==="break"&&(!st.e||st.e>now)?"brk":st.t?"tbl":"on",line;
+    line=k==="off"?T_("Offline"):k==="focus"?`${T_("Focusing")} 路 ${T_(rmLeft(st.e))}`:k==="brk"?T_("On a break"):k==="tbl"?T_("At a table"):T_("Online");
+    const sent=RM.sent[f.user_id]&&now-RM.sent[f.user_id]<6e4,asked=RM.asked[f.user_id]&&now-RM.asked[f.user_id]<6e4;
+    let act="";
+    if(ask)act=`<button type="button" class="rmini-a go" data-fr="mini-let" data-id="${esc(f.user_id)}">Let in</button>`;
+    else if(on&&st.t&&!(RM.ch&&RM.peers.some(p=>p.id===f.user_id)))act=`<button type="button" class="rmini-a" data-fr="mini-ask" data-id="${esc(f.user_id)}"${asked?" disabled":""}>${asked?"Asked":"Ask to join"}</button>`;
+    else if(on)act=`<button type="button" class="rmini-a" data-fr="mini-inv" data-id="${esc(f.user_id)}"${sent?" disabled":""} aria-label="${sent?`Invited ${esc(f.name)}`:`Invite ${esc(f.name)} to study`}">${sent?"Invited":"+ Invite"}</button>`;
+    return {id:f.user_id,name:f.name,pic:f.avatar,k:(ghost?"ghost ":"")+k,line,act,p:k==="focus"&&st.l?Math.min(1,1-(st.e-now)/(st.l*1000)):0};};
+  if(RM.ch){
+    const live=rmCleanPeer(rmState()),all=[live].concat(RM.peers.filter(p=>p.id!==RM.me.id));
+    all.slice(0,7).forEach(p=>{const k=rmKind(p),[l1,l2]=rmLines(p,k);seats.push({id:p.id,name:p.id===RM.me.id?T_("You"):p.name,avn:p.name,pic:p.id===RM.me.id?frPic():p.pic,
+      k:k==="focus"?"focus":k==="break"?"brk":k==="idle"||k==="gone"||k==="away"?"off":"on",line:T_(l1)+(l2?" 路 "+T_(l2):""),p:(k==="focus"||k==="break")&&p.len?Math.min(1,1-(p.ends-now)/(p.len*1000)):0});});
+    const f=all.filter(p=>rmKind(p)==="focus").length;title="Your study table";sub=`${all.length} ${all.length===1?"person":"people"} here 路 ${f} focusing`;
+    const g=RM.group&&RM.group.ends>now?RM.group:null;plaque=g?rmLeft(g.ends):rmFmt(RM.code);
+    btn=`<button type="button" class="btn small" data-fr="mini-open">Open table</button>`;
+    fr.filter(f=>!all.some(p=>p.id===f.user_id)&&RM.onl[f.user_id]).slice(0,Math.max(0,7-seats.length)).forEach(f=>seats.push(friendSeat(f,true)));
+  }else{
+    const me=RM.me||rmMe();seats.push({id:me.id,name:T_("You"),avn:(FR.prof&&FR.prof.name)||me.name,pic:frPic(),k:T.running?(T.kind==="focus"?"focus":"brk"):"on",line:T.running?(T.kind==="focus"?`${T_("Focusing")} 路 ${T_(rmLeft(T.end))}`:T_("On a break")):T_("Here"),p:0});
+    const rank=f=>{const st=RM.fst[f.user_id]||{};return !RM.onl[f.user_id]?0:st.s==="focus"?3:st.t?2:1;};
+    fr.slice().sort((a,b)=>rank(b)-rank(a)||String(a.name).localeCompare(String(b.name))).slice(0,6).forEach(f=>seats.push(friendSeat(f,false)));seats.length=Math.min(seats.length,7);
+    const on=fr.filter(f=>RM.onl[f.user_id]).length,foc=fr.filter(f=>rank(f)===3).length;
+    title="Study table";sub=on?`${on} ${on===1?"friend":"friends"} online now`:"Invite friends to study together";
+    plaque=foc?T_(`${foc} focusing now`):T_("Study table");
+    btn=`<button type="button" class="btn small" data-fr="mini-start">Start a table</button>`;
+  }
+  /* the caf茅: string lights, a pendant lamp over a round table, friends as name cards around it */
+  const P=RM_CAFE,card=(s,n)=>{const [x,y,nx,ny]=P[n],m=rmCafeMug(x,y,19,18),nm=rmCafeMug(nx,ny,20,11),sh=s.k.includes("focus")||s.k.includes("brk"),
+      shine=RM.fshine[s.id]&&now-RM.fshine[s.id]<1300;
+    return `<div class="rc-card ${s.k}${shine?" shine":""}" role="group" aria-label="${esc(s.name||"")}: ${esc(s.line||"")}" style="--x:${x}%;--y:${y}%;--nx:${nx}%;--ny:${ny}%">
+        <span class="rc-av">${rmMiniAv(s.id,s.avn||s.name,s.pic)}${s.p?`<span class="rmini-ring" style="--p:${s.p.toFixed(3)}" aria-hidden="true"></span>`:""}</span>
+        <span class="rc-tx"><span class="rmini-n" translate="no">${esc(s.name||"")}</span><span class="rmini-l" translate="no">${esc(s.line||"")}</span></span>${s.act||""}</div>`+
+      (sh?`<span class="rc-mug" aria-hidden="true" style="--x:${m[0]}%;--y:${m[1]}%;--nx:${nm[0]}%;--ny:${nm[1]}%">${RM_MUG}<i></i><i></i></span>`:"");};
+  const more=Math.max(0,(RM.ch?0:fr.length+1)-seats.length),feed=RM.feed.slice(0,6);
+  const bulbs=Array.from({length:13},(_,i)=>{const t=i/12,y=5+15*(1-Math.pow(2*t-1,2));return `<i style="--bx:${(3+t*94).toFixed(1)}%;--by:${y.toFixed(1)}px;--bd:${(i*0.7%4.2).toFixed(1)}s"></i>`;}).join("");
+  const h=`<div class="rmini-hd"><div><b>${title}</b><span>${sub}</span></div>${btn}</div>
+    <div class="rc-cafe"><div class="rc-lights" aria-hidden="true"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 4 Q50 44 100 4" fill="none" stroke="rgba(255,236,210,.28)" stroke-width=".5" vector-effect="non-scaling-stroke"/></svg>${bulbs}</div>
+      <span class="rc-cord" aria-hidden="true"></span><span class="rc-cone" aria-hidden="true"></span><span class="rc-lamp" aria-hidden="true"></span>
+      <div class="rc-table"><span class="rc-plq" translate="no">${esc(plaque)}</span></div>
+      ${seats.slice(0,7).map((x,n)=>x?card(x,n):"").join("")}
+      ${more?`<span class="rc-more">+${more}</span>`:""}</div>
+    ${fr.length?`<div class="rmini-feed"><div class="rmini-fh">Friend activity</div>${feed.length?`<ol class="rc-notes" aria-live="polite">${feed.map((e,i)=>`<li class="rc-note" style="--nc:${RM_NOTE[(rmHue(e.uid)+i)%RM_NOTE.length]};--rot:${[-2.2,1.6,-1,2.4,-1.8,1.1][i%6]}deg"><span class="rmini-ft">${esc(e.txt)}</span><time>${rmAgo(e.at)}</time></li>`).join("")}</ol>`:`<p class="rmini-fe">When friends start focusing, take a break or hit their goal, it shows up here.</p>`}</div>`:""}`;
+  if(box._html!==h){box._html=h;box.innerHTML=h;}
+  if(!box._io&&"IntersectionObserver" in window){box._io=new IntersectionObserver(es=>es.forEach(e=>box.classList.toggle("paused",!e.isIntersecting)));box._io.observe(box);} /* no drifting steam or twinkling off screen */
+}
+/* seats around the round table: [wide x%, y%, narrow x%, y%]; you sit at the front */
+const RM_CAFE=[[50,86,50,87],[25,19,22,22],[75,19,78,22],[12,52,16,56],[88,52,84,56],[22,84,19,88],[78,84,81,88]];
+const RM_NOTE=["#fff0a6","#ffd5df","#cdf1dc","#d4e6ff","#ffe1c2"];
+const rmCafeMug=(x,y,rx,ry)=>{const a=Math.atan2((y-52)/ry,(x-50)/rx);return [(50+Math.cos(a)*rx*.72).toFixed(1),(52+Math.sin(a)*ry*.7).toFixed(1)];};
+
 /* ---------- study table, part 2: today's numbers, intentions, room sound, one-tap friend invites ---------- */
 function rmDays(){const st=lsGet(RMK)||{};return RM.code?((st.days||{})[RM.code]||[]).slice(-40):[];}
 function rmStreak(all){ /* days in a row the room met (two or more people), from anyone here's records */
@@ -8074,32 +8291,35 @@ function rmInboxOn(){
   if(RM.inbox||!AC.sb||!AC.user||!FR.prof)return;
   const ch=AC.sb.channel("dash-inbox-"+AC.user.id,{config:{presence:{key:AC.user.id},broadcast:{self:false}}});
   ch.on("broadcast",{event:"invite"},({payload})=>rmGotInvite(payload));
-  ch.subscribe(st=>{if(st==="SUBSCRIBED")ch.track({on:1}).catch(()=>{});});RM.inbox=ch;
+  ch.on("broadcast",{event:"ask"},({payload})=>rmGotAsk(payload));
+  ch.on("broadcast",{event:"ask-no"},({payload})=>rmGotAskNo(payload));
+  ch.subscribe(st=>{if(st==="SUBSCRIBED"){RM.isig="";rmInboxSync(true);}});RM.inbox=ch;
+  clearInterval(RM.iT);RM.iT=setInterval(()=>{rmInboxSync();rmMini();},4000);
 }
 function rmInboxOff(){
   if(AC.sb){if(RM.inbox)try{AC.sb.removeChannel(RM.inbox);}catch(e){}Object.values(RM.fch).forEach(c=>{try{AC.sb.removeChannel(c);}catch(e){}});}
-  RM.inbox=null;RM.fch={};RM.onl={};RM.inv=[];RM.invOpen=false;
+  clearInterval(RM.iT);RM.inbox=null;RM.fch={};RM.onl={};RM.inv=[];RM.invOpen=false;RM.fst={};RM.feed=[];RM.asks=[];RM.asked={};RM.isig="";
 }
 function rmWatch(){ /* listen on friends' inboxes (without showing up there) for their online dot */
   if(RM.demo||!AC.sb||!AC.user)return;
   rmFriends().forEach(f=>{if(RM.fch[f.user_id])return;
     const c=AC.sb.channel("dash-inbox-"+f.user_id,{config:{broadcast:{self:false},presence:{key:AC.user.id+":w"}}});
-    c.on("presence",{event:"sync"},()=>{RM.onl[f.user_id]=Object.keys(c.presenceState()).some(k=>k===f.user_id);rmInvList();});c.subscribe();RM.fch[f.user_id]=c;});
+    c.on("presence",{event:"sync"},()=>{const st=c.presenceState()[f.user_id];RM.onl[f.user_id]=!!st;rmFriendLive(f,st&&st[st.length-1]);rmInvList();rmMini();});c.subscribe();RM.fch[f.user_id]=c;});
 }
 function rmInvite(fid){
   const f=rmFriends().find(x=>x.user_id===fid);if(!f)return;
   if(RM.sent[fid]&&Date.now()-RM.sent[fid]<6e4)return;
   if(!RM.ch){if(RM.demo)return;rmJoin(rmCode());if(!RM.ch)return;} /* not in a room yet: make one, then invite */
-  RM.sent[fid]=Date.now();toast(`Invited ${f.name||"your friend"}`);
-  if(RM.demo){rmInvList();setTimeout(()=>{if(!RM.demo||RM.peers.some(p=>p.id==="f-"+fid))return;RM.peers.push({id:"f-"+fid,name:f.name,status:"idle",ends:0,len:0,task:"",group:null,v:"",a:"on",aw:null,nz:true,gd:0,pic:"",in:"",ck:null,td:0,ss:0,rd:[]});rmRender();},2500);return;}
-  rmWatch();const c=RM.fch[fid],pl={from:AC.user.id,code:RM.code,at:Date.now()};
-  if(c){let n=0;const go=()=>{if(c.state==="joined"||n++>=12)c.send({type:"broadcast",event:"invite",payload:pl}).catch(()=>{});else setTimeout(go,250);};go();} /* wait (up to 3 s) for the friend's channel to connect */
-  rmInvList();
+  RM.sent[fid]=Date.now();toast(`Invited ${f.name||"your friend"}`);setTimeout(()=>{rmMini();rmInvList();},60500); /* the Invite buttons come back after the cooldown */
+  if(RM.demo){rmInvList();rmMini();setTimeout(()=>{if(!RM.demo||RM.peers.some(p=>p.id==="f-"+fid))return;RM.peers.push({id:"f-"+fid,name:f.name,status:"idle",ends:0,len:0,task:"",group:null,v:"",a:"on",aw:null,nz:true,gd:0,pic:"",in:"",ck:null,td:0,ss:0,rd:[]});rmRender();},2500);return;}
+  rmMini();rmToInbox(fid,"invite",{from:AC.user.id,code:RM.code,at:Date.now()});rmInvList();
 }
 function rmGotInvite(p){
   if(!p||typeof p!=="object")return;const from=rmStr(p.from,64),code=rmClean(p.code),at=rmNum(p.at);
   const f=RM.demo?(RM.demoFr||[]).find(x=>x.user_id===from):(FR.list||[]).find(x=>x.user_id===from&&x.state==="friend");
   if(!f||code.length!==6||Math.abs(Date.now()-at)>3e5||RM.code===code)return;
+  if(p.ok===true&&RM.asked[from]&&Date.now()-RM.asked[from]<3e5){delete RM.asked[from];toast(`${f.name||"A friend"} let you in`);
+    if(RM.demo){rmMini();return;}rmJoin(code);const r=$("#room");if(r)r.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});return;}
   RM.inv=[{from,name:f.name||"A friend",avatar:f.avatar||"",code,at:Date.now()}].concat(RM.inv.filter(x=>x.from!==from)).slice(0,3);
   const msg=`${f.name||"A friend"} invited you to study`;toast(msg,{label:"Join",run:()=>rmAccept(from)});
   if(document.hidden&&typeof Notification!=="undefined"&&Notification.permission==="granted")try{new Notification("Digital Dash",{body:T_(msg),icon:"/digital-dash-icon-192.png",tag:"dd-invite-"+from});}catch(e){}
@@ -8113,8 +8333,8 @@ function rmAccept(from){
 function rmInvCards(){ /* invites waiting for you, at the top of the study room */
   const sec=$("#room");if(!sec)return;let box=$("#rm-invites");
   if(!box){box=document.createElement("div");box.id="rm-invites";box.className="rt-invs";box.setAttribute("aria-live","polite");sec.insertBefore(box,$("#rm-body"));}
-  RM.inv=RM.inv.filter(x=>Date.now()-x.at<6e5);
-  const h=RM.inv.map(x=>`<div class="rt-invc">${frAv({user_id:x.from,name:x.name,avatar:x.avatar})}<span class="rt-invt">${esc(x.name)} invited you to study</span><button type="button" class="btn small" data-rm="acc" data-id="${esc(x.from)}">Join</button><button type="button" class="icon-btn" data-rm="dec" data-id="${esc(x.from)}" aria-label="Dismiss"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("");
+  RM.inv=RM.inv.filter(x=>Date.now()-x.at<6e5);RM.asks=RM.asks.filter(x=>Date.now()-x.at<3e5);
+  const h=RM.asks.map(x=>`<div class="rt-invc ask">${frAv({user_id:x.from,name:x.name,avatar:x.avatar})}<span class="rt-invt">${esc(x.name)} wants to join your table</span><button type="button" class="btn small" data-rm="letin" data-id="${esc(x.from)}">Let in</button><button type="button" class="btn ghost small" data-rm="notnow" data-id="${esc(x.from)}">Not now</button></div>`).join("")+RM.inv.map(x=>`<div class="rt-invc">${frAv({user_id:x.from,name:x.name,avatar:x.avatar})}<span class="rt-invt">${esc(x.name)} invited you to study</span><button type="button" class="btn small" data-rm="acc" data-id="${esc(x.from)}">Join</button><button type="button" class="icon-btn" data-rm="dec" data-id="${esc(x.from)}" aria-label="Dismiss"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("");
   if(box._html!==h){box._html=h;box.innerHTML=h;}box.hidden=!h;
 }
 function rmInvToggle(){RM.invOpen=!RM.invOpen;if(RM.invOpen)rmWatch();rmInvList();$$('#room [data-rm="invp"]').forEach(b=>b.setAttribute("aria-expanded",RM.invOpen));
@@ -8260,8 +8480,9 @@ function frRender(){
   body.innerHTML=`
     ${!FR.old&&!P.username?`<div class="fr-req fr-nudge"><span>Pick a username so friends can add you by name.</span><button type="button" class="btn small" data-fr="profile">Choose a username</button></div>`:""}
     ${inc.map(x=>`<div class="fr-req">${frAv(x)}<span><b>${esc(x.name)}</b>${x.username?` <span class="fr-un">@${esc(x.username)}</span>`:""} wants to be friends</span><button type="button" class="btn small" data-fr="accept" data-id="${x.user_id}">Accept</button><button type="button" class="btn ghost small" data-fr="decline" data-id="${x.user_id}">Decline</button></div>`).join("")}
+    ${fr.length?`<div id="fr-mini" class="rmini"></div>`:""}
     <div class="fr-tools"><div class="seg" id="fr-wk" role="group" aria-label="Leaderboard week"><button type="button" data-w="0" aria-pressed="${!FR.wk}">This week</button><button type="button" data-w="1" aria-pressed="${!!FR.wk}">Last week</button></div></div>
-    ${FR.board.length>1||fr.length?`<ol class="fr-board" aria-label="Focus time leaderboard">${FR.board.map((x,i)=>`<li class="fr-row${x.is_me?" me":""}"><span class="fr-rank" aria-label="Rank ${i+1}">${i+1}</span>${frAv(x)}<span class="fr-nm"><b>${esc(x.name)}${x.is_me?" (you)":""}</b><span class="fr-bar" aria-hidden="true"><i style="transform:scaleX(${(x.minutes/max).toFixed(4)})"></i></span></span><span class="fr-val">${fmtMins(x.minutes)}<small>${x.sessions} session${x.sessions===1?"":"s"}</small></span>${x.is_me?"":`<button type="button" class="btn ghost small fr-inv" data-fr="inv" data-id="${esc(x.user_id||"")}" aria-label="Invite ${esc(x.name)} to study">Invite</button>`}</li>`).join("")}</ol>`
+    ${FR.board.length>1||fr.length?`<ol class="fr-board" aria-label="Focus time leaderboard">${FR.board.map((x,i)=>`<li class="fr-row${x.is_me?" me":""}" data-uid="${esc(x.user_id||"")}"><span class="fr-rank" aria-label="Rank ${i+1}">${i+1}</span>${frAv(x)}<span class="fr-nm"><b>${esc(x.name)}${x.is_me?" (you)":""}${x.is_me?"":`<i class="fr-on" title="Online" aria-label="Online"></i>`}</b><span class="fr-bar" aria-hidden="true"><i style="transform:scaleX(${(x.minutes/max).toFixed(4)})"></i></span></span><span class="fr-val">${fmtMins(x.minutes)}<small>${x.sessions} session${x.sessions===1?"":"s"}</small></span>${x.is_me?"":rmRowInv(x)}</li>`).join("")}</ol>`
       :`<p class="muted" style="margin:0">${FR.old?"No friends yet. Send someone your invite link, or add their code below.":"No friends yet. Send someone your invite link, or add their username below."}</p>`}
     <form class="rm-join" id="fr-add" autocomplete="off">${FR.old?`<label class="rm-f"><span>Add a friend by code</span><input type="text" id="fr-code" maxlength="9" placeholder="ABCD-2345" autocapitalize="characters" spellcheck="false"></label>`:`<label class="rm-f"><span>Add a friend by username or code</span><input type="text" id="fr-code" maxlength="24" placeholder="@username or ABCD-2345" autocapitalize="none" autocorrect="off" spellcheck="false"></label>`}<div class="rm-btns"><button class="btn ghost" type="submit">Add</button></div></form>
     ${out.length?`<p class="muted" style="margin:0;font-size:13.5px">Waiting on ${out.map(x=>`${esc(x.name)} <button type="button" class="btn ghost small" data-fr="cancel" data-id="${x.user_id}" aria-label="Cancel request to ${esc(x.name)}">Cancel</button>`).join(" ")}</p>`:""}
@@ -8272,6 +8493,7 @@ function frRender(){
       ${fr.length?`<ul>${fr.map(x=>`<li>${frAv(x,"sm")}<span class="fr-li">${esc(x.name)}${x.username?` <span class="fr-un">@${esc(x.username)}</span>`:""}</span><button type="button" class="btn ghost small" data-fr="remove" data-id="${x.user_id}" data-n="${esc(x.name)}">Remove</button></li>`).join("")}</ul>`:""}
     </details>`;
   initSeg($("#fr-wk"));
+  rmMini();
 }
 $("#friends").addEventListener("submit",async e=>{e.preventDefault();const f=e.target;
   if(f.id==="fr-add"){const c=$("#fr-code").value;$("#fr-code").value="";frAdd(c);return;}
@@ -8287,6 +8509,11 @@ $("#friends").addEventListener("click",async e=>{
   const w=e.target.closest("#fr-wk button[data-w]");if(w){FR.wk=+w.dataset.w;try{FR.board=await frRpc("dash_leaderboard",{p_week:frWeek(FR.wk)})||[];}catch(err){}frRender();const nb=$(`#fr-wk [data-w="${FR.wk}"]`);if(nb)nb.focus();return;}
   const b=e.target.closest("[data-fr]");if(!b)return;const a=b.dataset.fr,id=b.dataset.id;
   if(a==="signin"){acOpen();return;}if(a==="retry"){frLoad();return;}
+  if(a==="mini-open"){const r=$("#room");if(r)r.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});return;}
+  if(a==="mini-start"){if(!RM.ch)rmJoin(rmCode());if(RM.ch&&!RM.invOpen)rmInvToggle();const r=$("#room");if(r)r.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});return;}
+  if(a==="mini-inv"){rmInvite(id);rmMini();return;}
+  if(a==="mini-ask"){rmAsk(id);return;}
+  if(a==="mini-let"){rmLetIn(id);return;}
   if(a==="inv"){if(!RM.invOpen)rmInvToggle();rmInvite(id);const r=$("#room");if(r)r.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});return;}
   if(a==="profile"){acOpen();const i=$("#ac-un");if(i){i.focus();i.scrollIntoView({block:"center"});}return;}
   if(a==="invite"){const url=location.origin+location.pathname+"?friend="+FR.prof.code;
@@ -8326,6 +8553,8 @@ $("#room").addEventListener("click",e=>{
   else if(a==="note"||a==="mins"||a==="away"||a==="back"||a==="nudge"||a==="mute"||a==="mx")rmMenuAct(b);
   else if(a==="invite-demo")toast("This is a demo room. Invites work in a real room.");
   else if(a==="ck")rmCheck(b.dataset.v==="1");
+  else if(a==="letin")rmLetIn(b.dataset.id);
+  else if(a==="notnow")rmNotNow(b.dataset.id);
   else if(a==="invp")rmInvToggle();
   else if(a==="inv")rmInvite(b.dataset.id);
   else if(a==="acc")rmAccept(b.dataset.id);

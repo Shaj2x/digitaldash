@@ -1823,3 +1823,29 @@
 1860|Tin nhắn đó không còn nữa
 1861|Tin nhắn trước đó
 1862|Đến tin nhắn trước đó
+1863|Ở bàn của bạn
+1864|Bàn học của bạn
+1865|Bàn học
+1866|Mở bàn
+1867|Tạo bàn
+1868|{n} bạn đang trực tuyến
+1869|{n} bạn đang trực tuyến
+1870|Mời bạn bè cùng học
+1871|Xin vào bàn
+1872|Đã xin
+1873|+ Mời
+1874|Cho vào
+1875|Đang ở một bàn
+1876|Hoạt động của bạn bè
+1877|Khi bạn bè bắt đầu tập trung, nghỉ giải lao hoặc đạt mục tiêu, sẽ hiện ở đây.
+1878|{n} người đang tập trung
+1879|{0} đang trực tuyến
+1880|{0} bắt đầu tập trung {n} phút
+1881|{0} đã xong một phiên {n} phút
+1882|{0} đã xong một phiên tập trung
+1883|{0} đã ngồi vào một bàn
+1884|{0} muốn vào bàn của bạn
+1885|{0} đã cho bạn vào
+1886|{0} hiện chưa thể cho ai vào
+1887|Đã xin {0} cho vào
+1888|Đang cho {0} vào
