@@ -1795,3 +1795,31 @@
 1832|Freund
 1833|Schließen
 1834|Ja, erledigt
+1835|Chat
+1836|Raum-Chat
+1837|Noch keine Nachrichten. Sag hallo 👋
+1838|Neue Nachrichten ↓
+1839|Nachricht an den Raum
+1840|Senden
+1841|Nachrichten werden nicht gespeichert. Nur wer gerade im Raum ist, sieht sie.
+1842|{0} schreibt…
+1843|{0} und {1} schreiben…
+1844|Mehrere Leute schreiben…
+1845|Etwas langsamer
+1846|{0} hat dich erwähnt
+1847|Chat von {0} stummschalten
+1848|Chat von {0} wieder anzeigen
+1849|{0} nicht mehr stumm
+1850|{0} für diesen Besuch stumm
+1851|Du
+1852|Antworten
+1853|{0} antworten
+1854|Dir selbst antworten
+1855|Antwort an {0}
+1856|Antwort abbrechen
+1857|{0} hat dir geantwortet
+1858|eine stummgeschaltete Nachricht
+1859|Zur Nachricht von {0}
+1860|Diese Nachricht ist nicht mehr da
+1861|Frühere Nachricht
+1862|Zur früheren Nachricht

@@ -1795,3 +1795,31 @@
 1832|Amigo
 1833|Dispensar
 1834|Sim, feito
+1835|Chat
+1836|Chat da sala
+1837|Nenhuma mensagem ainda. Diga oi 👋
+1838|Novas mensagens ↓
+1839|Mensagem para a sala
+1840|Enviar
+1841|As mensagens não são salvas. Só quem está na sala agora as vê.
+1842|{0} está digitando…
+1843|{0} e {1} estão digitando…
+1844|Várias pessoas estão digitando…
+1845|Vá com calma
+1846|{0} mencionou você
+1847|Silenciar chat de {0}
+1848|Reativar chat de {0}
+1849|{0} não está mais silenciado
+1850|{0} silenciado nesta visita
+1851|Você
+1852|Responder
+1853|Responder a {0}
+1854|Responder a você mesmo
+1855|Respondendo a {0}
+1856|Cancelar resposta
+1857|{0} respondeu você
+1858|uma mensagem silenciada
+1859|Ir para a mensagem de {0}
+1860|Essa mensagem não está mais aqui
+1861|Mensagem anterior
+1862|Ir para a mensagem anterior

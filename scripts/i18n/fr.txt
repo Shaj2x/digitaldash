@@ -1795,3 +1795,31 @@
 1832|Ami
 1833|Ignorer
 1834|Oui, fini
+1835|Chat
+1836|Chat du salon
+1837|Pas encore de messages. Dis bonjour 👋
+1838|Nouveaux messages ↓
+1839|Écrire au salon
+1840|Envoyer
+1841|Les messages ne sont pas enregistrés. Seules les personnes présentes les voient.
+1842|{0} écrit…
+1843|{0} et {1} écrivent…
+1844|Plusieurs personnes écrivent…
+1845|Doucement
+1846|{0} t'a mentionné
+1847|Masquer le chat de {0}
+1848|Réafficher le chat de {0}
+1849|{0} n'est plus masqué
+1850|{0} masqué pour cette visite
+1851|Toi
+1852|Répondre
+1853|Répondre à {0}
+1854|Te répondre
+1855|Réponse à {0}
+1856|Annuler la réponse
+1857|{0} t'a répondu
+1858|un message masqué
+1859|Aller au message de {0}
+1860|Ce message n'est plus là
+1861|Message précédent
+1862|Aller au message précédent

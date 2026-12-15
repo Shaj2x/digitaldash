@@ -2386,6 +2386,62 @@ html.lg .rt-table{background-color:transparent}
 .rt-invt{flex:1;min-width:0;font-size:13.5px;font-weight:600}
 .fr-inv{margin-left:8px;flex:none}
 html.lg .rt-invp,html.lg .rt-stats>div{background:var(--glass-tint)}
+
+/* room chat */
+.rc{margin-top:14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.rc[hidden]{display:none}
+.rc-h{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 14px;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.rc-h b{font-size:14px;flex:1}
+.rc-n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 11.5px/20px var(--ui);text-align:center}
+.rc-n[hidden]{display:none}
+.rc-cv{color:var(--muted);transition:transform .2s var(--rt-e,ease)}
+.rc.open .rc-cv{transform:rotate(180deg)}
+.rc-b{position:relative;display:grid;gap:8px;padding:0 12px 12px}
+.rc-b[hidden]{display:none}
+.rc-sc{max-height:min(300px,45vh);overflow:auto;overscroll-behavior:contain;padding:4px 2px;border-top:1px solid var(--line)}
+.rc-log{list-style:none;margin:0;padding:6px 0 0;display:grid;gap:2px}
+.rc-empty{margin:10px 0;font-size:13px;color:var(--muted);text-align:center}
+.rc-empty[hidden]{display:none}
+.rc-m{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;padding:6px 4px 2px;border-radius:10px}
+.rc-m .rm-av{width:30px;height:30px;font-size:12.5px}
+.rc-m.cont{padding-top:0}
+.rc-m.cont .rm-av{visibility:hidden;height:0}
+.rc-m.cont .rc-meta{display:none}
+.rc-meta{display:flex;align-items:baseline;gap:8px}
+.rc-meta b{font-size:13px}
+.rc-meta time{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rc-bd p{margin:1px 0 0;font-size:14px;line-height:1.4;overflow-wrap:anywhere;white-space:pre-wrap}
+.rc-m{position:relative;padding-right:38px!important}
+.rc-rp{position:absolute;right:4px;top:4px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;opacity:0;transition:opacity .15s ease}
+.rc-m:hover .rc-rp,.rc-m:focus-within .rc-rp{opacity:1}
+@media (hover:none){.rc-rp{opacity:.75;background:none;border-color:transparent}}
+.rc-rp:hover{color:var(--ink)}
+.rc-q{display:grid;gap:1px;max-width:100%;margin:3px 0 2px;padding:4px 10px;border:0;border-left:3px solid color-mix(in srgb,var(--accent) 70%,transparent);border-radius:4px 8px 8px 4px;
+  background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted);font:inherit;font-size:12.5px;line-height:1.35;text-align:left;cursor:pointer}
+.rc-q b{color:var(--ink);font-size:12px}
+.rc-q span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-m.hl{animation:rc-hl 1.6s ease-out}
+@keyframes rc-hl{0%,40%{background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{background:transparent}}
+.rc-re{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 10px;border-radius:10px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.rc-re[hidden]{display:none}
+.rc-rel{flex:1;min-width:0;display:grid;font-size:12.5px}
+.rc-rel span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-m.at{background:color-mix(in srgb,var(--accent) 12%,transparent);box-shadow:inset 2px 0 0 var(--accent)}
+.rc-sys{padding:4px 0;font-size:12px;color:var(--muted);text-align:center}
+.rc-new{position:absolute;left:50%;bottom:104px;translate:-50% 0;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 12.5px/1 var(--ui);box-shadow:0 6px 16px -6px rgba(0,0,0,.4);cursor:pointer;z-index:1}
+.rc-new[hidden]{display:none}
+.rc-ty{min-height:16px;font-size:12px;color:var(--muted);font-style:italic}
+.rc-f{display:flex;gap:8px}
+.rc-in{flex:1;min-width:0;min-height:40px}
+.rc-note{margin:0;font-size:11.5px;color:var(--muted)}
+html.lg .rc{background:var(--glass-tint)}
+/* speech bubble over a seat */
+.rt-say{position:absolute;left:50%;bottom:calc(100% + 4px);z-index:4;max-width:190px;width:max-content;padding:6px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);
+  box-shadow:0 8px 20px -8px rgba(0,0,0,.45);font-size:12.5px;line-height:1.35;color:var(--ink);text-align:left;pointer-events:none;
+  opacity:0;transform:translate(-50%,4px) scale(.96);transition:opacity .2s ease-out,transform .25s var(--rt-e)}
+.rt-say.on{opacity:1;transform:translate(-50%,0)}
+.rt-say i{font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rt-seat[data-side=t] .rt-say{bottom:auto;top:calc(100% + 4px)}
 /* phones: four chairs above the table and four below */
 @container (max-width:540px){
   .rt-stage{height:450px}
@@ -2400,6 +2456,8 @@ html.lg .rt-invp,html.lg .rt-stats>div{background:var(--glass-tint)}
   .rt-seat{--reach:74px;--qx:var(--npx);--qy:var(--npy);--sp:1}
   .rt-seat[data-side] .rt-desk{top:26px;bottom:auto}
   .rt-seat[data-side][data-nside=t] .rt-desk{top:auto;bottom:26px}
+  .rt-seat[data-side] .rt-say{bottom:calc(100% + 4px);top:auto;max-width:150px}
+  .rt-seat[data-side][data-nside=t] .rt-say{bottom:auto;top:calc(100% + 4px)}
   .rt-pool{width:90px;height:64px;margin:-32px 0 0 -45px}
   .rt-lamp{transform:translate(calc(var(--cx) + var(--qx)*20px),calc(var(--cy) + var(--qy)*20px))}
   .rt-mug,.rt-books,.rt-paper,.st-break .rt-mug,.st-plan .rt-books,.st-away .rt-paper{translate:calc(var(--qx)*8px) 0}
@@ -2409,6 +2467,8 @@ html.lg .rt-invp,html.lg .rt-stats>div{background:var(--glass-tint)}
   .rt-glow{animation:none!important}
   .rt-spot,.rt-person,.rt-menu,.rt-ic{transform:none!important}
   .rt-ckin,.rt-invc{animation:none}.rt-invp{transform:none}
+  .rt-say,.rt-say.on{transform:translate(-50%,0)!important}.rc-cv{transition:none}
+  .rc-m.hl{animation-duration:.01s}.rc-m.hl{background:color-mix(in srgb,var(--accent) 18%,transparent)}
   .shine.rt-seat .rt-person::after,.rt-clock.shine::after{animation:none}
 }
 html.lg .rm-p,html.lg .rm-code,html.lg .rm-react button{background:var(--glass-tint)}
@@ -7476,7 +7536,8 @@ $("#acct").addEventListener("click",e=>{
    asked for and a random id is kept on the device. Codes are 6 characters from a 31-letter alphabet. */
 const RM={ch:null,code:"",peers:[],group:null,applied:0,sig:"",status:"",follow:true,share:false,me:null,sv:0,
   tv:"table",nz:true,away:null,gd:0,lp:0,pt:0,nudged:{},demo:false,
-  intent:"",ck:null,ask:"",snd:-1,hear:true,inv:[],sent:{},fch:{},onl:{},inbox:null,invOpen:false};
+  intent:"",ck:null,ask:"",snd:-1,hear:true,inv:[],sent:{},fch:{},onl:{},inbox:null,invOpen:false,
+  msgs:[],mids:new Set(),ty:{},tyS:0,cs:[],rx:{},unread:0,chatOpen:true,muted:new Set(),cbase:null};
 const RMK="digitaldash.room",RM_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const rmCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>RM_ABC[b%RM_ABC.length]).join("");
 const rmFmt=c=>c.slice(0,3)+"-"+c.slice(3);
@@ -7522,7 +7583,7 @@ function rmJoin(code){
   code=rmClean(code);if(code.length!==6){toast("Room codes are 6 letters and numbers");return;}
   if(!AC.sb){toast("Study rooms need the account service, which isn't connected here");return;}
   const me=rmMe();if(!me.name){const n=$("#rm-name");if(n){n.focus();toast("Add your name so friends know who you are");}return;}
-  rmLeave(true);RM.me=me;RM.code=code;RM.peers=[];RM.group=null;RM.sig="";RM.lp=0;RM.joined=Date.now();
+  rmLeave(true);rmCClear();RM.me=me;RM.code=code;RM.peers=[];RM.group=null;RM.sig="";RM.lp=0;RM.joined=Date.now();
   const ch=AC.sb.channel("dash-room-"+code,{config:{presence:{key:me.id},broadcast:{self:false}}});
   const gotGroup=(g,announce)=>{ /* a room timer arrived, by presence or broadcast; announce it once */
     if(!g||g.ends<=Date.now()||(RM.group&&g.started<RM.group.started)||(RM.ended||[]).includes(g.started))return; /* never pick an ended timer back up from someone's older presence */
@@ -7542,6 +7603,8 @@ function rmJoin(code){
   });
   ch.on("broadcast",{event:"react"},({payload})=>rmGotReact(payload));
   ch.on("broadcast",{event:"nudge"},({payload})=>rmGotNudge(payload));
+  ch.on("broadcast",{event:"chat"},({payload})=>rmGotChat(payload));
+  ch.on("broadcast",{event:"typing"},({payload})=>rmGotTyping(payload));
   ch.subscribe(status=>{
     if(status==="SUBSCRIBED"){RM.sig="";rmPush();rmRender();}
     else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){rmRender("Can't reach the room right now. Retrying…");}
@@ -7550,7 +7613,7 @@ function rmJoin(code){
 }
 function rmLeave(quiet){
   if(!RM.ch)return;const ch=RM.ch;RM.ch=null;try{ch.untrack();}catch(e){}if(RM.demo){clearInterval(RM.demoT);RM.demo=false;}else AC.sb.removeChannel(ch);
-  RM.away=null;RM.seatOf=null;RM.prevK=null;RM.ask="";
+  RM.away=null;RM.seatOf=null;RM.prevK=null;RM.ask="";rmCClear();
   if(!quiet){const st=lsGet(RMK)||{};delete st.code;lsSet(RMK,st);toast("Left the room");}
   RM.code="";RM.peers=[];RM.group=null;rmSound(null);if(T.id==="room"&&!quiet){T.running=false;T.left=T.len;updTimer();}rmRender();
 }
@@ -7590,7 +7653,7 @@ function rmPeerHtml(p){
     ${run?`<span class="rm-ring" style="--p:${pct.toFixed(3)}" aria-hidden="true"></span>`:""}</li>`;
 }
 function rmRender(note){
-  const sec=$("#room");if(!sec)return;rmInvCards();if(RM.invOpen)rmInvList();
+  const sec=$("#room");if(!sec)return;rmInvCards();if(RM.invOpen)rmInvList();rmCRender();
   const avail=RM.demo||(AC.state!=="loading"&&AC.state!=="unavailable"&&AC.sb);sec.hidden=!avail&&AC.why!=="preview";if(sec.hidden)return;
   const body=$("#rm-body"),hact=$("#rm-hact");
   if(!avail){$("#rm-sub").textContent="Focus alongside friends. Study rooms work on your own site.";body.innerHTML="";hact.innerHTML="";return;}
@@ -7785,7 +7848,8 @@ function rmMenu(el){
      <button type="button" class="btn small" data-rm="away">Step away</button>`)+
     `<label class="rm-tg"><input type="checkbox" data-rm="share" ${RM.share?"checked":""}> Show my top task while I focus</label><label class="rm-tg"><input type="checkbox" data-rm="nz" ${RM.nz?"checked":""}> Let friends nudge me when I'm away</label>`
     :`<div class="rt-ml">Send a reaction</div><div class="rm-react" role="group" aria-label="Send a reaction">${Object.entries(RM_EMO).map(([e,l])=>`<button type="button" data-rm="react" data-e="${e}" data-to="${esc(p.id)}" aria-label="${l}" title="${l}">${e}</button>`).join("")}</div>`+
-    (rmCanNudge(p)?`<button type="button" class="btn ghost small" data-rm="nudge" data-to="${esc(p.id)}">Nudge ${esc(p.name||"Someone")}</button>`:(k==="gone"||k==="away")&&!p.nz?`<p class="rt-mn">${esc(p.name||"Someone")} turned nudges off</p>`:""));
+    (rmCanNudge(p)?`<button type="button" class="btn ghost small" data-rm="nudge" data-to="${esc(p.id)}">Nudge ${esc(p.name||"Someone")}</button>`:(k==="gone"||k==="away")&&!p.nz?`<p class="rt-mn">${esc(p.name||"Someone")} turned nudges off</p>`:"")+
+    `<button type="button" class="btn ghost small" data-rm="mute" data-to="${esc(p.id)}">${RM.muted.has(p.id)?"Unmute chat from":"Mute chat from"} ${esc(p.name||"Someone")}</button>`);
   /* place it beside the seat, on whichever side has room inside the study room panel (it scrolls if neither does) */
   const st=rt.querySelector(".rt-stage"),r=el.getBoundingClientRect(),R=st.getBoundingClientRect(),P=$("#room").getBoundingClientRect(),w=Math.min(290,R.width-16);
   m.style.width=w+"px";m.style.left=Math.max(8,Math.min(R.width-w-8,r.left-R.left+r.width/2-w/2))+"px";m.style.maxHeight="";
@@ -7805,6 +7869,7 @@ function rmMenuAct(b){ /* clicks inside a seat menu */
     const mins=cm&&+cm.value>0?Math.min(240,Math.round(+cm.value)):RM.dm;rmAway(n,mins);return;}
   if(a==="back"){rmBack();return;}
   if(a==="nudge"){rmNudge(b.dataset.to);return;}
+  if(a==="mute"){rmCMute(b.dataset.to);rmMenuX();return;}
   if(a==="mx"){rmMenuX();return;}
 }
 function rmSetView(v){RM.tv=v==="list"?"list":"table";const st=lsGet(RMK)||{};st.tv=RM.tv;lsSet(RMK,st);rmMenuX();rmRender();}
@@ -7819,13 +7884,13 @@ function rmDemo(){
   RM.demoFr=[{user_id:"o1",name:"Orion",avatar:""},{user_id:"o2",name:"Wren",avatar:""},{user_id:"o3",name:"Milo",avatar:""}];RM.onl={o1:true,o2:true};
   const P=id=>RM.peers.find(p=>p.id===id),at=m=>Date.now()+m*60000;let step=0;
   const script=[
-    ()=>Object.assign(P("d4"),{v:"",status:"focus",len:1500,ends:at(25)}),
+    ()=>{Object.assign(P("d4"),{v:"",status:"focus",len:1500,ends:at(25)});rmCDemoSay("d1","anyone else doing orgo tonight?");},
     ()=>Object.assign(P("d2"),{status:"focus",len:3000,ends:at(50)}),
     ()=>{Object.assign(P("d1"),{gd:Date.now()});rmGotReact({e:"🔥",name:"Nova",to:RM.me.id});},
-    ()=>Object.assign(P("d3"),{aw:null,status:"focus",len:1500,ends:at(24)}),
+    ()=>{Object.assign(P("d3"),{aw:null,status:"focus",len:1500,ends:at(24)});rmCDemoSay("d3","back! food was elite");},
     ()=>Object.assign(P("d5"),{a:"idle"}),
     ()=>{RM.peers.push(mk("d6","Kit",{status:"focus",len:1500,ends:at(25)}));},
-    ()=>Object.assign(P("d2"),{status:"break",len:300,ends:at(5)}),
+    ()=>{Object.assign(P("d2"),{status:"break",len:300,ends:at(5)});rmCDemoSay("d2","5 min break, then deep work 💪");},
     ()=>Object.assign(P("d4"),{status:"idle",ends:0,aw:{n:"Quick break",u:at(5),s:Date.now()}}),
     ()=>{rmGotReact({e:"👏",name:"Atlas",to:"d1"});Object.assign(P("d1"),{ck:{t:"Organic chem ch. 4",ok:true,at:Date.now()},in:""});},
     ()=>{rmGotInvite({from:"o2",code:"WRENRM",at:Date.now()});},
@@ -7835,6 +7900,140 @@ function rmDemo(){
   RM.demoT=setInterval(()=>{if(document.hidden)return;script[step++%script.length]();rmRender();},6500);
   const sec=$("#room");rmRender();if(sec){sec.hidden=false;setTimeout(()=>sec.scrollIntoView({block:"center"}),400);}
 }
+
+/* ---------- study room chat ----------
+   Messages travel over the room's Realtime channel as broadcasts and are never stored anywhere:
+   only the people in the room at the time see them, and leaving the room clears them.
+   Senders are named from the room's own presence list, never from the message, and only people
+   who are in the room count. Text is shown as text only (no links, no HTML) and never translated. */
+const RM_CLEN=300;
+const RM_RPI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+function rmCEl(){
+  let el=$("#rm-chat");if(el)return el;const sec=$("#room"),body=$("#rm-body");if(!sec||!body)return null;
+  RM.chatOpen=(lsGet(RMK)||{}).co!==false; /* your last open/closed choice */
+  el=document.createElement("section");el.id="rm-chat";el.className="rc";el.hidden=true;el.setAttribute("aria-label","Room chat");
+  el.innerHTML=`<button type="button" class="rc-h" data-rc="tog" aria-expanded="true" aria-controls="rc-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><b>Chat</b><span class="rc-n" hidden></span><svg class="rc-cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="rc-b" id="rc-b"><div class="rc-sc"><ol class="rc-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Room chat"></ol><p class="rc-empty">No messages yet. Say hi 👋</p></div>
+      <button type="button" class="rc-new" data-rc="down" hidden>New messages ↓</button>
+      <div class="rc-ty" aria-hidden="true"></div>
+      <div class="rc-re" hidden><span class="rc-rel"></span><button type="button" class="icon-btn" data-rc="rx" aria-label="Cancel reply"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="rc-f"><input type="text" class="rc-in" maxlength="${RM_CLEN}" placeholder="Message the room" aria-label="Message the room" autocomplete="off" enterkeyhint="send"><button type="button" class="btn small" data-rc="send">Send</button></div>
+      <p class="rc-note">Messages aren't saved. Only people in the room now see them.</p></div>`;
+  sec.insertBefore(el,body.nextSibling);
+  const inp=el.querySelector(".rc-in"),sc=el.querySelector(".rc-sc");
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-rc]");if(!b)return;const a=b.dataset.rc;
+    if(a==="tog"){RM.chatOpen=!RM.chatOpen;const st=lsGet(RMK)||{};st.co=RM.chatOpen;lsSet(RMK,st);rmCRender();if(RM.chatOpen){rmCBottom(true);inp.focus({preventScroll:true});}}
+    if(a==="send"){rmChatSend(inp.value);inp.focus({preventScroll:true});}
+    if(a==="down")rmCBottom(true);
+    if(a==="rp")rmCReply(b.closest(".rc-m").dataset.id);
+    if(a==="rx"){rmCReply(null);inp.focus({preventScroll:true});}
+    if(a==="q")rmCJump(b.dataset.id);});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();rmChatSend(inp.value);}if(e.key==="Escape"&&RM.cre){e.preventDefault();e.stopPropagation();rmCReply(null);}});
+  inp.addEventListener("input",()=>{if(inp.value.trim()&&Date.now()-RM.tyS>2500&&RM.ch&&!RM.demo){RM.tyS=Date.now();RM.ch.send({type:"broadcast",event:"typing",payload:{from:RM.me.id}});}});
+  sc.addEventListener("scroll",()=>{if(rmCNear())el.querySelector(".rc-new").hidden=true;},{passive:true});
+  return el;
+}
+const rmCAway=()=>RM.chatOpen===false||document.hidden||!$("#v-focus").classList.contains("on"); /* the chat isn't in front of you */
+const rmCNear=()=>{const sc=$("#rm-chat .rc-sc");return !sc||sc.scrollHeight-sc.scrollTop-sc.clientHeight<64;};
+function rmCBottom(force){const el=$("#rm-chat");if(!el)return;const sc=el.querySelector(".rc-sc");if(force||rmCNear()){sc.scrollTop=sc.scrollHeight;el.querySelector(".rc-new").hidden=true;}else el.querySelector(".rc-new").hidden=false;}
+function rmCRender(){
+  const el=RM.ch?rmCEl():$("#rm-chat");if(!el)return;el.hidden=!RM.ch;if(!RM.ch)return;
+  const open=RM.chatOpen!==false;el.classList.toggle("open",open);el.querySelector(".rc-h").setAttribute("aria-expanded",open);el.querySelector(".rc-b").hidden=!open;
+  if(!rmCAway()&&RM.unread){RM.unread=0;}
+  const n=el.querySelector(".rc-n");n.hidden=!RM.unread;n.textContent=RM.unread>9?"9+":RM.unread;
+  el.querySelector(".rc-empty").hidden=RM.msgs.length>0;
+  /* who's typing (each line lasts 4 s after their last keystroke) */
+  const now=Date.now(),who=Object.keys(RM.ty).filter(id=>RM.ty[id]>now&&!RM.muted.has(id)).map(id=>(RM.peers.find(p=>p.id===id)||{}).name).filter(Boolean);
+  const t=who.length===1?`${who[0]} is typing…`:who.length===2?`${who[0]} and ${who[1]} are typing…`:who.length?"Several people are typing…":"";
+  const ty=el.querySelector(".rc-ty");if(ty._t!==t){ty._t=t;ty.textContent=t;}
+  rmCPeers();
+}
+function rmCPeers(){ /* "joined" and "left the room" lines, after the first look at who's here */
+  if(!RM.ch)return;const ids=new Set(RM.peers.map(p=>p.id));
+  if(!RM.cbase){if(RM.demo||Date.now()-RM.joined>2500||RM.peers.length>1)RM.cbase={ids,names:new Map(RM.peers.map(p=>[p.id,p.name]))};return;}
+  const b=RM.cbase,old=b.ids,lines=[];b.ids=ids; /* update first: adding a line renders again */
+  RM.peers.forEach(p=>{b.names.set(p.id,p.name);if(!old.has(p.id)&&p.id!==RM.me.id)lines.push(`${p.name||"Someone"} joined`);});
+  old.forEach(id=>{if(!ids.has(id)&&id!==RM.me.id)lines.push(`${b.names.get(id)||"Someone"} left the room`);});
+  lines.forEach(t=>rmCAdd({sys:t}));
+}
+const rmCTime=at=>{try{return new Date(at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});}catch(e){return "";}};
+function rmCAdd(m){
+  const el=rmCEl();if(!el)return;const log=el.querySelector(".rc-log"),prev=RM.msgs[RM.msgs.length-1];
+  RM.msgs.push(m);if(RM.msgs.length>150){RM.msgs.shift();if(log.firstElementChild)log.firstElementChild.remove();}
+  const li=document.createElement("li");
+  if(m.sys){li.className="rc-sys";li.textContent=m.sys;}
+  else{const mine=m.from===RM.me.id,cont=prev&&!prev.sys&&prev.from===m.from&&m.at-prev.at<120000,p=RM.peers.find(x=>x.id===m.from),pic=mine?frPic():p&&p.pic;
+    li.className="rc-m"+(mine?" mine":"")+(cont?" cont":"")+(m.at_me?" at":"");li.dataset.id=m.id;
+    li.innerHTML=`<span class="rm-av" style="--h:${rmHue(m.from)}" aria-hidden="true">${pic?`<img src="${pic}" alt="">`:esc((m.name||"?").charAt(0).toUpperCase())}</span><div class="rc-bd"><div class="rc-meta"><b translate="no">${mine?"You":esc(m.name)}</b><time>${rmCTime(m.at)}</time></div>${m.re?`<button type="button" class="rc-q" data-rc="q" data-id="${esc(m.re.id)}"><b></b><span translate="no"></span></button>`:""}<p translate="no"></p></div><button type="button" class="rc-rp" data-rc="rp" aria-label="Reply to ${mine?"yourself":esc(m.name)}" title="Reply">${RM_RPI}</button>`;
+    li.querySelector("p").textContent=m.t;
+    if(m.re){const q=li.querySelector(".rc-q");q.querySelector("b").textContent=rmCWho(m.re);q.querySelector("span").textContent=RM.muted.has(m.re.from)?T_("a muted message"):m.re.t;q.setAttribute("aria-label",m.re.from?`Jump to the message from ${rmCWho(m.re)}`:"Jump to the earlier message");}
+    if(mine)li.querySelector(".rc-meta b").removeAttribute("translate");}
+  const near=rmCNear();log.appendChild(li);
+  if(!rmq.matches)li.animate([{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],{duration:220,easing:"cubic-bezier(0.23,1,0.32,1)"});
+  else li.animate([{opacity:0},{opacity:1}],{duration:150});
+  if(m.from===RM.me.id)rmCBottom(true);else if(near)rmCBottom(true);else el.querySelector(".rc-new").hidden=false;
+  if(!m.sys&&m.from!==RM.me.id&&rmCAway())RM.unread++;
+  rmCRender();
+}
+const rmCClean=t=>String(t||"").replace(/[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g," ").replace(/\s+/g," ").trim().slice(0,RM_CLEN);
+function rmChatSend(raw){
+  if(!RM.ch)return;const t=rmCClean(raw);if(!t)return;
+  const now=Date.now();RM.cs=RM.cs.filter(x=>now-x<8000);if(RM.cs.length>=5){toast("Slow down a little");return;}RM.cs.push(now);
+  const m={id:now.toString(36)+Math.random().toString(36).slice(2,8),from:RM.me.id,t,at:now};
+  if(RM.cre)m.re={id:RM.cre.id,from:RM.cre.from,t:RM.cre.t.slice(0,80)};rmCReply(null);
+  const inp=$("#rm-chat .rc-in");if(inp)inp.value="";RM.tyS=0;
+  RM.mids.add(m.id);rmCAdd(Object.assign({name:RM.me.name},m));
+  if(RM.demo){rmCDemoReply(m);return;}
+  RM.ch.send({type:"broadcast",event:"chat",payload:m});
+}
+function rmGotChat(p){
+  if(!p||typeof p!=="object"||!RM.ch)return;
+  const id=rmStr(p.id,24),from=rmStr(p.from,64),t=rmCClean(p.t);if(!id||!t||RM.mids.has(id)||from===RM.me.id)return;
+  const who=RM.peers.find(x=>x.id===from);if(!who)return; /* only people in the room right now */
+  const now=Date.now(),r=(RM.rx[from]||[]).filter(x=>now-x<10000);if(r.length>=8)return;r.push(now);RM.rx[from]=r; /* drop floods */
+  RM.mids.add(id);if(RM.mids.size>600)RM.mids=new Set([...RM.mids].slice(-300));delete RM.ty[from];
+  if(RM.muted.has(from)){(RM.mutedIds=RM.mutedIds||new Map()).set(id,from);if(RM.mutedIds.size>300)RM.mutedIds.delete(RM.mutedIds.keys().next().value);return;}
+  const me=RM.me.name||"",ment=me.length>=2&&new RegExp("(^|\\s)@"+me.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","iu").test(t);
+  const re=p.re&&typeof p.re==="object"?{id:rmStr(p.re.id,24),from:rmStr(p.re.from,64),t:rmCClean(p.re.t).slice(0,80)}:null,re_me=!!(re&&re.id&&re.from===RM.me.id&&RM.msgs.some(x=>x.id===re.id&&x.from===RM.me.id));
+  if(re&&re.id){const o=RM.msgs.find(x=>x.id===re.id);if(o){re.from=o.from;re.t=o.t.slice(0,80);}else re.from=RM.mutedIds&&RM.mutedIds.get(re.id)||"";} /* quote what this device saw; a message from before you came can't be checked, so it isn't put on anyone */
+  const at_me=ment||re_me;
+  rmCAdd({id,from,name:who.name||"Someone",t,at:Math.min(now,rmNum(p.at)||now),at_me,re:re&&re.id&&re.t?re:null});
+  rmCSay(from,t);
+  if(at_me&&rmCAway()){const msg=re_me&&!ment?`${who.name||"Someone"} replied to you`:`${who.name||"Someone"} mentioned you`;toast(msg);
+    if(document.hidden&&typeof Notification!=="undefined"&&Notification.permission==="granted")try{new Notification("Digital Dash",{body:T_(msg),icon:"/digital-dash-icon-192.png",tag:"dd-chat"});}catch(e){}}
+}
+function rmGotTyping(p){if(!p||!RM.ch)return;const from=rmStr(p.from,64);if(!from||from===RM.me.id||!RM.peers.some(x=>x.id===from))return;RM.ty[from]=Date.now()+4000;rmCRender();setTimeout(rmCRender,4100);}
+function rmCSay(id,t){ /* a speech bubble over their seat for a few seconds */
+  const el=RM.tv==="table"&&rmSeatEl(id);if(!el)return;let b=el.querySelector(".rt-say");
+  if(!b){b=document.createElement("span");b.className="rt-say";b.setAttribute("translate","no");b.setAttribute("aria-hidden","true");b.appendChild(document.createElement("i"));el.appendChild(b);}
+  b.firstChild.textContent=t.length>80?t.slice(0,78)+"…":t;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");
+  clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4500);
+}
+function rmCMute(id){
+  const p=RM.peers.find(x=>x.id===id),nm=p&&p.name||"Someone";
+  if(RM.muted.has(id)){RM.muted.delete(id);toast(`Unmuted ${nm}`);}else{RM.muted.add(id);delete RM.ty[id];toast(`Muted ${nm} for this visit`);}rmCRender();
+}
+function rmCWho(re){ /* the name on a quote: from the room, never from the message */
+  if(!re.from)return T_("Earlier message");if(re.from===RM.me.id)return T_("You");const o=RM.msgs.find(x=>x.id===re.id);if(o&&o.name)return o.name;
+  const p=RM.peers.find(x=>x.id===re.from);return p&&p.name||(RM.cbase&&RM.cbase.names.get(re.from))||T_("Someone");
+}
+function rmCReply(id){ /* choose (or clear) the message you're answering */
+  const el=$("#rm-chat");if(!el)return;const bar=el.querySelector(".rc-re"),o=id&&RM.msgs.find(x=>x.id===id&&!x.sys);
+  RM.cre=o?{id:o.id,from:o.from,t:o.t}:null;bar.hidden=!RM.cre;
+  if(RM.cre){const l=bar.querySelector(".rc-rel");l.textContent="";const a=document.createElement("b");a.textContent=`Replying to ${rmCWho(RM.cre)}`;const q=document.createElement("span");q.setAttribute("translate","no");q.textContent=o.t.length>80?o.t.slice(0,78)+"…":o.t;l.append(a,q);
+    const inp=el.querySelector(".rc-in");inp.focus({preventScroll:true});}
+}
+function rmCJump(id){ /* scroll to the quoted message and light it up briefly */
+  const li=$(`#rm-chat .rc-m[data-id="${CSS.escape(id)}"]`);if(!li){toast("That message isn't here anymore");return;}
+  li.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});li.classList.remove("hl");void li.offsetWidth;li.classList.add("hl");setTimeout(()=>li.classList.remove("hl"),1600);
+}
+function rmCClear(){RM.cre=null;RM.mutedIds=new Map();const rb=$("#rm-chat .rc-re");if(rb)rb.hidden=true;RM.msgs=[];RM.mids=new Set();RM.ty={};RM.cs=[];RM.rx={};RM.unread=0;RM.cbase=null;const el=$("#rm-chat");if(el){el.querySelector(".rc-log").innerHTML="";el.querySelector(".rc-in").value="";el.querySelector(".rc-new").hidden=true;}}
+/* demo room: pretend people chat, and someone answers you */
+function rmCDemoSay(id,t,re){if(!RM.demo)return;const p=RM.peers.find(x=>x.id===id);if(!p)return;RM.ty[id]=Date.now()+1500;rmCRender();
+  setTimeout(()=>{if(!RM.demo)return;delete RM.ty[id];rmGotChat({id:"dm"+Date.now().toString(36)+id,from:id,t,at:Date.now(),re});},1400);}
+function rmCDemoReply(m){const lines=/\?$/.test(m.t)?["good question, no idea 😅","pretty sure yes"]:["same here","let's goo","👍","locking in now"];
+  const id=m.re&&m.re.from!==RM.me.id&&RM.peers.some(p=>p.id===m.re.from)?m.re.from:["d1","d2","d3","d4"].find(x=>RM.peers.some(p=>p.id===x&&p.id!==RM.me.id))||"d1";
+  setTimeout(()=>rmCDemoSay(id,lines[Math.floor(Math.random()*lines.length)],{id:m.id,from:m.from,t:m.t}),900);}
 
 /* ---------- study table, part 2: today's numbers, intentions, room sound, one-tap friend invites ---------- */
 function rmDays(){const st=lsGet(RMK)||{};return RM.code?((st.days||{})[RM.code]||[]).slice(-40):[];}
@@ -8102,7 +8301,7 @@ $("#friends").addEventListener("click",async e=>{
 });
 function rmInit(){
   if(RM.demo)return;
-  const st=lsGet(RMK)||{};RM.tv=st.tv==="list"?"list":"table";RM.nz=st.nz!==false;RM.intent=String(st.in||"").slice(0,60);RM.hear=st.hear!==false;RM.snd=Number.isInteger(st.snd)?st.snd:-1;RM.share=!!st.share;RM.follow=st.follow!==false;
+  const st=lsGet(RMK)||{};RM.tv=st.tv==="list"?"list":"table";RM.nz=st.nz!==false;RM.chatOpen=st.co!==false;RM.intent=String(st.in||"").slice(0,60);RM.hear=st.hear!==false;RM.snd=Number.isInteger(st.snd)?st.snd:-1;RM.share=!!st.share;RM.follow=st.follow!==false;
   const q=new URLSearchParams(location.search),inv=rmClean(q.get("room"));
   if(inv){q.delete("room");try{history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);}catch(e){}}
   rmRender();
@@ -8124,7 +8323,7 @@ $("#room").addEventListener("click",e=>{
   else if(a==="react")rmReact(b.dataset.e,b.dataset.to);
   else if(a==="tv")rmSetView(b.dataset.v);
   else if(a==="seat")rmMenu(b);
-  else if(a==="note"||a==="mins"||a==="away"||a==="back"||a==="nudge"||a==="mx")rmMenuAct(b);
+  else if(a==="note"||a==="mins"||a==="away"||a==="back"||a==="nudge"||a==="mute"||a==="mx")rmMenuAct(b);
   else if(a==="invite-demo")toast("This is a demo room. Invites work in a real room.");
   else if(a==="ck")rmCheck(b.dataset.v==="1");
   else if(a==="invp")rmInvToggle();

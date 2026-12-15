@@ -1795,3 +1795,31 @@
 1832|Bạn
 1833|Bỏ qua
 1834|Rồi, xong
+1835|Trò chuyện
+1836|Trò chuyện trong phòng
+1837|Chưa có tin nhắn. Chào mọi người đi 👋
+1838|Tin nhắn mới ↓
+1839|Nhắn cho cả phòng
+1840|Gửi
+1841|Tin nhắn không được lưu. Chỉ người đang ở trong phòng mới thấy.
+1842|{0} đang nhập…
+1843|{0} và {1} đang nhập…
+1844|Nhiều người đang nhập…
+1845|Chậm lại một chút
+1846|{0} đã nhắc đến bạn
+1847|Tắt tin nhắn của {0}
+1848|Bật lại tin nhắn của {0}
+1849|Đã bật lại {0}
+1850|Đã tắt {0} trong lần này
+1851|Bạn
+1852|Trả lời
+1853|Trả lời {0}
+1854|Trả lời chính bạn
+1855|Đang trả lời {0}
+1856|Hủy trả lời
+1857|{0} đã trả lời bạn
+1858|một tin nhắn đã tắt
+1859|Đến tin nhắn của {0}
+1860|Tin nhắn đó không còn nữa
+1861|Tin nhắn trước đó
+1862|Đến tin nhắn trước đó

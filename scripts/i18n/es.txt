@@ -1795,3 +1795,31 @@
 1832|Amigo
 1833|Descartar
 1834|Sí, listo
+1835|Chat
+1836|Chat de la sala
+1837|Aún no hay mensajes. Saluda 👋
+1838|Mensajes nuevos ↓
+1839|Escribe a la sala
+1840|Enviar
+1841|Los mensajes no se guardan. Solo los ven quienes están ahora en la sala.
+1842|{0} está escribiendo…
+1843|{0} y {1} están escribiendo…
+1844|Varias personas están escribiendo…
+1845|Ve más despacio
+1846|{0} te mencionó
+1847|Silenciar el chat de {0}
+1848|Activar el chat de {0}
+1849|{0} ya no está silenciado
+1850|{0} silenciado durante esta visita
+1851|Tú
+1852|Responder
+1853|Responder a {0}
+1854|Responderte a ti
+1855|Respondiendo a {0}
+1856|Cancelar respuesta
+1857|{0} te respondió
+1858|un mensaje silenciado
+1859|Ir al mensaje de {0}
+1860|Ese mensaje ya no está aquí
+1861|Mensaje anterior
+1862|Ir al mensaje anterior

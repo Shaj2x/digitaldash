@@ -646,4 +646,21 @@ Study rooms show as a table with up to 8 chairs and the room timer in the middle
   - Friend rows in the weekly board also have Invite.
   - Receiving: shown only if `from` is on your own accepted friends list (named from your list, not the message), and only if under 5 minutes old. It shows as a toast with Join, a card above the room, and a notification when the tab is hidden and notifications are allowed.
   - The inbox closes on sign-out. No tables are involved.
+- **Chat:** the "Chat" panel under the room (`rmC*` functions, "study room chat" block). Messages are broadcasts on the room channel (`chat {id,from,t,at}`, `typing {from}`) and are never stored: only people in the room at the time see them, and leaving clears them.
+  - The sender's name comes from the room's presence list. Messages from anyone not in the room, repeats (same `id`) and echoes of your own are dropped.
+  - Text is cleaned (control and text-direction characters removed, spaces collapsed, 300 characters max) and shown with `textContent` only: no HTML and no links. It's marked `translate="no"`.
+  - Limits: you can send 5 messages per 8 seconds ("Slow down a little"). At most 8 per person per 10 seconds are shown from others. The last 150 messages are kept.
+  - A typing line shows for 4 s after someone's last keystroke (sent at most every 2.5 s). The newest message also shows as a speech bubble over the sender's seat for 4.5 s, two lines max.
+  - "@Name" (your own name, whole word) highlights the message. If the chat isn't in front of you (collapsed, another tab or the page hidden), you also get a toast, plus a notification when the page is hidden and notifications are allowed.
+  - The unread count shows on the collapsed header. "New messages ↓" appears if you've scrolled up.
+  - "Mute chat from …" in someone's seat menu hides their messages and typing for this visit.
+  - Replies: the Reply button on a message (shown on hover, always on touch screens) opens a "Replying to …" bar above the input. ✕ or Esc cancels it. The message carries `re {id,from,t}` (80-character quote).
+    - Each device shows its own copy of the quoted message.
+    - A quote of something this device never saw is shown as "Earlier message", never with a name, so nobody can put words in someone else's mouth.
+    - Quotes of a muted person's message read "a muted message".
+    - Tapping a quote jumps to the original and highlights it.
+    - A reply to one of your own messages counts like an @mention.
+  - "joined" and "left the room" lines are added after your first look at who's there.
+  - Open or collapsed is remembered as `co` in `digitaldash.room`.
+  - The demo room has pretend chatter and answers what you write.
 

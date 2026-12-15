@@ -1795,3 +1795,31 @@
 1832|Amico
 1833|Ignora
 1834|Sì, fatto
+1835|Chat
+1836|Chat della stanza
+1837|Ancora nessun messaggio. Saluta 👋
+1838|Nuovi messaggi ↓
+1839|Scrivi alla stanza
+1840|Invia
+1841|I messaggi non vengono salvati. Li vede solo chi è ora nella stanza.
+1842|{0} sta scrivendo…
+1843|{0} e {1} stanno scrivendo…
+1844|Più persone stanno scrivendo…
+1845|Rallenta un po'
+1846|{0} ti ha menzionato
+1847|Silenzia la chat di {0}
+1848|Riattiva la chat di {0}
+1849|{0} non è più silenziato
+1850|{0} silenziato per questa visita
+1851|Tu
+1852|Rispondi
+1853|Rispondi a {0}
+1854|Rispondi a te stesso
+1855|Rispondendo a {0}
+1856|Annulla risposta
+1857|{0} ti ha risposto
+1858|un messaggio silenziato
+1859|Vai al messaggio di {0}
+1860|Quel messaggio non c'è più
+1861|Messaggio precedente
+1862|Vai al messaggio precedente
