@@ -607,3 +607,43 @@ Other behaviour:
 - **Fonts on the home, tools and landing pages:** Big Shoulders and Bricolage are served from `/fonts` (Latin, preloaded) as "DD Display" and "DD Text". Google Fonts only fills in other scripts and loads without blocking.
 - After changing an image, keep the file name the same and refresh the caches (Facebook Sharing Debugger, LinkedIn Post Inspector), or give it a new name so every site fetches it fresh.
 
+## Study table
+
+Study rooms show as a table with up to 8 chairs and the room timer in the middle. Anyone past 8 stands in a row below. The Table / List toggle is remembered as `tv` in `digitaldash.room`. The code is the "study table" block in the study rooms section of `public/digital-dash.html`, and it loads with the rooms chunk.
+
+- **Presence fields:** on top of the existing ones, each person shares:
+  - `v`: "plan" on Tasks or Calendar;
+  - `a`: on, idle or away, worked out on their own device (idle after 2 minutes without input or with the tab hidden, away after 10);
+  - `aw`: a step-away note, return time and start;
+  - `nz`: whether they allow nudges;
+  - `gd`: when today's goal was met;
+  - `pic`: their profile photo, when signed in with one.
+
+  Everything is cleaned on arrival (`rmCleanPeer`). The top task is still only sent when "Show my top task" is on and they're focusing.
+- **How often:** presence is sent at most every 3 seconds, and only when something changed (`rmPush`).
+- **Seat status:** stepped away, then focusing or on a break, then away or idle, then planning, then here (`rmKind`). Someone in a focus or break session is never shown as idle.
+- **Broadcasts:** reactions can carry `to` (one seat). New event `nudge` `{to,name}`; only someone away 10+ minutes who allows it can be nudged, once per 10 minutes each.
+- **Stepping away:** your chair pulls out with your note. You return with "I'm back", or automatically when you come back to the tab after leaving it.
+- **Motion:** classes on persistent seat elements, so changes are interruptible.
+  - Several changes at once are staggered 70 ms apart.
+  - Status changes take 0.4 s with the app's strong ease-out.
+  - The focus glow breathes once every 5 s.
+  - Reactions float 1.2 s; several at once become "×n".
+  - Reaching the daily goal, or a room timer ending, gets one shimmer under 1 s.
+  - Animations pause when the room is off screen.
+  - With reduced motion: fades only, no glow, and reactions show as a badge.
+- **Screen readers:** the latest change is read out, at most every 10 seconds.
+- **Phones:** four chairs above the table and four below (container query at 540px).
+- **Demo:** `/digital-dash?room-demo` opens a pretend room with five people who change state every 6.5 s. Nothing is sent anywhere.
+- **Look (cozy library):** a wood table (SVG noise grain), wooden chairs and a dark clock plaque. Each place has a desk lamp that lights with a warm pool when that person is focusing. What's on the desk shows their status: a mug on a break, books when planning, a note when stepped away. Desk items sit toward the table from each chair (`--rw` reach, `--px/--py` sideways); phones use their own reach in the container query.
+- **Intentions:** "Working on" sets `in` (60 characters, saved as `in` in `digitaldash.room`). When a focus session finishes, a check-in asks "Did you finish …?". "Yes, done" shares `ck {t,ok,at}`, clears the intention and shows "✓ …" under the seat for 30 minutes with one shimmer.
+- **Today in this room:** each person shares `td` (focus minutes today), `ss` (sessions today) and `rd` (days this room had 2+ people, kept per room code in `digitaldash.room` `days`, last 40). The strip shows total focus, sessions, the longest and the room streak (from everyone's `rd`).
+- **Room sound:** "Room sound" in Start together picks one of the sound mixes, sent as `snd` with the room timer. Everyone following plays it during the focus timer, unless they turn off "Play the room's sound" (`hear`). Their own sounds and levels come back when it ends.
+- **Ended timers:** a stopped room timer's start time is remembered (`RM.ended`), so it isn't picked back up from someone's older presence.
+- **Friend invites:** signed in with Friends, each person joins their own `dash-inbox-<user id>` channel and is present there while the app is open.
+  - "Invite friends" (room header) lists accepted friends with an online dot. It watches their inbox channels without showing up there, up to 25.
+  - One tap sends `invite {from,code,at}` to that friend's inbox and creates a room first if you aren't in one. You can invite each friend again after 60 s.
+  - Friend rows in the weekly board also have Invite.
+  - Receiving: shown only if `from` is on your own accepted friends list (named from your list, not the message), and only if under 5 minutes old. It shows as a toast with Join, a card above the room, and a notification when the tab is hidden and notifications are allowed.
+  - The inbox closes on sign-out. No tables are involved.
+

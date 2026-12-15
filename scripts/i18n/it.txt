@@ -1690,3 +1690,108 @@
 1727|La tua settimana è pronta da condividere
 1728|Condividi la mia settimana
 1729|{n} / {m} giorni
+1730|Tavolo
+1731|Elenco
+1732|Vista della stanza
+1733|Concentrato
+1734|In pausa
+1735|Si è allontanato
+1736|Assente
+1737|Inattivo
+1738|Sta pianificando
+1739|Qui
+1740|Posto libero
+1741|Il tuo stato
+1742|Allontanarmi
+1743|Sono tornato
+1744|Torno tra 5
+1745|Vado a mangiare
+1746|Pausa breve
+1747|Oppure scrivi la tua
+1748|Torno tra
+1749|Senza orario
+1750|Altro
+1751|Invia una reazione
+1752|Torna presto
+1753|Timer della stanza
+1754|Avviane uno qui sotto
+1755|Anche qui
+1756|Lascia che gli amici mi richiamino quando non ci sono
+1757|Questa è una stanza demo. Gli inviti funzionano in una stanza vera.
+1758|Mostra la mia attività principale mentre mi concentro
+1759|Usalo sul mio timer
+1760|Termina per tutti
+1761|Inizia insieme
+1762|Chi segue riceve lo stesso timer
+1763|Focus 25
+1764|Profondo 50
+1765|Pausa 5
+1766|Esci
+1767|Applausi
+1768|Sei in fiamme
+1769|Continua così
+1770|Ora di pausa
+1771|Hai lasciato la stanza
+1772|Entra
+1773|Crea una stanza
+1774|Codice stanza
+1775|Chiunque abbia il codice vede il tuo nome e se ti stai concentrando. Condividi i codici solo con chi conosci.
+1776|(tu)
+1777|Concentrati insieme agli amici. Le stanze studio funzionano sul tuo sito.
+1778|Impossibile raggiungere la stanza ora. Nuovo tentativo…
+1779|Aggiungi il tuo nome così gli amici sanno chi sei
+1780|I codici stanza hanno 6 lettere e numeri
+1781|Aggiungi il tuo nome per entrare nella stanza studio
+1782|tu
+1783|Qualcuno
+1784|Torna tra {n} min
+1785|{n} min
+1786|Richiama {0}
+1787|Hai richiamato {0}
+1788|{0} chiede: torni?
+1789|{0} ti ha inviato {1}
+1790|{0} ha inviato {1}
+1791|{0} è entrato
+1792|{0} ha lasciato la stanza
+1793|{0} ha iniziato a concentrarsi
+1794|{0} è in pausa
+1795|{0} si è allontanato
+1796|{0} è tornato
+1797|{0} ha raggiunto l'obiettivo del giorno
+1798|{0} ha disattivato i richiami
+1799|{n} persone qui · {m} concentrate
+1800|{n} persona qui · {m} concentrate
+1801|{0} · {1} · avviato da {2}
+1802|Codice stanza: {0}
+1803|{0} ha avviato un focus di {n} min per la stanza
+1804|{0} ha avviato una pausa di {n} min per la stanza
+1805|{0} ha terminato il timer della stanza
+1806|Invita amici
+1807|Invita
+1808|Invitato
+1809|In questa stanza
+1810|Online
+1811|Offline
+1812|Ricevono una scheda con un pulsante Entra.
+1813|Invitando crei una stanza per te.
+1814|Aggiungi amici nel pannello Amici qui sotto, poi invitali con un tocco.
+1815|{0} ti ha invitato a studiare
+1816|Un amico
+1817|{0} invitato
+1818|Invita {0} a studiare
+1819|Questo è un invito demo. Con uno vero entreresti ora nella sua stanza.
+1820|Concentrazione oggi
+1821|Il più lungo
+1822|Il più lungo · {0}
+1823|Serie della stanza
+1824|Su cosa stai lavorando?
+1825|Hai finito “{0}”?
+1826|Verifica
+1827|Ottimo lavoro. Segnato come fatto.
+1828|{0} ha finito ciò su cui lavorava
+1829|Suono della stanza
+1830|Riproduci il suono della stanza
+1831|Oggi in questa stanza
+1832|Amico
+1833|Ignora
+1834|Sì, fatto

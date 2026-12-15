@@ -1690,3 +1690,108 @@
 1727|Deine Woche ist bereit zum Teilen
 1728|Meine Woche teilen
 1729|{n} / {m} Tage
+1730|Tisch
+1731|Liste
+1732|Raumansicht
+1733|Konzentriert
+1734|In der Pause
+1735|Kurz weg
+1736|Abwesend
+1737|Inaktiv
+1738|Plant
+1739|Da
+1740|Freier Platz
+1741|Dein Status
+1742|Kurz weggehen
+1743|Bin zurück
+1744|Zurück in 5
+1745|Hole mir was zu essen
+1746|Kurze Pause
+1747|Oder schreib deine eigene
+1748|Zurück in
+1749|Ohne Zeit
+1750|Eigene
+1751|Reaktion senden
+1752|Bald zurück
+1753|Raum-Timer
+1754|Starte unten einen
+1755|Auch hier
+1756|Freunde dürfen mich anstupsen, wenn ich weg bin
+1757|Das ist ein Demo-Raum. Einladungen funktionieren in einem echten Raum.
+1758|Meine wichtigste Aufgabe beim Fokussieren zeigen
+1759|Auf meinem Timer laufen lassen
+1760|Für alle beenden
+1761|Gemeinsam starten
+1762|Alle, die folgen, bekommen denselben Timer
+1763|Fokus 25
+1764|Tief 50
+1765|Pause 5
+1766|Verlassen
+1767|Applaus
+1768|Läuft bei dir
+1769|Weiter so
+1770|Pausenzeit
+1771|Du hast den Raum verlassen
+1772|Beitreten
+1773|Raum erstellen
+1774|Raumcode
+1775|Alle mit dem Code sehen deinen Namen und ob du dich konzentrierst. Teile Codes nur mit Leuten, die du kennst.
+1776|(du)
+1777|Konzentriere dich zusammen mit Freunden. Lernräume funktionieren auf deiner eigenen Seite.
+1778|Der Raum ist gerade nicht erreichbar. Neuer Versuch…
+1779|Gib deinen Namen ein, damit deine Freunde wissen, wer du bist
+1780|Raumcodes haben 6 Buchstaben und Ziffern
+1781|Gib deinen Namen ein, um dem Lernraum beizutreten
+1782|du
+1783|Jemand
+1784|Zurück in {n} Min.
+1785|{n} Min.
+1786|{0} anstupsen
+1787|{0} angestupst
+1788|{0} fragt: Kommst du zurück?
+1789|{0} hat dir {1} geschickt
+1790|{0} hat {1} geschickt
+1791|{0} ist beigetreten
+1792|{0} hat den Raum verlassen
+1793|{0} konzentriert sich jetzt
+1794|{0} macht Pause
+1795|{0} ist kurz weg
+1796|{0} ist zurück
+1797|{0} hat das Tagesziel erreicht
+1798|{0} hat Anstupsen ausgeschaltet
+1799|{n} Personen hier · {m} konzentriert
+1800|{n} Person hier · {m} konzentriert
+1801|{0} · {1} · gestartet von {2}
+1802|Raumcode: {0}
+1803|{0} hat {n} Min. Fokus für den Raum gestartet
+1804|{0} hat {n} Min. Pause für den Raum gestartet
+1805|{0} hat den Raum-Timer beendet
+1806|Freunde einladen
+1807|Einladen
+1808|Eingeladen
+1809|In diesem Raum
+1810|Online
+1811|Offline
+1812|Sie bekommen eine Karte mit einem Beitreten-Knopf.
+1813|Beim Einladen wird ein Raum für dich erstellt.
+1814|Füge unten im Bereich Freunde Freunde hinzu und lade sie dann mit einem Tipp ein.
+1815|{0} hat dich zum Lernen eingeladen
+1816|Ein Freund
+1817|{0} eingeladen
+1818|{0} zum Lernen einladen
+1819|Das ist eine Demo-Einladung. Bei einer echten würdest du jetzt dem Raum beitreten.
+1820|Fokus heute
+1821|Am längsten
+1822|Am längsten · {0}
+1823|Raum-Serie
+1824|Woran arbeitest du?
+1825|Hast du „{0}“ geschafft?
+1826|Check-in
+1827|Gut gemacht. Als erledigt markiert.
+1828|{0} hat geschafft, woran er gearbeitet hat
+1829|Raum-Sound
+1830|Den Raum-Sound abspielen
+1831|Heute in diesem Raum
+1832|Freund
+1833|Schließen
+1834|Ja, erledigt

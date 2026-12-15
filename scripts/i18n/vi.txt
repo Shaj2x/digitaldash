@@ -1690,3 +1690,108 @@
 1727|Tuần của bạn đã sẵn sàng để chia sẻ
 1728|Chia sẻ tuần của tôi
 1729|{n} / {m} ngày
+1730|Bàn
+1731|Danh sách
+1732|Chế độ xem phòng
+1733|Đang tập trung
+1734|Đang nghỉ
+1735|Tạm vắng
+1736|Vắng mặt
+1737|Không hoạt động
+1738|Đang lên kế hoạch
+1739|Có mặt
+1740|Ghế trống
+1741|Trạng thái của bạn
+1742|Tạm rời đi
+1743|Tôi quay lại rồi
+1744|Quay lại sau 5 phút
+1745|Đi ăn chút
+1746|Nghỉ nhanh
+1747|Hoặc tự viết
+1748|Quay lại sau
+1749|Không hẹn giờ
+1750|Tùy chỉnh
+1751|Gửi cảm xúc
+1752|Sắp quay lại
+1753|Hẹn giờ của phòng
+1754|Bắt đầu một cái bên dưới
+1755|Cũng ở đây
+1756|Cho bạn bè nhắc tôi khi tôi vắng mặt
+1757|Đây là phòng minh họa. Lời mời hoạt động trong phòng thật.
+1758|Hiện việc quan trọng nhất của tôi khi tập trung
+1759|Chạy trên đồng hồ của tôi
+1760|Kết thúc cho mọi người
+1761|Bắt đầu cùng nhau
+1762|Ai theo dõi cũng nhận cùng một bộ hẹn giờ
+1763|Tập trung 25
+1764|Sâu 50
+1765|Nghỉ 5
+1766|Rời phòng
+1767|Vỗ tay
+1768|Bùng cháy
+1769|Cố lên
+1770|Giờ nghỉ
+1771|Bạn đã rời phòng
+1772|Tham gia
+1773|Tạo phòng
+1774|Mã phòng
+1775|Ai có mã phòng đều thấy tên bạn và việc bạn có đang tập trung không. Chỉ chia sẻ mã với người bạn quen.
+1776|(bạn)
+1777|Tập trung cùng bạn bè. Phòng học hoạt động trên trang của riêng bạn.
+1778|Không kết nối được phòng lúc này. Đang thử lại…
+1779|Thêm tên để bạn bè biết bạn là ai
+1780|Mã phòng gồm 6 chữ cái và số
+1781|Thêm tên để vào phòng học
+1782|bạn
+1783|Ai đó
+1784|Quay lại sau {n} phút
+1785|{n} phút
+1786|Nhắc {0}
+1787|Đã nhắc {0}
+1788|{0} hỏi: bạn quay lại chứ?
+1789|{0} gửi bạn {1}
+1790|{0} đã gửi {1}
+1791|{0} đã vào phòng
+1792|{0} đã rời phòng
+1793|{0} bắt đầu tập trung
+1794|{0} đang nghỉ
+1795|{0} tạm vắng
+1796|{0} đã quay lại
+1797|{0} đạt mục tiêu hôm nay
+1798|{0} đã tắt lời nhắc
+1799|{n} người ở đây · {m} đang tập trung
+1800|{n} người ở đây · {m} đang tập trung
+1801|{0} · {1} · do {2} bắt đầu
+1802|Mã phòng: {0}
+1803|{0} bắt đầu {n} phút tập trung cho cả phòng
+1804|{0} bắt đầu {n} phút nghỉ cho cả phòng
+1805|{0} đã kết thúc hẹn giờ của phòng
+1806|Mời bạn bè
+1807|Mời
+1808|Đã mời
+1809|Trong phòng này
+1810|Trực tuyến
+1811|Ngoại tuyến
+1812|Họ nhận được thẻ có nút Tham gia.
+1813|Mời sẽ tạo một phòng cho bạn.
+1814|Thêm bạn trong mục Bạn bè bên dưới, rồi mời chỉ với một chạm.
+1815|{0} mời bạn cùng học
+1816|Một người bạn
+1817|Đã mời {0}
+1818|Mời {0} cùng học
+1819|Đây là lời mời thử. Với lời mời thật, bạn sẽ vào phòng của họ ngay.
+1820|Tập trung hôm nay
+1821|Lâu nhất
+1822|Lâu nhất · {0}
+1823|Chuỗi ngày của phòng
+1824|Bạn đang làm gì?
+1825|Bạn đã xong “{0}” chưa?
+1826|Điểm danh
+1827|Làm tốt lắm. Đã đánh dấu xong.
+1828|{0} đã xong việc đang làm
+1829|Âm thanh phòng
+1830|Phát âm thanh của phòng
+1831|Hôm nay trong phòng này
+1832|Bạn
+1833|Bỏ qua
+1834|Rồi, xong

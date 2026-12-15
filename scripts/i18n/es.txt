@@ -1690,3 +1690,108 @@
 1727|Tu semana está lista para compartir
 1728|Compartir mi semana
 1729|{n} / {m} días
+1730|Mesa
+1731|Lista
+1732|Vista de la sala
+1733|Concentrado
+1734|En descanso
+1735|Se ausentó
+1736|Ausente
+1737|Inactivo
+1738|Planificando
+1739|Aquí
+1740|Asiento libre
+1741|Tu estado
+1742|Ausentarme
+1743|Ya volví
+1744|Vuelvo en 5
+1745|Voy a comer algo
+1746|Pausa corta
+1747|O escribe la tuya
+1748|Vuelvo en
+1749|Sin hora
+1750|Otro
+1751|Enviar una reacción
+1752|Vuelve pronto
+1753|Temporizador de la sala
+1754|Inicia uno abajo
+1755|También aquí
+1756|Dejar que mis amigos me avisen cuando no esté
+1757|Esta es una sala de prueba. Las invitaciones funcionan en una sala real.
+1758|Mostrar mi tarea principal mientras me concentro
+1759|Usarlo en mi temporizador
+1760|Terminar para todos
+1761|Empezar juntos
+1762|Todos los que lo siguen tienen el mismo temporizador
+1763|Enfoque 25
+1764|Profundo 50
+1765|Descanso 5
+1766|Salir
+1767|Aplausos
+1768|En racha
+1769|Sigue así
+1770|Hora del descanso
+1771|Saliste de la sala
+1772|Unirse
+1773|Crear una sala
+1774|Código de la sala
+1775|Cualquiera con el código ve tu nombre y si te estás concentrando. Comparte los códigos solo con personas que conozcas.
+1776|(tú)
+1777|Concéntrate junto a tus amigos. Las salas de estudio funcionan en tu propio sitio.
+1778|No se puede conectar con la sala ahora. Reintentando…
+1779|Añade tu nombre para que tus amigos sepan quién eres
+1780|Los códigos de sala tienen 6 letras y números
+1781|Añade tu nombre para unirte a la sala de estudio
+1782|tú
+1783|Alguien
+1784|Vuelve en {n} min
+1785|{n} min
+1786|Avisar a {0}
+1787|Avisaste a {0}
+1788|{0} dice: ¿vuelves?
+1789|{0} te envió {1}
+1790|{0} envió {1}
+1791|{0} se unió
+1792|{0} salió de la sala
+1793|{0} empezó a concentrarse
+1794|{0} está en descanso
+1795|{0} se ausentó
+1796|{0} volvió
+1797|{0} cumplió su meta diaria
+1798|{0} desactivó los avisos
+1799|{n} personas aquí · {m} concentradas
+1800|{n} persona aquí · {m} concentradas
+1801|{0} · {1} · iniciado por {2}
+1802|Código de la sala: {0}
+1803|{0} inició un enfoque de {n} min para la sala
+1804|{0} inició un descanso de {n} min para la sala
+1805|{0} terminó el temporizador de la sala
+1806|Invitar amigos
+1807|Invitar
+1808|Invitado
+1809|En esta sala
+1810|En línea
+1811|Desconectado
+1812|Reciben una tarjeta con un botón Unirse.
+1813|Al invitar se crea una sala para ti.
+1814|Agrega amigos en el panel Amigos de abajo y luego invítalos con un toque.
+1815|{0} te invitó a estudiar
+1816|Un amigo
+1817|Invitaste a {0}
+1818|Invitar a {0} a estudiar
+1819|Esta es una invitación de prueba. En una real te unirías a su sala ahora.
+1820|Enfoque hoy
+1821|Más largo
+1822|Más largo · {0}
+1823|Racha de la sala
+1824|¿En qué estás trabajando?
+1825|¿Terminaste “{0}”?
+1826|Revisión
+1827|Buen trabajo. Marcado como hecho.
+1828|{0} terminó lo que estaba haciendo
+1829|Sonido de la sala
+1830|Reproducir el sonido de la sala
+1831|Hoy en esta sala
+1832|Amigo
+1833|Descartar
+1834|Sí, listo

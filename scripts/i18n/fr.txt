@@ -1690,3 +1690,108 @@
 1727|Ta semaine est prête à être partagée
 1728|Partager ma semaine
 1729|{n} / {m} jours
+1730|Table
+1731|Liste
+1732|Affichage de la salle
+1733|Concentré
+1734|En pause
+1735|Absent un moment
+1736|Absent
+1737|Inactif
+1738|Planifie
+1739|Présent
+1740|Place libre
+1741|Ton statut
+1742|M'absenter
+1743|Je suis de retour
+1744|De retour dans 5
+1745|Je vais manger
+1746|Petite pause
+1747|Ou écris le tien
+1748|De retour dans
+1749|Sans heure
+1750|Autre
+1751|Envoyer une réaction
+1752|Bientôt de retour
+1753|Minuteur de la salle
+1754|Lance-en un plus bas
+1755|Aussi là
+1756|Laisser mes amis me relancer quand je suis absent
+1757|Ceci est une salle de démo. Les invitations marchent dans une vraie salle.
+1758|Afficher ma tâche principale pendant que je me concentre
+1759|Le suivre sur mon minuteur
+1760|Arrêter pour tout le monde
+1761|Commencer ensemble
+1762|Tous ceux qui suivent ont le même minuteur
+1763|Focus 25
+1764|Profond 50
+1765|Pause 5
+1766|Quitter
+1767|Bravo
+1768|En feu
+1769|Continue
+1770|C'est la pause
+1771|Tu as quitté la salle
+1772|Rejoindre
+1773|Créer une salle
+1774|Code de la salle
+1775|Toute personne ayant le code voit ton nom et si tu te concentres. Ne partage les codes qu'avec des gens que tu connais.
+1776|(toi)
+1777|Concentre-toi avec tes amis. Les salles d'étude fonctionnent sur ton propre site.
+1778|Impossible de joindre la salle pour l'instant. Nouvel essai…
+1779|Ajoute ton nom pour que tes amis sachent qui tu es
+1780|Les codes de salle font 6 lettres et chiffres
+1781|Ajoute ton nom pour rejoindre la salle d'étude
+1782|toi
+1783|Quelqu'un
+1784|De retour dans {n} min
+1785|{n} min
+1786|Relancer {0}
+1787|{0} relancé
+1788|{0} demande : tu reviens ?
+1789|{0} t'a envoyé {1}
+1790|{0} a envoyé {1}
+1791|{0} a rejoint la salle
+1792|{0} a quitté la salle
+1793|{0} commence à se concentrer
+1794|{0} est en pause
+1795|{0} s'est absenté
+1796|{0} est de retour
+1797|{0} a atteint son objectif du jour
+1798|{0} a désactivé les relances
+1799|{n} personnes ici · {m} concentrées
+1800|{n} personne ici · {m} concentrées
+1801|{0} · {1} · lancé par {2}
+1802|Code de la salle : {0}
+1803|{0} a lancé une session de {n} min pour la salle
+1804|{0} a lancé une pause de {n} min pour la salle
+1805|{0} a arrêté le minuteur de la salle
+1806|Inviter des amis
+1807|Inviter
+1808|Invité
+1809|Dans ce salon
+1810|En ligne
+1811|Hors ligne
+1812|Ils reçoivent une carte avec un bouton Rejoindre.
+1813|Inviter crée un salon pour toi.
+1814|Ajoute des amis dans le panneau Amis ci-dessous, puis invite-les en un geste.
+1815|{0} t'invite à étudier
+1816|Un ami
+1817|{0} invité
+1818|Inviter {0} à étudier
+1819|Ceci est une invitation de démo. Avec une vraie, tu rejoindrais son salon maintenant.
+1820|Concentration aujourd'hui
+1821|Le plus long
+1822|Le plus long · {0}
+1823|Série du salon
+1824|Sur quoi travailles-tu ?
+1825|As-tu terminé « {0} » ?
+1826|Bilan
+1827|Bien joué. Marqué comme fait.
+1828|{0} a terminé ce sur quoi il travaillait
+1829|Son du salon
+1830|Jouer le son du salon
+1831|Aujourd'hui dans ce salon
+1832|Ami
+1833|Ignorer
+1834|Oui, fini
