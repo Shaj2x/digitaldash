@@ -1849,3 +1849,5 @@
 1886|{0} ne peut faire entrer personne pour l'instant
 1887|Demande envoyée à {0}
 1888|{0} entre
+1889|Digital Dash a été mis à jour
+1890|Recharger

@@ -1849,3 +1849,5 @@
 1886|{0} ora non può far entrare nessuno
 1887|Hai chiesto a {0} di farti entrare
 1888|Faccio entrare {0}
+1889|Digital Dash è stato aggiornato
+1890|Ricarica

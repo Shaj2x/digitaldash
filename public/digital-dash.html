@@ -5958,7 +5958,16 @@ function installHint(){
 }
 try{
   if(!window.DASH_DEMO&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&location.href.indexOf("about:")!==0&&window.isSecureContext)
-    navigator.serviceWorker.register("/digital-dash-sw.js",{scope:"/digital-dash"}).catch(()=>{});
+    navigator.serviceWorker.register("/digital-dash-sw.js",{scope:"/digital-dash"}).then(reg=>{
+      /* a tab left open keeps the version it loaded: look for a new one when you come back, and every 30 minutes */
+      const check=()=>{reg.update().catch(()=>{});};
+      document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check();});setInterval(check,18e5);
+      let had=!!navigator.serviceWorker.controller,told=false;
+      navigator.serviceWorker.addEventListener("controllerchange",()=>{ /* the new version took over: offer a reload, never force one */
+        if(!had){had=true;return;}if(told)return;told=true;
+        toast("Digital Dash was updated",{label:"Reload",run:()=>location.reload()});
+      });
+    }).catch(()=>{});
 }catch(e){}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;$("#install-app").hidden=standalone();installHint();});
 window.addEventListener("appinstalled",()=>{installEvt=null;$("#install-app").hidden=true;installHint();toast("Digital Dash installed");});

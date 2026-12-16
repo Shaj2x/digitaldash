@@ -1849,3 +1849,5 @@
 1886|{0} não pode deixar ninguém entrar agora
 1887|Você pediu para {0} deixar você entrar
 1888|Deixando {0} entrar
+1889|O Digital Dash foi atualizado
+1890|Recarregar

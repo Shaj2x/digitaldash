@@ -1849,3 +1849,5 @@
 1886|{0} kann gerade niemanden reinlassen
 1887|{0} wurde gefragt
 1888|{0} wird reingelassen
+1889|Digital Dash wurde aktualisiert
+1890|Neu laden

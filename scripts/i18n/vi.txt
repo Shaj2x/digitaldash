@@ -1849,3 +1849,5 @@
 1886|{0} hiện chưa thể cho ai vào
 1887|Đã xin {0} cho vào
 1888|Đang cho {0} vào
+1889|Digital Dash đã được cập nhật
+1890|Tải lại
