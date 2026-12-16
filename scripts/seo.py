@@ -40,7 +40,7 @@ def tags(key, ld=None):
     e = lambda s: html.escape(s, quote=True)
     img = f"{SITE}/{p['image']}.png"
     out = [START,
-           f"<title>{e(p['title'])}</title>",
+           f"<title>{e(p.get('tab') or p['title'])}</title>",  # the browser tab: short where the page has a "tab" title
            f'<meta name="description" content="{e(p["desc"])}">',
            f'<link rel="canonical" href="{url(key)}">',
            '<meta property="og:type" content="website">',

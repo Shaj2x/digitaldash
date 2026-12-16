@@ -5,6 +5,7 @@
    "path": "/digital-dash",
    "image": "og-app",
    "title": "Digital Dash: free aesthetic study timer and planner",
+   "tab": "Digital Dash",
    "desc": "A free study app for students: focus timer, tasks, streaks and a week planner, with beautiful themes. No account needed, and it works offline.",
    "alt": "Digital Dash: a 25:00 flip-clock focus timer, a daily goal ring and a 7-day streak on a dark silk background"
   },
@@ -12,6 +13,7 @@
    "path": "/",
    "image": "og-home",
    "title": "Digital Dash: the study dashboard you make your own",
+   "tab": "Digital Dash",
    "desc": "Plan it, focus, make it yours. A free study dashboard with a focus timer, tasks, streaks, a week planner and grades, in themes you style. No sign-up.",
    "alt": "Digital Dash: Plan it. Focus. Make it yours. Three clock themes side by side on a silk background"
   },
