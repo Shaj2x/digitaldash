@@ -2154,6 +2154,7 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .rm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .rm-head h3{margin:0;font-size:16px}
 #rm-body{display:grid;gap:14px}
+.rm-ctl{display:grid;gap:14px;margin-top:6px} /* the controls under the table: same spacing as the list view */
 #rm-body:empty{display:none}
 .rm-join .ac-priv{flex-basis:100%}
 .rm-head p{margin:6px 0 0;line-height:1.5;font-size:13.5px}
@@ -7705,7 +7706,7 @@ function rmJoin(code){
   });
   ch.on("broadcast",{event:"group"},({payload:raw})=>{
     const payload=rmCleanGroup(raw);if(!payload)return;
-    if(payload.stop){RM.ended=(RM.ended||[]).concat(payload.started).slice(-10);if(RM.group&&RM.group.started===payload.started){RM.group=null;if(T.id==="room"){T.running=false;T.left=T.len;updTimer();jbTimerSync();}toast(`${payload.name||"Someone"} ended the room timer`);}rmPush();rmRender();return;}
+    if(payload.stop){RM.ended=(RM.ended||[]).concat(payload.started).slice(-10);if(RM.group&&RM.group.started===payload.started){RM.group=null;rmSound(null);if(T.id==="room"){T.running=false;T.left=T.len;updTimer();jbTimerSync();}toast(`${payload.name||"Someone"} ended the room timer`);}rmPush();rmRender();return;}
     gotGroup(payload,true);rmPush();rmRender();
   });
   ch.on("broadcast",{event:"react"},({payload})=>rmGotReact(payload));
@@ -7736,7 +7737,7 @@ function rmStart(kind,min){
   RM.group=g;RM.applied=0;RM.follow=true;rmFollow(); /* whoever starts it runs it too */
   RM.ch&&RM.ch.send({type:"broadcast",event:"group",payload:g});rmPush();rmRender();
 }
-function rmStop(){const g=RM.group;if(!g)return;RM.group=null;RM.ended=(RM.ended||[]).concat(g.started).slice(-10);RM.ch&&RM.ch.send({type:"broadcast",event:"group",payload:{stop:true,started:g.started,name:RM.me.name}});if(T.id==="room"){T.running=false;T.left=T.len;updTimer();jbTimerSync();}rmPush();rmRender();}
+function rmStop(){const g=RM.group;if(!g)return;RM.group=null;rmSound(null);RM.ended=(RM.ended||[]).concat(g.started).slice(-10);RM.ch&&RM.ch.send({type:"broadcast",event:"group",payload:{stop:true,started:g.started,name:RM.me.name}});if(T.id==="room"){T.running=false;T.left=T.len;updTimer();jbTimerSync();}rmPush();rmRender();}
 const RM_EMO={"👏":"Clap","🔥":"On fire","💪":"Keep going","☕":"Break time"};
 function rmReact(e,to){if(!RM.ch)return;RM.ch.send({type:"broadcast",event:"react",payload:to?{e,name:RM.me.name,to}:{e,name:RM.me.name}});
   const el=to&&rmSeatEl(to);if(el)rmSeatFloat(el,e);else rmFloat(e);}
