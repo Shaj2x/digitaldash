@@ -1851,3 +1851,10 @@
 1888|Đang cho {0} vào
 1889|Digital Dash đã được cập nhật
 1890|Tải lại
+1891|Hiện chỉ có bạn ở đây
+1892|Mời bạn bè cùng học, hoặc bắt đầu tập trung. Họ sẽ thấy bạn khi vào.
+1893|Sao chép liên kết mời
+1894|Phòng {0}. Sao chép liên kết mời
+1895|Cài đặt phòng
+1896|Kiểu xem
+1897|Mọi người theo dõi có cùng hẹn giờ · ♪ {0}

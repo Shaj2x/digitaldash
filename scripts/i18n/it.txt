@@ -1851,3 +1851,10 @@
 1888|Faccio entrare {0}
 1889|Digital Dash è stato aggiornato
 1890|Ricarica
+1891|Per ora ci sei solo tu
+1892|Invita amici a studiare con te o inizia a concentrarti. Ti vedranno quando entrano.
+1893|Copia link di invito
+1894|Stanza {0}. Copia link di invito
+1895|Impostazioni stanza
+1896|Vista
+1897|Chi segue ha lo stesso timer · ♪ {0}

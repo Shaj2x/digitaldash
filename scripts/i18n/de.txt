@@ -1851,3 +1851,10 @@
 1888|{0} wird reingelassen
 1889|Digital Dash wurde aktualisiert
 1890|Neu laden
+1891|Gerade bist nur du hier
+1892|Lade Freunde zum Lernen ein oder starte einen Fokus. Sie sehen dich, wenn sie dazukommen.
+1893|Einladungslink kopieren
+1894|Raum {0}. Einladungslink kopieren
+1895|Raum-Einstellungen
+1896|Ansicht
+1897|Alle, die folgen, haben denselben Timer · ♪ {0}

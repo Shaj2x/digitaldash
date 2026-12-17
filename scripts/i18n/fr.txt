@@ -1851,3 +1851,10 @@
 1888|{0} entre
 1889|Digital Dash a été mis à jour
 1890|Recharger
+1891|Tu es seul ici pour l'instant
+1892|Invite des amis à étudier avec toi, ou lance une session. Ils te verront en arrivant.
+1893|Copier le lien d'invitation
+1894|Salon {0}. Copier le lien d'invitation
+1895|Réglages du salon
+1896|Vue
+1897|Tous ceux qui suivent ont le même minuteur · ♪ {0}

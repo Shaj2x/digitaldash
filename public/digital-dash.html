@@ -2219,7 +2219,7 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .rt-tog{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--panel2)}
 .rt-tog button{min-height:32px;padding:0 11px;border:0;border-radius:8px;background:none;color:var(--muted);font:600 12.5px/1 var(--ui);cursor:pointer;transition:background-color .2s ease,color .2s ease}
 .rt-tog button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.rt-stage{position:relative;height:clamp(420px,40vw,460px)}
+.rt-stage{position:relative;height:clamp(500px,46vw,530px)}
 .rt-table{position:absolute;left:19%;right:19%;top:36%;bottom:36%;border-radius:999px;display:grid;place-items:center;
   background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--ink) 7%,var(--panel2)),var(--panel2));
   border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 9%,transparent),0 22px 44px -22px rgba(0,0,0,.5)}
@@ -2540,9 +2540,57 @@ html.lg .rmini{background:var(--glass-tint)}
 }
 @media (max-width:560px){.rmini{padding:14px 10px}.cafe-cafe{height:470px}}
 @media (prefers-reduced-motion:reduce){.cafe-lights i,.cafe-mug i{animation:none}.cafe-mug i{opacity:.35}.cafe-card.shine::after,.cafe-note{animation:none}.cafe-card{transition:opacity .2s ease}}
+
+/* the room: the table sits in the same night café as the Friends preview */
+.rt-stage{--wood:#8a5a36;--wood2:#5b3a22;--brass:#c9a46a;--cream:#f6ecdc;--lamp:#ffd08a;border-radius:22px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(55% 40% at 50% 52%,rgba(255,176,96,.12),transparent 70%),radial-gradient(130% 95% at 50% 0%,#2d2448 0%,#191431 52%,#100c1f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.04),0 24px 50px -30px rgba(0,0,0,.7)}
+.rt-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 80% at 50% 125%,rgba(0,0,0,.45),transparent 60%)}
+.rt-stage .rt-table,.rt-stage .rt-seat{z-index:1}
+.rt-lights{position:absolute;left:0;right:0;top:0;height:30px;z-index:1;pointer-events:none}
+.rt-lights svg{position:absolute;inset:0 0 auto;width:100%;height:30px}
+.rt-lights i{position:absolute;left:var(--bx);top:var(--by);width:6px;height:8px;margin-left:-3px;border-radius:45% 45% 50% 50%;background:#ffd9a0;
+  box-shadow:0 0 6px 2px rgba(255,196,120,.5),0 0 16px 5px rgba(255,170,90,.16);animation:rc-glow 5.5s ease-in-out var(--bd) infinite alternate}
+.rt-lights i:nth-child(3n){background:#ffc2b4}.rt-lights i:nth-child(4n){background:#fff1c9}
+.rt.paused .rt-lights i{animation-play-state:paused}
+.rt-stage .rt-n{color:var(--cream)}
+.rt-stage .rt-s,.rt-stage .rt-x{color:rgba(246,236,220,.66)}
+.rt-stage .st-focus .rt-s1{color:#ffcf8f}.rt-stage .st-break .rt-s1{color:#9be3c2}
+.rt-stage .rt-chair{border-color:rgba(255,232,205,.14)}
+.rt-stage .st-empty .rt-chair{background:rgba(255,246,232,.04);border-color:rgba(255,232,205,.1)}
+.rt-stage .me .rm-av{box-shadow:0 0 0 2px #1b1530,0 0 0 3.5px rgba(246,236,220,.5)}
+/* when you're the only one: a card over the empty side of the table */
+.rt-alone{position:absolute;left:50%;top:7%;z-index:4;width:min(440px,calc(100% - 32px));transform:translate(-50%,6px);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .4s var(--rt-e)}
+.rt.alone .rt-alone{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.rt.alone .rt-seat.st-empty[data-side=t]{opacity:.35}
+.rt-al{display:grid;gap:6px;justify-items:center;text-align:center;padding:16px 18px;border-radius:18px;color:var(--cream);
+  background:linear-gradient(rgba(255,246,232,.10),rgba(255,246,232,.05));border:1px solid rgba(255,232,205,.18);box-shadow:0 18px 40px -20px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rt-al b{font-size:15px}
+.rt-al>span{font-size:13px;line-height:1.45;color:rgba(246,236,220,.72);max-width:34ch}
+.rt-al .rm-btns{justify-content:center;margin-top:6px}
+.rt-al .btn{gap:6px}
+.rt-al .btn.ghost{color:var(--cream);border-color:rgba(255,232,205,.3);background:rgba(255,246,232,.06)}
+#rm-body>.rt-al{background:var(--panel2);color:var(--ink);border-color:var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+#rm-body>.rt-al>span{color:var(--muted)}#rm-body>.rt-al .btn.ghost{color:var(--ink);border-color:var(--line);background:none}
+/* the controls: one tidy panel; settings behind a button; today's numbers in one slim line */
+.rm-bar{display:grid;gap:12px;padding:14px;border-radius:18px;background:var(--panel2);border:1px solid var(--line)}
+.rm-bar .rm-group{padding:10px 12px}
+.rm-bar .rm-foot{padding-top:2px}
+.rm-cfgb svg,.rt-invb svg,.rt-al .btn svg{margin-right:6px;flex:none}
+.rm-cfg{display:grid;gap:10px;padding:12px 2px 2px;border-top:1px solid var(--line)}
+.rm-cfg[hidden]{display:none}
+.rm-cfgr{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.rm-cfgr>span{color:var(--muted)}
+.rm-codeb{display:inline-flex;align-items:center;gap:7px;border:0;color:var(--ink);cursor:pointer;transition:background-color .15s ease}
+.rm-codeb svg{color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.rm-codeb:hover{background:color-mix(in srgb,var(--ink) 10%,var(--panel2))}.rm-codeb:hover svg{color:var(--ink)}}
+.rt-stats{display:flex;flex-wrap:wrap;gap:4px 18px;padding:0 4px}
+.rt-stats>div{display:flex;align-items:baseline;gap:6px;padding:0;background:none!important;border-radius:0}
+.rt-stats b{font-size:13.5px}.rt-stats span{font-size:12.5px}
+html.lg .rm-bar{background:var(--glass-tint)}
 /* phones: four chairs above the table and four below */
 @container (max-width:540px){
-  .rt-stage{height:450px}
+  .rt-stage{height:540px}
   .rt-table{left:3%;right:3%;top:39%;bottom:39%}
   .rt-clock{padding:6px 10px;grid-auto-flow:column;align-items:baseline;gap:10px}
   .rt-ck2{font-size:26px}
@@ -5960,8 +6008,9 @@ function installHint(){
 try{
   if(!window.DASH_DEMO&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol)&&location.href.indexOf("about:")!==0&&window.isSecureContext)
     navigator.serviceWorker.register("/digital-dash-sw.js",{scope:"/digital-dash"}).then(reg=>{
+      if(!reg||typeof reg.update!=="function")return; /* some browsers block service workers and hand back nothing */
       /* a tab left open keeps the version it loaded: look for a new one when you come back, and every 30 minutes */
-      const check=()=>{reg.update().catch(()=>{});};
+      const check=()=>{try{const u=reg.update();if(u&&u.catch)u.catch(()=>{});}catch(e){}};
       document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check();});setInterval(check,18e5);
       let had=!!navigator.serviceWorker.controller,told=false;
       navigator.serviceWorker.addEventListener("controllerchange",()=>{ /* the new version took over: offer a reload, never force one */
@@ -7775,7 +7824,7 @@ function rmRender(note){
     return;
   }
   $("#rm-sub").textContent=note||`${RM.peers.length||1} ${RM.peers.length===1||!RM.peers.length?"person":"people"} here · ${RM.peers.filter(p=>p.status==="focus"&&p.ends>Date.now()).length} focusing`;
-  const hh=(rmCanInvite()?`<button type="button" class="btn small rt-invb" data-rm="invp" aria-expanded="${RM.invOpen}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg>Invite friends</button>`:"")+`<div class="rt-tog" role="group" aria-label="Room view"><button type="button" data-rm="tv" data-v="table" aria-pressed="${RM.tv==="table"}">Table</button><button type="button" data-rm="tv" data-v="list" aria-pressed="${RM.tv==="list"}">List</button></div><span class="rm-code">${rmFmt(RM.code)}</span><button type="button" class="btn ghost small" data-rm="invite">Copy invite</button><button type="button" class="btn ghost small" data-rm="leave">Leave</button>`;
+  const hh=(rmCanInvite()?`<button type="button" class="btn small rt-invb" data-rm="invp" aria-expanded="${RM.invOpen}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg>Invite friends</button>`:"")+`<button type="button" class="rm-code rm-codeb" data-rm="invite" title="Copy invite link" aria-label="Room ${rmFmt(RM.code)}. Copy invite link"><span translate="no">${rmFmt(RM.code)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button type="button" class="btn ghost small" data-rm="leave">Leave</button>`;
   if(hact._html!==hh){hact._html=hh;hact.innerHTML=hh;}
   const fa=document.activeElement,fk=fa&&sec.contains(fa)&&fa.dataset&&fa.dataset.rm&&!fa.closest(".rt-stage")?`[data-rm="${fa.dataset.rm}"]${fa.dataset.e?`[data-e="${fa.dataset.e}"]`:""}${fa.dataset.m?`[data-m="${fa.dataset.m}"]`:""}`:"";
   const live=rmCleanPeer(rmState()),all=RM.peers.some(p=>p.id===RM.me.id)?RM.peers.map(p=>p.id===RM.me.id?live:p):[live].concat(RM.peers);
@@ -7783,21 +7832,28 @@ function rmRender(note){
   const g=RM.group&&RM.group.ends>Date.now()?RM.group:null;
   const sndName=g&&g.snd>=0&&JB_MIXES[g.snd]?JB_MIXES[g.snd][0]:"";
   const ctl=(RM.ask?`<div class="rt-ckin" role="group" aria-label="Check in"><span class="rt-ckq">Did you finish “${esc(RM.ask)}”?</span><div class="rm-btns"><button type="button" class="btn small" data-rm="ck" data-v="1">Yes, done</button><button type="button" class="btn ghost small" data-rm="ck" data-v="0">Not yet</button></div></div>`:"")+
-    rmStatsHtml(all)+
-    `<label class="rt-int"><span>Working on</span><input type="text" data-rm="intent" maxlength="60" placeholder="What are you working on?" value="${esc(RM.intent||"")}" enterkeyhint="done"></label>`+
-    `<div class="rm-group">${g?`<div class="rm-gl"><b>Room timer</b><span>${g.kind==="focus"?"Focus":"Break"} · ${rmLeft(g.ends)} · started by ${esc(g.by===RM.me.id?"you":g.name||"someone")}</span></div>
-      <label class="rm-tg"><input type="checkbox" data-rm="follow" ${RM.follow?"checked":""}> Run it on my timer</label>${sndName?`<label class="rm-tg"><input type="checkbox" data-rm="hear" ${RM.hear?"checked":""}> Play the room's sound</label>`:""}<button type="button" class="btn ghost small" data-rm="stop">End for everyone</button>`
-      :`<span class="rm-gl"><b>Start together</b><span>Everyone following gets the same timer</span></span><label class="rt-snd"><span>Room sound</span><select data-rm="snd"><option value="-1">None</option>${JB_MIXES.map(([n],i)=>`<option value="${i}"${RM.snd===i?" selected":""}>${n}</option>`).join("")}</select></label><div class="rm-btns"><button type="button" class="btn small" data-rm="start" data-k="focus" data-m="25">Focus 25</button><button type="button" class="btn ghost small" data-rm="start" data-k="focus" data-m="50">Deep 50</button><button type="button" class="btn ghost small" data-rm="start" data-k="break" data-m="5">Break 5</button></div>`}</div>
-    <div class="rm-foot"><div class="rm-react" role="group" aria-label="Send a reaction">${Object.entries(RM_EMO).map(([e,l])=>`<button type="button" data-rm="react" data-e="${e}" aria-label="${l}" title="${l}">${e}</button>`).join("")}</div>
-      <div class="rm-tgs"><label class="rm-tg"><input type="checkbox" data-rm="share" ${RM.share?"checked":""}> Show my top task while I focus</label><label class="rm-tg"><input type="checkbox" data-rm="nz" ${RM.nz?"checked":""}> Let friends nudge me when I'm away</label></div></div>`;
+    `<div class="rm-bar">
+      <label class="rt-int"><span>Working on</span><input type="text" data-rm="intent" maxlength="60" placeholder="What are you working on?" value="${esc(RM.intent||"")}" enterkeyhint="done"></label>
+      <div class="rm-group">${g?`<div class="rm-gl"><b>Room timer</b><span>${g.kind==="focus"?"Focus":"Break"} · ${rmLeft(g.ends)} · started by ${esc(g.by===RM.me.id?"you":g.name||"someone")}</span></div>
+        <label class="rm-tg"><input type="checkbox" data-rm="follow" ${RM.follow?"checked":""}> Run it on my timer</label><button type="button" class="btn ghost small" data-rm="stop">End for everyone</button>`
+        :`<span class="rm-gl"><b>Start together</b><span>${RM.snd>=0&&JB_MIXES[RM.snd]?`Everyone following gets the same timer · ♪ ${JB_MIXES[RM.snd][0]}`:"Everyone following gets the same timer"}</span></span><div class="rm-btns"><button type="button" class="btn small" data-rm="start" data-k="focus" data-m="25">Focus 25</button><button type="button" class="btn ghost small" data-rm="start" data-k="focus" data-m="50">Deep 50</button><button type="button" class="btn ghost small" data-rm="start" data-k="break" data-m="5">Break 5</button></div>`}</div>
+      <div class="rm-foot"><div class="rm-react" role="group" aria-label="Send a reaction">${Object.entries(RM_EMO).map(([e,l])=>`<button type="button" data-rm="react" data-e="${e}" aria-label="${l}" title="${l}">${e}</button>`).join("")}</div>
+        <button type="button" class="btn ghost small rm-cfgb" data-rm="cfg" aria-expanded="${!!RM.cfgOpen}" aria-controls="rm-cfg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Room settings</button></div>
+      <div class="rm-cfg" id="rm-cfg"${RM.cfgOpen?"":" hidden"}>
+        <div class="rm-cfgr"><span>View</span><div class="rt-tog" role="group" aria-label="Room view"><button type="button" data-rm="tv" data-v="table" aria-pressed="${RM.tv==="table"}">Table</button><button type="button" data-rm="tv" data-v="list" aria-pressed="${RM.tv==="list"}">List</button></div></div>
+        <label class="rm-cfgr rt-snd"><span>Room sound</span><select data-rm="snd"${g?" disabled":""}><option value="-1">None</option>${JB_MIXES.map(([n],i)=>`<option value="${i}"${(g?g.snd:RM.snd)===i?" selected":""}>${n}</option>`).join("")}</select></label>
+        ${sndName?`<label class="rm-tg"><input type="checkbox" data-rm="hear" ${RM.hear?"checked":""}> Play the room's sound</label>`:""}
+        <label class="rm-tg"><input type="checkbox" data-rm="share" ${RM.share?"checked":""}> Show my top task while I focus</label>
+        <label class="rm-tg"><input type="checkbox" data-rm="nz" ${RM.nz?"checked":""}> Let friends nudge me when I'm away</label></div>
+    </div>`+rmStatsHtml(all);
   if(RM.tv==="table"){
     if(body._mode!=="table"){body._mode="table";body._html="";body.innerHTML=rmTableHtml()+`<div class="rm-ctl"></div>`;rmTableWire(body.querySelector(".rt"));}
-    rmTable(peers,g);
+    rmTable(peers,g);rmAlone(body.querySelector(".rt"),all.length<2);
     const c=body.querySelector(".rm-ctl"),typing=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rm==="intent"&&c.contains(document.activeElement);
     if(c._html!==ctl&&!typing){c._html=ctl;c.innerHTML=ctl;if(fk){const n=c.querySelector(fk);if(n)n.focus();}}
     rmMini();return;
   }
-  const html=`<ul class="rm-list">${peers.map(rmPeerHtml).join("")}</ul>`+ctl;
+  const html=(all.length<2?rmAloneHtml():"")+`<ul class="rm-list">${peers.map(rmPeerHtml).join("")}</ul>`+ctl;
   if(body._mode!=="list"){body._mode="list";body._html="";}
   const typing=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rm==="intent"&&body.contains(document.activeElement);
   if(html!==body._html&&!typing){body._html=html;body.innerHTML=html;if(fk){const n=body.querySelector(fk);if(n)n.focus();}}
@@ -7820,8 +7876,8 @@ function rmTick(){
    Seats keep their places as people come and go. Everything is driven by classes on persistent elements,
    so a change mid-animation carries on from where it is. Calm by default: only a seat that changed moves. */
 const RT_SEATS=[ /* [wide x%, y%, side], [phone x%, y%, side]; side = where the chair's back is. Phones: four chairs above the table, four below */
-  [[50,76,"b"],[37.5,74,"b"]],[[50,24,"t"],[37.5,26,"t"]],[[27,76,"b"],[62.5,74,"b"]],[[73,24,"t"],[62.5,26,"t"]],
-  [[73,76,"b"],[12.5,74,"b"]],[[27,24,"t"],[87.5,26,"t"]],[[9,50,"l"],[12.5,26,"t"]],[[91,50,"r"],[87.5,74,"b"]]];
+  [[50,75,"b"],[37.5,76,"b"]],[[50,27,"t"],[37.5,28,"t"]],[[27,75,"b"],[62.5,76,"b"]],[[73,27,"t"],[62.5,28,"t"]],
+  [[73,75,"b"],[12.5,76,"b"]],[[27,27,"t"],[87.5,28,"t"]],[[9,51,"l"],[12.5,28,"t"]],[[91,51,"r"],[87.5,76,"b"]]]; /* rows sit low enough to clear the string lights */
 const RT_DIR={t:[0,-1],b:[0,1],l:[-1,0],r:[1,0]};
 const RT_DESK=`<span class="rt-desk" aria-hidden="true"><span class="rt-pool"></span>
   <svg class="rt-lamp" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h8M7.5 18l3-8.5"/><path class="sh" d="M8.8 6.6 14.6 3.4l3 4.6-6.2 1.4z"/></svg>
@@ -7837,8 +7893,19 @@ function rmTableHtml(){
       <span class="rt-spot" aria-hidden="true"><span class="rt-chair"></span><span class="rt-person"><span class="rt-glow"></span><span class="rt-ring"></span><span class="rm-av"></span></span>
         <span class="rt-ic">${Object.entries(RT_IC).map(([k,d])=>`<svg class="ic-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`).join("")}</span><span class="rt-bd"></span></span>
       <span class="rt-lbl"><b class="rt-n" translate="no"></b><span class="rt-s"><span class="rt-s1"></span><span class="rt-s2"></span></span><span class="rt-x" translate="no"></span><span class="sr-only rt-e">Empty seat</span></span></button>`;};
-  return `<div class="rt init"><div class="rt-stage"><div class="rt-table"><div class="rt-clock"><span class="rt-ck1"></span><span class="rt-ck2"></span><span class="rt-ck3"></span></div></div>${RT_SEATS.map(seat).join("")}</div>
+  const bulbs=Array.from({length:17},(_,i)=>{const t=i/16,y=4+13*(1-Math.pow(2*t-1,2));return `<i style="--bx:${(2+t*96).toFixed(1)}%;--by:${y.toFixed(1)}px;--bd:${(i*0.7%4.2).toFixed(1)}s"></i>`;}).join("");
+  return `<div class="rt init"><div class="rt-stage"><div class="cafe-lights rt-lights" aria-hidden="true"><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 3 Q50 38 100 3" fill="none" stroke="rgba(255,236,210,.26)" stroke-width=".5" vector-effect="non-scaling-stroke"/></svg>${bulbs}</div>
+    <div class="rt-alone" aria-live="polite"></div><div class="rt-table"><div class="rt-clock"><span class="rt-ck1"></span><span class="rt-ck2"></span><span class="rt-ck3"></span></div></div>${RT_SEATS.map(seat).join("")}</div>
     <div class="rt-stand" hidden></div><p class="sr-only rt-live" aria-live="polite"></p></div>`;
+}
+
+function rmAloneHtml(){ /* you're the only one here: a friendly nudge instead of an empty table */
+  return `<div class="rt-al"><b>It's just you here</b><span>Invite friends to study with you, or start a focus. They'll see you when they join.</span>
+    <div class="rm-btns">${rmCanInvite()?`<button type="button" class="btn small" data-rm="invp">${RM_INVI}Invite friends</button>`:`<button type="button" class="btn small" data-rm="invite">Copy invite link</button>`}${RM.group&&RM.group.ends>Date.now()?"":`<button type="button" class="btn ghost small" data-rm="start" data-k="focus" data-m="25">Focus 25</button>`}</div></div>`;
+}
+function rmAlone(rt,on){
+  if(!rt)return;const box=rt.querySelector(".rt-alone");if(!box)return;rt.classList.toggle("alone",on);
+  const h=on?rmAloneHtml():"";if(box._html!==h){box._html=h;box.innerHTML=h;}
 }
 function rmTableWire(rt){
   requestAnimationFrame(()=>requestAnimationFrame(()=>rt.classList.remove("init"))); /* the first draw doesn't animate */
@@ -8276,7 +8343,7 @@ function rmStatsHtml(all){
   const tot=all.reduce((a,p)=>a+(p.td||0),0),ses=all.reduce((a,p)=>a+(p.ss||0),0),top=all.filter(p=>p.td>0).sort((a,b)=>b.td-a.td)[0],st=rmStreak(all);
   return `<div class="rt-stats" role="group" aria-label="Today in this room">
     <div><b>${fmtMins(tot)}</b><span>Focus today</span></div><div><b>${ses}</b><span>Sessions</span></div>
-    <div><b translate="no">${top?esc(top.name||"Someone"):"—"}</b><span>${top?`Longest · ${fmtMins(top.td)}`:"Longest"}</span></div>
+    ${top?`<div><b translate="no">${esc(top.name||"Someone")}</b><span>Longest · ${fmtMins(top.td)}</span></div>`:""}
     <div><b>${st} ${st===1?"day":"days"}</b><span>Room streak</span></div></div>`;
 }
 function rmCheck(ok){
@@ -8562,6 +8629,7 @@ $("#room").addEventListener("click",e=>{
   else if(a==="stop")rmStop();
   else if(a==="react")rmReact(b.dataset.e,b.dataset.to);
   else if(a==="tv")rmSetView(b.dataset.v);
+  else if(a==="cfg"){RM.cfgOpen=!RM.cfgOpen;const c=$("#rm-cfg");if(c)c.hidden=!RM.cfgOpen;b.setAttribute("aria-expanded",RM.cfgOpen);if(RM.cfgOpen){const f=c&&c.querySelector("button,select,input");if(f)f.focus({preventScroll:true});}}
   else if(a==="seat")rmMenu(b);
   else if(a==="note"||a==="mins"||a==="away"||a==="back"||a==="nudge"||a==="mute"||a==="mx")rmMenuAct(b);
   else if(a==="invite-demo")toast("This is a demo room. Invites work in a real room.");
