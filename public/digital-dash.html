@@ -2540,7 +2540,7 @@ html.lg .rmini{background:var(--glass-tint)}
 @media (prefers-reduced-motion:reduce){.cafe-lights i,.cafe-mug i{animation:none}.cafe-mug i{opacity:.35}.cafe-card.shine::after,.cafe-note{animation:none}.cafe-card{transition:opacity .2s ease}}
 
 /* the room: the table sits in the same night café as the Friends preview */
-.rt-stage{--wood:#8a5a36;--wood2:#5b3a22;--brass:#c9a46a;--cream:#f6ecdc;--lamp:#ffd08a;border-radius:22px;isolation:isolate;
+.rt-stage{--wood:#8a5a36;--wood2:#5b3a22;--brass:#c9a46a;--cream:#f6ecdc;--lamp:#ffd08a;border-radius:22px;isolation:isolate;z-index:2; /* above what follows, so a seat menu is never painted over */
   background:radial-gradient(55% 40% at 50% 52%,rgba(255,176,96,.12),transparent 70%),radial-gradient(130% 95% at 50% 0%,#2d2448 0%,#191431 52%,#100c1f 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.04),0 24px 50px -30px rgba(0,0,0,.7)}
 .rt-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(120% 80% at 50% 125%,rgba(0,0,0,.45),transparent 60%)}
@@ -2591,29 +2591,65 @@ html.lg .rm-bar{background:var(--glass-tint)}
 .rt-alx{position:absolute;right:6px;top:6px;width:30px;height:30px;color:rgba(246,236,220,.6)}
 #rm-body>.rt-al .rt-alx{color:var(--muted)}
 .rm-zoomb svg,.rm-zoomb{gap:0}.rm-zoomb svg{margin-right:6px}
-/* zoomed in: the room fills the screen; chat sits beside the table on wide screens */
-html.rm-zoomed,html.rm-zoomed body{overflow:hidden}
+/* zoomed in: the room fills one screen; the table takes whatever height is left, chat runs down the side */
+html.rm-zoomed,html.rm-zoomed body,html.rm-zoomed main{overflow:hidden}
 html.rm-zoomed .rail{visibility:hidden}
 html.rm-zoomed .toast{z-index:1000}
-#room.zoom{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;max-width:none;overflow:auto;overscroll-behavior:contain;padding:18px clamp(14px,2.2vw,28px) 28px;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);column-gap:20px;row-gap:14px;align-content:start;
-  background:radial-gradient(120% 80% at 50% 0%,#221b3a,#0f0b1d 70%);box-shadow:none;transform:none!important;animation:rm-zin .25s var(--ease-out,ease)}
-@keyframes rm-zin{from{opacity:0}}
-#room.zoom>.rm-head{grid-column:1/-1;color:var(--cream,#f6ecdc)}
-#room.zoom>.rm-head .muted{color:rgba(246,236,220,.66)}
-#room.zoom>#rm-invites,#room.zoom>#rm-invp,#room.zoom>#rm-body{grid-column:1;margin:0}
-#room.zoom>#rm-chat{grid-column:2;grid-row:2 / span 4;margin:0;align-self:start;position:sticky;top:0;display:flex;flex-direction:column;height:calc(100dvh - 110px);min-height:360px}
+/* the zoom morph: the panel grows into the screen; its old and new looks cross-fade, anchored at the top */
+::view-transition-group(rm-room){animation-duration:.46s;animation-timing-function:cubic-bezier(0.32,0.72,0,1)}
+::view-transition-old(rm-room),::view-transition-new(rm-room){height:100%;width:100%;object-fit:cover;object-position:50% 0;overflow:hidden}
+::view-transition-old(rm-room){animation:rm-vt-out .2s ease-out both}
+::view-transition-new(rm-room){animation:rm-vt-in .32s ease-out both}
+@keyframes rm-vt-out{to{opacity:0}}
+@keyframes rm-vt-in{from{opacity:0}}
+#room.zoom{--zp:clamp(14px,2vw,26px);position:fixed;inset:0;z-index:900;margin:0;border-radius:0;max-width:none;height:100dvh;overflow:hidden;overscroll-behavior:contain;padding:14px var(--zp) var(--zp);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);grid-template-rows:auto minmax(0,1fr);column-gap:18px;row-gap:12px;
+  background:radial-gradient(120% 80% at 50% 0%,#221b3a,#0f0b1d 70%);box-shadow:none;transform:none!important;will-change:clip-path}
+#room.zoom>.rm-head{grid-column:1/-1;grid-row:1;color:var(--cream,#f6ecdc);align-items:center}
+#room.zoom>.rm-head h3{font-size:17px}
+#room.zoom>.rm-head .muted{color:rgba(246,236,220,.66);margin-top:0}
+#room.zoom>#rm-body{grid-column:1;grid-row:2;margin:0;display:flex;flex-direction:column;gap:12px;min-height:0}
+#room.zoom>#rm-body>.rt{flex:1;min-height:0;display:flex;flex-direction:column}
+#room.zoom .rt-stage{flex:1;height:auto;min-height:300px;container:rtz / size}
+@container rtz (max-height:560px){.rt-x{display:none}}
+/* zoomed, the table's size changes with the window: desk items sit a set share of the way in, not a fixed distance */
+@media (min-width:861px){#room.zoom .rt-seat[data-side=t]{--reach:calc(9cqh + 24px)}#room.zoom .rt-seat[data-side=b]{--reach:calc(11cqh + 24px)}
+#room.zoom .rt-seat[data-side=l],#room.zoom .rt-seat[data-side=r]{--reach:calc(10cqw + 26px)}}
+@container rtz (max-height:430px){.rt-lights{display:none}.rt-seat{gap:10px}.rt-s{gap:3px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;max-width:100%}.rt-s2{overflow:hidden;text-overflow:ellipsis}.rt-clock{padding:8px 16px}}
+#room.zoom .rm-ctl{margin:0;gap:10px;flex:none}
+#room.zoom .rt-stats{display:none}
+#room.zoom .rm-list{flex:1;min-height:0;overflow:auto;align-content:start}
+#room.zoom .rt-ck2{font-size:clamp(40px,min(5vw,8dvh),72px)}
+#room.zoom .rt-clock{padding:12px 24px}
+/* the controls: two rows (what you're working on and the timer side by side, then reactions and settings) */
+#room.zoom .rm-bar{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 12px;gap:10px 14px;position:relative}
+#room.zoom .rm-bar .rt-int{grid-column:1;grid-row:1}
+#room.zoom .rm-bar .rm-foot{grid-column:2;grid-row:1;padding:0;flex-wrap:nowrap;gap:12px}
+#room.zoom .rm-bar .rm-group{grid-column:1/-1;grid-row:2;padding:6px 8px 6px 14px;flex-wrap:nowrap}
+#room.zoom .rm-bar .rm-group .rm-btns{flex-wrap:nowrap}
+#room.zoom .rm-bar .rm-gl{min-width:0}
+#room.zoom .rm-bar .rm-gl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#room.zoom .rm-bar .rm-react button{width:36px;height:36px;font-size:16px}
+#room.zoom .rt-ckin{flex:none}
+/* things that would push the table down open on top of it instead */
+#room.zoom .rm-cfg{position:absolute;right:12px;bottom:calc(100% + 8px);z-index:12;width:min(360px,calc(100% - 24px));padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 24px 50px -18px rgba(0,0,0,.7)}
+#room.zoom>#rm-invp{grid-column:1;grid-row:2;position:absolute;top:0;right:0;z-index:12;width:min(460px,100%);max-height:min(70%,520px);overflow:auto;margin:0;background:var(--panel);box-shadow:0 24px 50px -18px rgba(0,0,0,.7)}
+#room.zoom>#rm-invites{grid-column:1;grid-row:2;position:absolute;top:10px;left:10px;z-index:11;width:min(460px,calc(100% - 20px));margin:0}
+#room.zoom>#rm-chat{grid-column:2;grid-row:2;margin:0;align-self:stretch;position:static;display:flex;flex-direction:column;height:auto;min-height:0}
 #room.zoom #rm-chat .rc-b:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
 #room.zoom #rm-chat .rc-sc{flex:1;max-height:none;min-height:0}
-#room.zoom .rt-stage{height:clamp(500px,calc(100dvh - 300px),640px)}
-.rt-ck2{white-space:nowrap}
-#room.zoom .rt-ck2{font-size:clamp(46px,5.2vw,76px)}
-#room.zoom .rt-clock{padding:14px 26px}
+/* short windows: let it scroll rather than squash the table */
+@media (max-height:560px){#room.zoom{overflow:auto;grid-template-rows:auto auto}#room.zoom .rt-stage{flex:none;height:420px}#room.zoom>#rm-chat{max-height:420px}}
+/* narrow screens: one column, the chat below (scrolls) */
 @media (max-width:860px){
-  #room.zoom{grid-template-columns:minmax(0,1fr)}
-  #room.zoom>#rm-chat{grid-column:1;grid-row:auto;position:static;height:auto;min-height:0}
+  #room.zoom{overflow:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
+  #room.zoom>#rm-body{display:grid}
+  #room.zoom .rt-stage{flex:none;height:540px}
+  #room.zoom>#rm-chat{grid-column:1;grid-row:3;height:auto}
+  #room.zoom .rm-bar{grid-template-columns:minmax(0,1fr)}
+  #room.zoom .rm-bar .rm-group{grid-column:1;flex-wrap:wrap}
+  #room.zoom .rm-cfg{position:static;width:auto;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 2px 2px}
 }
-@media (prefers-reduced-motion:reduce){#room.zoom{animation:none}}
 /* phones: four chairs above the table and four below */
 @container (max-width:540px){
   .rt-stage{height:540px}
@@ -7938,14 +7974,35 @@ function rmAlone(rt,on){
 }
 
 function rmZoom(on){ /* the table full screen: clock, timer, invite and chat together */
-  on=!!on&&!!RM.ch;if(!!RM.zoom===on)return;RM.zoom=on;
-  const sec=$("#room");if(!sec)return;sec.classList.toggle("zoom",on);document.documentElement.classList.toggle("rm-zoomed",on);
-  if(on){sec.setAttribute("role","dialog");sec.setAttribute("aria-modal","true");}else{sec.removeAttribute("role");sec.removeAttribute("aria-modal");}
-  rmMenuX();rmRender();
-  requestAnimationFrame(()=>{const b=$('#room [data-rm="zoom"]');if(b)b.focus({preventScroll:true});if(!on)sec.scrollIntoView({block:"start"});else sec.scrollTop=0;});
+  on=!!on&&!!RM.ch;if(!!RM.zoom===on)return;
+  const sec=$("#room");if(!sec){RM.zoom=on;return;}
+  const calm=rmq.matches,E="cubic-bezier(0.32,0.72,0,1)";
+  const settle=()=>requestAnimationFrame(()=>{const a=document.activeElement,b=$('#room [data-rm="zoom"]'); /* back to the button, unless you've already moved on */
+    if(b&&(!a||a===document.body||!a.isConnected||a.dataset&&a.dataset.rm==="zoom"))b.focus({preventScroll:true});});
+  const apply=()=>{RM.zoom=on;sec.classList.toggle("zoom",on);document.documentElement.classList.toggle("rm-zoomed",on);
+    if(on){sec.setAttribute("role","dialog");sec.setAttribute("aria-modal","true");}else{sec.removeAttribute("role");sec.removeAttribute("aria-modal");}
+    rmMenuX();rmRender();if(on)sec.scrollTop=0;};
+  if(sec._za){sec._za.cancel();sec._za=null;}
+  /* best: the browser morphs the room panel itself from its place on the page to the whole screen (and back) */
+  if(!calm&&document.startViewTransition){
+    sec.style.viewTransitionName="rm-room";
+    let t;try{t=document.startViewTransition(apply);}catch(e){sec.style.viewTransitionName="";apply();settle();return;}
+    t.finished.catch(()=>{}).then(()=>{sec.style.viewTransitionName="";settle();});return;
+  }
+  /* otherwise: the screen opens out from where the room sat (a fade with reduced motion) */
+  const r0=sec.getBoundingClientRect(),vw=innerWidth,vh=innerHeight;
+  const box=r=>`inset(${Math.max(0,r.top)}px ${Math.max(0,vw-r.right)}px ${Math.max(0,vh-r.bottom)}px ${Math.max(0,r.left)}px round 22px)`;
+  if(on){RM.zr={top:r0.top,right:r0.right,bottom:r0.bottom,left:r0.left};apply();
+    sec._za=calm?sec.animate([{opacity:0},{opacity:1}],{duration:160}):sec.animate([{clipPath:box(RM.zr)},{clipPath:"inset(0px 0px 0px 0px round 0px)"}],{duration:420,easing:E});settle();return;}
+  if(calm||!RM.zr){apply();settle();return;}
+  sec.style.pointerEvents="none";
+  sec._za=sec.animate([{clipPath:"inset(0px 0px 0px 0px round 0px)"},{clipPath:box(RM.zr)}],{duration:320,easing:E});
+  sec._za.onfinish=()=>{sec._za=null;sec.style.pointerEvents="";apply();settle();};
 }
 document.addEventListener("keydown",e=>{ /* Esc leaves zoom, unless it's closing a seat menu or list first */
-  if(e.key!=="Escape"||!RM.zoom)return;if($("#rm-body .rt-menu.on")||RM.invOpen)return;rmZoom(false);
+  if(e.key!=="Escape"||!RM.zoom)return;
+  if($("#rm-body .rt-menu.on")){rmMenuX();e.stopPropagation();return;} /* a seat menu closes first, wherever focus is */
+  if(RM.invOpen)return;rmZoom(false);
 },true);
 function rmTableWire(rt){
   requestAnimationFrame(()=>requestAnimationFrame(()=>rt.classList.remove("init"))); /* the first draw doesn't animate */
