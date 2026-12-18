@@ -1858,3 +1858,6 @@
 1895|Impostazioni stanza
 1896|Vista
 1897|Chi segue ha lo stesso timer · ♪ {0}
+1898|Ingrandisci
+1899|Esci dall'ingrandimento
+1900|Nascondi

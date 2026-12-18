@@ -1858,3 +1858,6 @@
 1895|Cài đặt phòng
 1896|Kiểu xem
 1897|Mọi người theo dõi có cùng hẹn giờ · ♪ {0}
+1898|Phóng to
+1899|Thoát phóng to
+1900|Ẩn mục này

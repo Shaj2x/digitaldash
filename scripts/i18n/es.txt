@@ -1858,3 +1858,6 @@
 1895|Ajustes de la sala
 1896|Vista
 1897|Todos los que lo siguen tienen el mismo temporizador · ♪ {0}
+1898|Ampliar
+1899|Salir de la ampliación
+1900|Ocultar esto

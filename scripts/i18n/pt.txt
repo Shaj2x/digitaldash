@@ -1858,3 +1858,6 @@
 1895|Configurações da sala
 1896|Visualização
 1897|Todos que seguem têm o mesmo timer · ♪ {0}
+1898|Ampliar
+1899|Sair da ampliação
+1900|Ocultar isto

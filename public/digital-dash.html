@@ -2288,7 +2288,7 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .shine.rt-seat .rt-person::after,.rt-clock.shine::after{animation:rt-shine .9s var(--rt-e)}
 @keyframes rt-shine{0%{opacity:0;background-position:120% 0}25%{opacity:1}100%{opacity:0;background-position:-20% 0}}
 /* the seat menu: grows from its seat */
-.rt-menu{position:absolute;z-index:5;display:grid;gap:10px;padding:14px;overflow:auto;overscroll-behavior:contain;border-radius:16px;background:var(--panel);border:1px solid var(--line);
+.rt-menu{position:absolute;z-index:6;display:grid;gap:10px;padding:14px;overflow:auto;overscroll-behavior:contain;border-radius:16px;background:var(--panel);border:1px solid var(--line);
   box-shadow:0 22px 50px -14px rgba(0,0,0,.55);text-align:left;opacity:0;transform:scale(.96);pointer-events:none;visibility:hidden;
   transition:opacity .18s ease-out,transform .22s var(--rt-e),visibility 0s linear .22s}
 .rt-menu.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .18s ease-out,transform .22s var(--rt-e),visibility 0s}
@@ -2305,7 +2305,6 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .rt-menu .rm-react{justify-content:flex-start}
 .rt-menu .rm-tg{font-size:12.5px}
 html.lg .rt-menu{background:color-mix(in srgb,var(--panel) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
-html.lg .rt-table{background:color-mix(in srgb,var(--panel2) 55%,transparent)}
 /* more than eight people */
 .rt-stand{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 4px;font-size:12.5px;color:var(--muted)}
 .rt-sp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:999px;background:var(--panel2);color:var(--ink)}
@@ -2321,7 +2320,6 @@ html.lg .rt-table{background:color-mix(in srgb,var(--panel2) 55%,transparent)}
     radial-gradient(130% 120% at 50% 20%,color-mix(in srgb,var(--wood) 82%,var(--panel2)),color-mix(in srgb,var(--wood2) 88%,var(--panel2)));
   border:1px solid color-mix(in srgb,var(--wood2) 70%,#000);
   box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 18%,transparent),inset 0 -5px 0 color-mix(in srgb,var(--wood2) 80%,#000),0 26px 50px -22px rgba(0,0,0,.6)}
-html.lg .rt-table{background-color:transparent}
 .rt-clock{padding:8px 16px;background:linear-gradient(#2a1c13,#1e140d);border:1px solid color-mix(in srgb,var(--brass) 45%,transparent);box-shadow:0 8px 18px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
 .rt-ck1,.rt-ck3{color:color-mix(in srgb,var(--cream) 68%,transparent)}
 .rt-ck2{color:color-mix(in srgb,var(--cream) 50%,transparent)}
@@ -2542,12 +2540,12 @@ html.lg .rmini{background:var(--glass-tint)}
 @media (prefers-reduced-motion:reduce){.cafe-lights i,.cafe-mug i{animation:none}.cafe-mug i{opacity:.35}.cafe-card.shine::after,.cafe-note{animation:none}.cafe-card{transition:opacity .2s ease}}
 
 /* the room: the table sits in the same night café as the Friends preview */
-.rt-stage{--wood:#8a5a36;--wood2:#5b3a22;--brass:#c9a46a;--cream:#f6ecdc;--lamp:#ffd08a;border-radius:22px;overflow:hidden;isolation:isolate;
+.rt-stage{--wood:#8a5a36;--wood2:#5b3a22;--brass:#c9a46a;--cream:#f6ecdc;--lamp:#ffd08a;border-radius:22px;isolation:isolate;
   background:radial-gradient(55% 40% at 50% 52%,rgba(255,176,96,.12),transparent 70%),radial-gradient(130% 95% at 50% 0%,#2d2448 0%,#191431 52%,#100c1f 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.04),0 24px 50px -30px rgba(0,0,0,.7)}
-.rt-stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 80% at 50% 125%,rgba(0,0,0,.45),transparent 60%)}
+.rt-stage::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(120% 80% at 50% 125%,rgba(0,0,0,.45),transparent 60%)}
 .rt-stage .rt-table,.rt-stage .rt-seat{z-index:1}
-.rt-lights{position:absolute;left:0;right:0;top:0;height:30px;z-index:1;pointer-events:none}
+.rt-lights{position:absolute;left:14px;right:14px;top:0;height:30px;z-index:1;pointer-events:none}
 .rt-lights svg{position:absolute;inset:0 0 auto;width:100%;height:30px}
 .rt-lights i{position:absolute;left:var(--bx);top:var(--by);width:6px;height:8px;margin-left:-3px;border-radius:45% 45% 50% 50%;background:#ffd9a0;
   box-shadow:0 0 6px 2px rgba(255,196,120,.5),0 0 16px 5px rgba(255,170,90,.16);animation:rc-glow 5.5s ease-in-out var(--bd) infinite alternate}
@@ -2588,6 +2586,34 @@ html.lg .rmini{background:var(--glass-tint)}
 .rt-stats>div{display:flex;align-items:baseline;gap:6px;padding:0;background:none!important;border-radius:0}
 .rt-stats b{font-size:13.5px}.rt-stats span{font-size:12.5px}
 html.lg .rm-bar{background:var(--glass-tint)}
+
+.rt-al{position:relative}
+.rt-alx{position:absolute;right:6px;top:6px;width:30px;height:30px;color:rgba(246,236,220,.6)}
+#rm-body>.rt-al .rt-alx{color:var(--muted)}
+.rm-zoomb svg,.rm-zoomb{gap:0}.rm-zoomb svg{margin-right:6px}
+/* zoomed in: the room fills the screen; chat sits beside the table on wide screens */
+html.rm-zoomed,html.rm-zoomed body{overflow:hidden}
+html.rm-zoomed .rail{visibility:hidden}
+html.rm-zoomed .toast{z-index:1000}
+#room.zoom{position:fixed;inset:0;z-index:900;margin:0;border-radius:0;max-width:none;overflow:auto;overscroll-behavior:contain;padding:18px clamp(14px,2.2vw,28px) 28px;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);column-gap:20px;row-gap:14px;align-content:start;
+  background:radial-gradient(120% 80% at 50% 0%,#221b3a,#0f0b1d 70%);box-shadow:none;transform:none!important;animation:rm-zin .25s var(--ease-out,ease)}
+@keyframes rm-zin{from{opacity:0}}
+#room.zoom>.rm-head{grid-column:1/-1;color:var(--cream,#f6ecdc)}
+#room.zoom>.rm-head .muted{color:rgba(246,236,220,.66)}
+#room.zoom>#rm-invites,#room.zoom>#rm-invp,#room.zoom>#rm-body{grid-column:1;margin:0}
+#room.zoom>#rm-chat{grid-column:2;grid-row:2 / span 4;margin:0;align-self:start;position:sticky;top:0;display:flex;flex-direction:column;height:calc(100dvh - 110px);min-height:360px}
+#room.zoom #rm-chat .rc-b:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
+#room.zoom #rm-chat .rc-sc{flex:1;max-height:none;min-height:0}
+#room.zoom .rt-stage{height:clamp(500px,calc(100dvh - 300px),640px)}
+.rt-ck2{white-space:nowrap}
+#room.zoom .rt-ck2{font-size:clamp(46px,5.2vw,76px)}
+#room.zoom .rt-clock{padding:14px 26px}
+@media (max-width:860px){
+  #room.zoom{grid-template-columns:minmax(0,1fr)}
+  #room.zoom>#rm-chat{grid-column:1;grid-row:auto;position:static;height:auto;min-height:0}
+}
+@media (prefers-reduced-motion:reduce){#room.zoom{animation:none}}
 /* phones: four chairs above the table and four below */
 @container (max-width:540px){
   .rt-stage{height:540px}
@@ -2599,7 +2625,8 @@ html.lg .rm-bar{background:var(--glass-tint)}
   .rt-seat[data-side][data-nside=t]{top:auto;bottom:calc(100% - var(--ny) - 26px);flex-direction:column-reverse}
   .rt-n{font-size:12.5px}
   .rt-s,.rt-x{font-size:11px}
-  .rt-seat{--reach:74px;--qx:var(--npx);--qy:var(--npy);--sp:1}
+  .rt-seat{--reach:72px;--qx:var(--npx);--qy:var(--npy);--sp:1}
+  .rt-seat[data-nside=b]{--reach:94px} /* the front row sits a little further from the table */
   .rt-seat[data-side] .rt-desk{top:26px;bottom:auto}
   .rt-seat[data-side][data-nside=t] .rt-desk{top:auto;bottom:26px}
   .rt-seat[data-side] .rt-say{bottom:calc(100% + 4px);top:auto;max-width:150px}
@@ -7770,7 +7797,7 @@ function rmJoin(code){
 }
 function rmLeave(quiet){
   if(!RM.ch)return;const ch=RM.ch;RM.ch=null;try{ch.untrack();}catch(e){}if(RM.demo){clearInterval(RM.demoT);RM.demo=false;}else AC.sb.removeChannel(ch);
-  RM.away=null;RM.seatOf=null;RM.prevK=null;RM.ask="";rmCClear();
+  RM.away=null;RM.seatOf=null;RM.prevK=null;RM.ask="";rmCClear();rmZoom(false);
   if(!quiet){const st=lsGet(RMK)||{};delete st.code;lsSet(RMK,st);toast("Left the room");}
   RM.code="";RM.peers=[];RM.group=null;rmSound(null);if(T.id==="room"&&!quiet){T.running=false;T.left=T.len;updTimer();}rmRender();
 }
@@ -7824,7 +7851,7 @@ function rmRender(note){
     return;
   }
   $("#rm-sub").textContent=note||`${RM.peers.length||1} ${RM.peers.length===1||!RM.peers.length?"person":"people"} here · ${RM.peers.filter(p=>p.status==="focus"&&p.ends>Date.now()).length} focusing`;
-  const hh=(rmCanInvite()?`<button type="button" class="btn small rt-invb" data-rm="invp" aria-expanded="${RM.invOpen}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg>Invite friends</button>`:"")+`<button type="button" class="rm-code rm-codeb" data-rm="invite" title="Copy invite link" aria-label="Room ${rmFmt(RM.code)}. Copy invite link"><span translate="no">${rmFmt(RM.code)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button type="button" class="btn ghost small" data-rm="leave">Leave</button>`;
+  const hh=(rmCanInvite()?`<button type="button" class="btn small rt-invb" data-rm="invp" aria-expanded="${RM.invOpen}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg>Invite friends</button>`:"")+`<button type="button" class="btn ghost small rm-zoomb" data-rm="zoom" aria-pressed="${!!RM.zoom}">${RM.zoom?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>Exit zoom`:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Zoom in`}</button><button type="button" class="rm-code rm-codeb" data-rm="invite" title="Copy invite link" aria-label="Room ${rmFmt(RM.code)}. Copy invite link"><span translate="no">${rmFmt(RM.code)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button type="button" class="btn ghost small" data-rm="leave">Leave</button>`;
   if(hact._html!==hh){hact._html=hh;hact.innerHTML=hh;}
   const fa=document.activeElement,fk=fa&&sec.contains(fa)&&fa.dataset&&fa.dataset.rm&&!fa.closest(".rt-stage")?`[data-rm="${fa.dataset.rm}"]${fa.dataset.e?`[data-e="${fa.dataset.e}"]`:""}${fa.dataset.m?`[data-m="${fa.dataset.m}"]`:""}`:"";
   const live=rmCleanPeer(rmState()),all=RM.peers.some(p=>p.id===RM.me.id)?RM.peers.map(p=>p.id===RM.me.id?live:p):[live].concat(RM.peers);
@@ -7848,12 +7875,12 @@ function rmRender(note){
     </div>`+rmStatsHtml(all);
   if(RM.tv==="table"){
     if(body._mode!=="table"){body._mode="table";body._html="";body.innerHTML=rmTableHtml()+`<div class="rm-ctl"></div>`;rmTableWire(body.querySelector(".rt"));}
-    rmTable(peers,g);rmAlone(body.querySelector(".rt"),all.length<2);
+    rmTable(peers,g);rmAlone(body.querySelector(".rt"),rmAloneOn(all.length));
     const c=body.querySelector(".rm-ctl"),typing=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rm==="intent"&&c.contains(document.activeElement);
     if(c._html!==ctl&&!typing){c._html=ctl;c.innerHTML=ctl;if(fk){const n=c.querySelector(fk);if(n)n.focus();}}
     rmMini();return;
   }
-  const html=(all.length<2?rmAloneHtml():"")+`<ul class="rm-list">${peers.map(rmPeerHtml).join("")}</ul>`+ctl;
+  const html=(rmAloneOn(all.length)?rmAloneHtml():"")+`<ul class="rm-list">${peers.map(rmPeerHtml).join("")}</ul>`+ctl;
   if(body._mode!=="list"){body._mode="list";body._html="";}
   const typing=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.rm==="intent"&&body.contains(document.activeElement);
   if(html!==body._html&&!typing){body._html=html;body.innerHTML=html;if(fk){const n=body.querySelector(fk);if(n)n.focus();}}
@@ -7861,6 +7888,7 @@ function rmRender(note){
 }
 function rmTick(){
   if(!RM.ch)return;
+  if(T.running&&RM.peers.length<2)RM.aloneX=RM.code; /* you've started studying at your own table: no more "just you" card here */
   const met=typeof dayMet==="function"&&dayMet(dkey(new Date()));if(met&&RM.met===false)RM.gd=Date.now();RM.met=!!met;
   if(T.running&&T.kind==="focus")RM.fe=T.end;else if(RM.fe){const done=Date.now()>=RM.fe-2000;RM.fe=0;if(done&&RM.intent&&!RM.ask){RM.ask=RM.intent;rmRender();}}
   if(!RM.demo&&RM.code&&RM.peers.length>=2){const k=dkey(new Date()),st=lsGet(RMK)||{},d=st.days=st.days||{},a=d[RM.code]||[];
@@ -7899,14 +7927,26 @@ function rmTableHtml(){
     <div class="rt-stand" hidden></div><p class="sr-only rt-live" aria-live="polite"></p></div>`;
 }
 
+const rmAloneOn=n=>n<2&&RM.aloneX!==RM.code&&!(RM.group&&RM.group.ends>Date.now())&&!T.running; /* alone, idle, and not closed */
 function rmAloneHtml(){ /* you're the only one here: a friendly nudge instead of an empty table */
-  return `<div class="rt-al"><b>It's just you here</b><span>Invite friends to study with you, or start a focus. They'll see you when they join.</span>
+  return `<div class="rt-al"><button type="button" class="icon-btn rt-alx" data-rm="alonex" aria-label="Hide this" title="Hide"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><b>It's just you here</b><span>Invite friends to study with you, or start a focus. They'll see you when they join.</span>
     <div class="rm-btns">${rmCanInvite()?`<button type="button" class="btn small" data-rm="invp">${RM_INVI}Invite friends</button>`:`<button type="button" class="btn small" data-rm="invite">Copy invite link</button>`}${RM.group&&RM.group.ends>Date.now()?"":`<button type="button" class="btn ghost small" data-rm="start" data-k="focus" data-m="25">Focus 25</button>`}</div></div>`;
 }
 function rmAlone(rt,on){
   if(!rt)return;const box=rt.querySelector(".rt-alone");if(!box)return;rt.classList.toggle("alone",on);
   const h=on?rmAloneHtml():"";if(box._html!==h){box._html=h;box.innerHTML=h;}
 }
+
+function rmZoom(on){ /* the table full screen: clock, timer, invite and chat together */
+  on=!!on&&!!RM.ch;if(!!RM.zoom===on)return;RM.zoom=on;
+  const sec=$("#room");if(!sec)return;sec.classList.toggle("zoom",on);document.documentElement.classList.toggle("rm-zoomed",on);
+  if(on){sec.setAttribute("role","dialog");sec.setAttribute("aria-modal","true");}else{sec.removeAttribute("role");sec.removeAttribute("aria-modal");}
+  rmMenuX();rmRender();
+  requestAnimationFrame(()=>{const b=$('#room [data-rm="zoom"]');if(b)b.focus({preventScroll:true});if(!on)sec.scrollIntoView({block:"start"});else sec.scrollTop=0;});
+}
+document.addEventListener("keydown",e=>{ /* Esc leaves zoom, unless it's closing a seat menu or list first */
+  if(e.key!=="Escape"||!RM.zoom)return;if($("#rm-body .rt-menu.on")||RM.invOpen)return;rmZoom(false);
+},true);
 function rmTableWire(rt){
   requestAnimationFrame(()=>requestAnimationFrame(()=>rt.classList.remove("init"))); /* the first draw doesn't animate */
   if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{RM.off=!e.isIntersecting;rt.classList.toggle("paused",RM.off);})).observe(rt);
@@ -7970,7 +8010,7 @@ function rmTable(peers,g){
   /* the room timer on the table */
   rtT(rt.querySelector(".rt-ck1"),g?(g.kind==="focus"?"Focus":"Break"):"Room timer");
   const left=g?Math.max(0,Math.round((g.ends-now)/1000)):0;
-  rtT(rt.querySelector(".rt-ck2"),g?`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`:"--:--");
+  rtT(rt.querySelector(".rt-ck2"),g?`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`:"00:00"); /* idle: a dimmed 00:00 */
   rtT(rt.querySelector(".rt-ck3"),g?(g.snd>=0&&JB_MIXES[g.snd]?"♪ "+JB_MIXES[g.snd][0]:"Room timer"):"Start one below");rt.classList.toggle("on",!!g);
   rt.querySelector(".rt-clock").style.setProperty("--p",g?(1-left/g.len).toFixed(3):0);
   /* anyone past the eighth seat */
@@ -8027,14 +8067,19 @@ function rmMenu(el){
     (rmCanNudge(p)?`<button type="button" class="btn ghost small" data-rm="nudge" data-to="${esc(p.id)}">Nudge ${esc(p.name||"Someone")}</button>`:(k==="gone"||k==="away")&&!p.nz?`<p class="rt-mn">${esc(p.name||"Someone")} turned nudges off</p>`:"")+
     `<button type="button" class="btn ghost small" data-rm="mute" data-to="${esc(p.id)}">${RM.muted.has(p.id)?"Unmute chat from":"Mute chat from"} ${esc(p.name||"Someone")}</button>`);
   /* place it beside the seat, on whichever side has room inside the study room panel (it scrolls if neither does) */
+  {const q=el.getBoundingClientRect();if(q.top<0||q.bottom>(innerHeight||0))el.scrollIntoView({block:"center",behavior:"instant"});} /* the seat itself first, if it's off screen */
   const st=rt.querySelector(".rt-stage"),r=el.getBoundingClientRect(),R=st.getBoundingClientRect(),P=$("#room").getBoundingClientRect(),w=Math.min(290,R.width-16);
   m.style.width=w+"px";m.style.left=Math.max(8,Math.min(R.width-w-8,r.left-R.left+r.width/2-w/2))+"px";m.style.maxHeight="";
-  const h=m.offsetHeight,down=P.bottom-r.bottom-14,up=r.top-P.top-14;
+  /* room to open into: what you can actually see of the study room, above or below the seat */
+  const dock=document.querySelector(".rail"),dr=dock&&getComputedStyle(dock).visibility!=="hidden"?dock.getBoundingClientRect():null,
+    vh=Math.min(innerHeight||document.documentElement.clientHeight,dr&&dr.height&&dr.top>(innerHeight||0)/2?dr.top-6:1e9), /* the floating dock covers the bottom of the screen */
+    h=m.offsetHeight,down=Math.min(P.bottom,vh)-r.bottom-12,up=r.top-Math.max(P.top,0)-12;
   const below=h<=down&&(r.top+r.height/2<R.top+R.height/2||h>up)||(h>up&&down>=up);
-  m.style.maxHeight=Math.max(160,below?down:up)+"px";
+  m.style.maxHeight=Math.min(vh-Math.max(P.top,0)-24,Math.max(150,Math.min(h,below?down:up)))+"px"; /* never taller than the screen */
   if(below){m.style.top=(r.bottom-R.top+6)+"px";m.style.bottom="";}else{m.style.bottom=(R.bottom-r.top+6)+"px";m.style.top="";}
   m.style.transformOrigin=`${r.left-R.left+r.width/2-parseFloat(m.style.left)}px ${below?"0":"100%"}`;
   m.classList.add("on");el.setAttribute("aria-expanded","true");
+  requestAnimationFrame(()=>{const q=m.getBoundingClientRect();if(q.top<0||q.bottom>vh){const sc=RM.zoom?$("#room"):document.querySelector("main");if(sc)sc.scrollBy({top:q.top<0?q.top-12:q.bottom-vh+12,behavior:"instant"});}}); /* small screens: bring it fully into view */ /* tiny screens: bring it fully into view */
   requestAnimationFrame(()=>{const f=m.querySelector("[aria-pressed=true],button:not([data-rm=mx]),input");if(f)f.focus({preventScroll:true});});
 }
 function rmMenuX(){const m=$("#rm-body .rt-menu.on");if(!m)return;m.classList.remove("on");const s=m._seat;if(s){s.setAttribute("aria-expanded","false");if(m.contains(document.activeElement))s.focus({preventScroll:true});}}
@@ -8629,6 +8674,8 @@ $("#room").addEventListener("click",e=>{
   else if(a==="stop")rmStop();
   else if(a==="react")rmReact(b.dataset.e,b.dataset.to);
   else if(a==="tv")rmSetView(b.dataset.v);
+  else if(a==="zoom")rmZoom(!RM.zoom);
+  else if(a==="alonex"){RM.aloneX=RM.code;rmRender();}
   else if(a==="cfg"){RM.cfgOpen=!RM.cfgOpen;const c=$("#rm-cfg");if(c)c.hidden=!RM.cfgOpen;b.setAttribute("aria-expanded",RM.cfgOpen);if(RM.cfgOpen){const f=c&&c.querySelector("button,select,input");if(f)f.focus({preventScroll:true});}}
   else if(a==="seat")rmMenu(b);
   else if(a==="note"||a==="mins"||a==="away"||a==="back"||a==="nudge"||a==="mute"||a==="mx")rmMenuAct(b);

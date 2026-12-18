@@ -1858,3 +1858,6 @@
 1895|Réglages du salon
 1896|Vue
 1897|Tous ceux qui suivent ont le même minuteur · ♪ {0}
+1898|Agrandir
+1899|Quitter l'agrandissement
+1900|Masquer

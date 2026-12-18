@@ -1858,3 +1858,6 @@
 1895|Raum-Einstellungen
 1896|Ansicht
 1897|Alle, die folgen, haben denselben Timer · ♪ {0}
+1898|Vergrößern
+1899|Vergrößerung beenden
+1900|Ausblenden

@@ -615,7 +615,9 @@ Study rooms show as a table with up to 8 chairs and the room timer in the middle
   - **Scene:** the table sits in the night café scene used by the Friends preview: dark in every theme, with string lights (`.rt-lights`). Seat rows sit at 27% and 75% (phones 28% and 76%) so labels clear the lights and the edges.
   - **Header:** Invite friends, the room code (tap to copy the invite link) and Leave.
   - **Controls (`.rm-bar`):** Working on, Start together or the running room timer, reactions, and "Room settings". The settings hold View (Table or List), Room sound, "Play the room's sound", "Show my top task" and "Let friends nudge me". Today's numbers are one slim line under the panel.
-  - **Alone in a room:** "It's just you here", with Invite friends (or Copy invite link) and Focus 25, shown over the empty side of the table (`rmAlone`) and above the list in List view.
+  - **Alone in a room:** "It's just you here", with Invite friends (or Copy invite link) and Focus 25, shown over the empty side of the table (`rmAlone`) and above the list in List view. It hides while a timer runs, and for good in that room once you've started a focus there or closed it with ✕ (`RM.aloneX`).
+  - **Zoom in:** the room fills the screen (`#room.zoom`, `rmZoom`). The table is larger with a big clock, the timer controls and invite are on screen, and the chat sits beside the table on wide screens (below it under 860px). The dock hides. Esc closes a seat menu first and then exits zoom; leaving the room exits too.
+  - **Seat menu placement:** the menu opens toward the side with more visible space, inside the study room and above the floating dock. It's never taller than the screen, and it scrolls the seat (and itself) into view on small screens. The scene doesn't clip it. Glass mode keeps the wood table.
 - **Presence fields:** on top of the existing ones, each person shares:
   - `v`: "plan" on Tasks or Calendar;
   - `a`: on, idle or away, worked out on their own device (idle after 2 minutes without input or with the tab hidden, away after 10);
