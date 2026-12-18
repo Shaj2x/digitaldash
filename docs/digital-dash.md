@@ -620,7 +620,14 @@ Study rooms show as a table with up to 8 chairs and the room timer in the middle
     - **Animation:** where the browser supports view transitions, the room panel itself morphs from its place on the page to the whole screen and back (`view-transition-name: rm-room`, 0.46 s). Otherwise the screen opens out from the room's spot (`clip-path`). With reduced motion it's a plain swap.
     - **Fits one screen** (wide screens and at least 560px tall): the table takes whatever height is left (`flex:1`, a size container `rtz`). The controls are two rows: Working on with reactions and settings, then Start together or the room timer. The invite list and Room settings open on top instead of pushing the table down. Today's numbers are hidden, and chat runs the full height beside the table.
     - **Short tables** drop the third status line (under 560px), then the string lights and the second line wraps (under 430px). Desk items sit a set share of the way into the table rather than a fixed distance.
-    - **Smaller windows:** shorter than 560px, or narrower than 860px (chat below), it scrolls instead.
+    - **Phones and narrow windows** (up to 860px wide) also fit one screen:
+      - **Header:** one row with icon buttons: Invite, Chat (with an unread badge), Exit zoom, copy code and Leave. Their names stay for screen readers.
+      - **Table:** fills the middle.
+      - **Controls:** "What are you working on?", then the timer buttons on one row, then reactions and a settings icon.
+      - **Chat:** slides up from the bottom as a sheet (`rmSheet`). Close it by tapping outside, swiping it down by its header, tapping its header, or pressing Esc. The sheet clears the notch and home bar (`env(safe-area-inset-*)`).
+      - **Very short tables** (under 360px, small phones): compact seats with only names, no desk items, and a plain clock.
+      - **Phones held sideways:** too short, so the room scrolls with the chat below.
+    - **Narrow table layout:** the two middle places show only their lamp's glow, so nothing sits on the clock.
     - The table sits on its own layer above the controls (`z-index:2`), so a seat menu is never painted over.
   - **Seat menu placement:** the menu opens toward the side with more visible space, inside the study room and above the floating dock. It's never taller than the screen, and it scrolls the seat (and itself) into view on small screens. The scene doesn't clip it. Glass mode keeps the wood table.
 - **Presence fields:** on top of the existing ones, each person shares:

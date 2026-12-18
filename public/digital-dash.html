@@ -2574,7 +2574,7 @@ html.lg .rmini{background:var(--glass-tint)}
 .rm-bar{display:grid;gap:12px;padding:14px;border-radius:18px;background:var(--panel2);border:1px solid var(--line)}
 .rm-bar .rm-group{padding:10px 12px}
 .rm-bar .rm-foot{padding-top:2px}
-.rm-cfgb svg,.rt-invb svg,.rt-al .btn svg{margin-right:6px;flex:none}
+.rm-cfgb svg,.rt-invb svg,.rt-al .btn svg,.rm-leaveb svg{margin-right:6px;flex:none}
 .rm-cfg{display:grid;gap:10px;padding:12px 2px 2px;border-top:1px solid var(--line)}
 .rm-cfg[hidden]{display:none}
 .rm-cfgr{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
@@ -2613,8 +2613,15 @@ html.rm-zoomed .toast{z-index:1000}
 #room.zoom .rt-stage{flex:1;height:auto;min-height:300px;container:rtz / size}
 @container rtz (max-height:560px){.rt-x{display:none}}
 /* zoomed, the table's size changes with the window: desk items sit a set share of the way in, not a fixed distance */
-@media (min-width:861px){#room.zoom .rt-seat[data-side=t]{--reach:calc(9cqh + 24px)}#room.zoom .rt-seat[data-side=b]{--reach:calc(11cqh + 24px)}
+@container rtz (min-width:541px){#room.zoom .rt-seat[data-side=t]{--reach:calc(9cqh + 24px)}#room.zoom .rt-seat[data-side=b]{--reach:calc(11cqh + 24px)}
 #room.zoom .rt-seat[data-side=l],#room.zoom .rt-seat[data-side=r]{--reach:calc(10cqw + 26px)}}
+/* very short tables (small phones, zoomed): compact seats, just names, a plain clock */
+@container rtz (max-height:360px){
+  .rt-desk,.rt-ck1,.rt-ck3,.rt-s,.rt-x{display:none}
+  .rt-spot{width:42px;height:42px}.rt-person,.rt-person .rm-av{width:36px;height:36px;font-size:14px}.rt-chair{inset:-5px}
+  .rt-seat{gap:6px}.rt-n{font-size:12px}
+  .rt-clock{padding:4px 12px}.rt-ck2{font-size:26px!important}
+}
 @container rtz (max-height:430px){.rt-lights{display:none}.rt-seat{gap:10px}.rt-s{gap:3px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden;max-width:100%}.rt-s2{overflow:hidden;text-overflow:ellipsis}.rt-clock{padding:8px 16px}}
 #room.zoom .rm-ctl{margin:0;gap:10px;flex:none}
 #room.zoom .rt-stats{display:none}
@@ -2639,17 +2646,61 @@ html.rm-zoomed .toast{z-index:1000}
 #room.zoom #rm-chat .rc-b:not([hidden]){flex:1;display:flex;flex-direction:column;min-height:0}
 #room.zoom #rm-chat .rc-sc{flex:1;max-height:none;min-height:0}
 /* short windows: let it scroll rather than squash the table */
-@media (max-height:560px){#room.zoom{overflow:auto;grid-template-rows:auto auto}#room.zoom .rt-stage{flex:none;height:420px}#room.zoom>#rm-chat{max-height:420px}}
-/* narrow screens: one column, the chat below (scrolls) */
+@media (max-height:560px){#room.zoom{overflow:auto;grid-template-rows:auto max-content}#room.zoom>#rm-body>.rt{flex:none}#room.zoom .rt-stage{flex:none;height:420px}#room.zoom>#rm-chat{max-height:420px}}
+/* phones, zoomed: one screen. A slim header with icon buttons, the table filling the middle, compact controls,
+   and the chat as a sheet that slides up from the bottom */
+.rm-chatb{display:none;position:relative}
+.rm-chatn{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font:700 11px/18px var(--ui);text-align:center}
+.rm-chatn[hidden]{display:none}
+.rm-scrim{display:none}
 @media (max-width:860px){
-  #room.zoom{overflow:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
-  #room.zoom>#rm-body{display:grid}
-  #room.zoom .rt-stage{flex:none;height:540px}
-  #room.zoom>#rm-chat{grid-column:1;grid-row:3;height:auto}
-  #room.zoom .rm-bar{grid-template-columns:minmax(0,1fr)}
-  #room.zoom .rm-bar .rm-group{grid-column:1;flex-wrap:wrap}
-  #room.zoom .rm-cfg{position:static;width:auto;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 2px 2px}
+  #room.zoom{overflow:hidden;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);row-gap:10px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px))}
+  #room.zoom>.rm-head{flex-wrap:nowrap;gap:8px;align-items:center}
+  #room.zoom>.rm-head>div:first-child{min-width:0}
+  #room.zoom>.rm-head h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #room.zoom>.rm-head .muted{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #room.zoom .rm-hact{flex-wrap:nowrap;gap:6px;flex:none}
+  #room.zoom .rm-hact .btn,#room.zoom .rm-hact .rm-codeb{min-height:40px;min-width:40px;padding:0 10px;justify-content:center}
+  #room.zoom .rm-hact .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #room.zoom .rm-hact svg{margin:0!important}
+  #room.zoom .rm-chatb{display:inline-flex}
+  #room.zoom>#rm-body{display:flex}
+  #room.zoom .rt-stage{flex:1;height:auto;min-height:0}
+  #room.zoom .rm-bar{grid-template-columns:minmax(0,1fr) auto;padding:10px;gap:8px 10px}
+  #room.zoom .rm-bar .rt-int{grid-column:1/-1;grid-row:1}
+  #room.zoom .rm-bar .rt-int>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  #room.zoom .rm-bar .rm-group{grid-column:1/-1;grid-row:2;flex-wrap:wrap;gap:6px 10px;padding:6px}
+  #room.zoom .rm-bar .rm-group>span.rm-gl{display:none} /* "Start together": the buttons say it */
+  #room.zoom .rm-bar .rm-group .rm-gl b{font-size:13px}
+  #room.zoom .rm-bar .rm-group .rm-btns{flex:1;flex-wrap:nowrap;gap:6px}
+  #room.zoom .rm-bar .rm-group .rm-btns .btn{flex:1;justify-content:center;padding:0 6px}
+  #room.zoom .rm-bar .rm-foot{grid-column:1/-1;grid-row:3;flex-wrap:nowrap}
+  #room.zoom .rm-cfgb{min-width:40px;justify-content:center;padding:0 10px}
+  #room.zoom .rm-cfgb .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #room.zoom .rm-cfgb svg{margin:0!important}
+  #room.zoom .rm-bar .rm-react button{width:34px;height:34px;font-size:15px}
+  /* the chat sheet */
+  #room.zoom>#rm-chat{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-column:auto;grid-row:auto;height:min(74dvh,600px);margin:0;border-radius:22px 22px 0 0;
+    padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(105%);visibility:hidden;transition:transform .34s cubic-bezier(0.32,0.72,0,1),visibility 0s linear .34s;box-shadow:0 -20px 50px -20px rgba(0,0,0,.7)}
+  #room.zoom.sheet>#rm-chat{transform:none;visibility:visible;transition:transform .34s cubic-bezier(0.32,0.72,0,1),visibility 0s}
+  #room.zoom.sheet #rm-chat .rc-b{display:flex!important;flex:1;flex-direction:column;min-height:0}
+  #room.zoom #rm-chat .rc-h{touch-action:none;position:relative;padding-top:10px}
+  #room.zoom #rm-chat .rc-h::before{content:"";position:absolute;left:50%;top:6px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+  #room.zoom #rm-chat .rc-cv{transform:rotate(0)}
+  #room.zoom>.rm-scrim{display:block;position:fixed;inset:0;z-index:29;background:rgba(6,4,14,.5);opacity:0;pointer-events:none;transition:opacity .3s ease}
+  #room.zoom.sheet>.rm-scrim{opacity:1;pointer-events:auto}
+  #room.zoom>#rm-invp{width:auto;left:0;right:0}
 }
+/* phones on their side: too short for one screen, so it scrolls with the chat below */
+@media (max-width:860px) and (max-height:520px){
+  #room.zoom{overflow:auto;grid-template-rows:auto max-content max-content}
+  #room.zoom>#rm-body>.rt{flex:none}
+  #room.zoom .rt-stage{flex:none;height:400px}
+  #room.zoom>#rm-chat{position:static;transform:none;visibility:visible;height:auto;border-radius:16px;box-shadow:none;grid-row:3}
+  #room.zoom .rm-chatb{display:none}
+}
+@media (prefers-reduced-motion:reduce){#room.zoom>#rm-chat,#room.zoom.sheet>#rm-chat{transition:visibility 0s}}
 /* phones: four chairs above the table and four below */
 @container (max-width:540px){
   .rt-stage{height:540px}
@@ -2663,6 +2714,8 @@ html.rm-zoomed .toast{z-index:1000}
   .rt-s,.rt-x{font-size:11px}
   .rt-seat{--reach:72px;--qx:var(--npx);--qy:var(--npy);--sp:1}
   .rt-seat[data-nside=b]{--reach:94px} /* the front row sits a little further from the table */
+  .rt-seat[data-seat="0"] .rt-desk>:not(.rt-pool),.rt-seat[data-seat="1"] .rt-desk>:not(.rt-pool),
+  .rt-seat[data-seat="2"] .rt-desk>:not(.rt-pool),.rt-seat[data-seat="3"] .rt-desk>:not(.rt-pool){display:none} /* the two middle places would sit on the clock: just their lamp's glow */
   .rt-seat[data-side] .rt-desk{top:26px;bottom:auto}
   .rt-seat[data-side][data-nside=t] .rt-desk{top:auto;bottom:26px}
   .rt-seat[data-side] .rt-say{bottom:calc(100% + 4px);top:auto;max-width:150px}
@@ -7887,7 +7940,7 @@ function rmRender(note){
     return;
   }
   $("#rm-sub").textContent=note||`${RM.peers.length||1} ${RM.peers.length===1||!RM.peers.length?"person":"people"} here · ${RM.peers.filter(p=>p.status==="focus"&&p.ends>Date.now()).length} focusing`;
-  const hh=(rmCanInvite()?`<button type="button" class="btn small rt-invb" data-rm="invp" aria-expanded="${RM.invOpen}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg>Invite friends</button>`:"")+`<button type="button" class="btn ghost small rm-zoomb" data-rm="zoom" aria-pressed="${!!RM.zoom}">${RM.zoom?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>Exit zoom`:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Zoom in`}</button><button type="button" class="rm-code rm-codeb" data-rm="invite" title="Copy invite link" aria-label="Room ${rmFmt(RM.code)}. Copy invite link"><span translate="no">${rmFmt(RM.code)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button type="button" class="btn ghost small" data-rm="leave">Leave</button>`;
+  const hh=(rmCanInvite()?`<button type="button" class="btn small rt-invb" data-rm="invp" aria-expanded="${RM.invOpen}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 19c.8-3 3.2-4.6 6-4.6s5.2 1.6 6 4.6M18 8v6M15 11h6"/></svg><span class="bl">Invite friends</span></button>`:"")+(RM.zoom?`<button type="button" class="btn ghost small rm-chatb" data-rm="sheet" aria-expanded="${!!RM.sheet}" aria-controls="rm-chat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span class="bl">Chat</span><span class="rm-chatn"${RM.unread?"":" hidden"}>${RM.unread>9?"9+":RM.unread||""}</span></button>`:"")+`<button type="button" class="btn ghost small rm-zoomb" data-rm="zoom" aria-pressed="${!!RM.zoom}">${RM.zoom?`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><span class="bl">Exit zoom</span>`:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Zoom in`}</button><button type="button" class="rm-code rm-codeb" data-rm="invite" title="Copy invite link" aria-label="Room ${rmFmt(RM.code)}. Copy invite link"><span class="bl" translate="no">${rmFmt(RM.code)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button><button type="button" class="btn ghost small rm-leaveb" data-rm="leave"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h11"/></svg><span class="bl">Leave</span></button>`;
   if(hact._html!==hh){hact._html=hh;hact.innerHTML=hh;}
   const fa=document.activeElement,fk=fa&&sec.contains(fa)&&fa.dataset&&fa.dataset.rm&&!fa.closest(".rt-stage")?`[data-rm="${fa.dataset.rm}"]${fa.dataset.e?`[data-e="${fa.dataset.e}"]`:""}${fa.dataset.m?`[data-m="${fa.dataset.m}"]`:""}`:"";
   const live=rmCleanPeer(rmState()),all=RM.peers.some(p=>p.id===RM.me.id)?RM.peers.map(p=>p.id===RM.me.id?live:p):[live].concat(RM.peers);
@@ -7901,7 +7954,7 @@ function rmRender(note){
         <label class="rm-tg"><input type="checkbox" data-rm="follow" ${RM.follow?"checked":""}> Run it on my timer</label><button type="button" class="btn ghost small" data-rm="stop">End for everyone</button>`
         :`<span class="rm-gl"><b>Start together</b><span>${RM.snd>=0&&JB_MIXES[RM.snd]?`Everyone following gets the same timer · ♪ ${JB_MIXES[RM.snd][0]}`:"Everyone following gets the same timer"}</span></span><div class="rm-btns"><button type="button" class="btn small" data-rm="start" data-k="focus" data-m="25">Focus 25</button><button type="button" class="btn ghost small" data-rm="start" data-k="focus" data-m="50">Deep 50</button><button type="button" class="btn ghost small" data-rm="start" data-k="break" data-m="5">Break 5</button></div>`}</div>
       <div class="rm-foot"><div class="rm-react" role="group" aria-label="Send a reaction">${Object.entries(RM_EMO).map(([e,l])=>`<button type="button" data-rm="react" data-e="${e}" aria-label="${l}" title="${l}">${e}</button>`).join("")}</div>
-        <button type="button" class="btn ghost small rm-cfgb" data-rm="cfg" aria-expanded="${!!RM.cfgOpen}" aria-controls="rm-cfg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Room settings</button></div>
+        <button type="button" class="btn ghost small rm-cfgb" data-rm="cfg" aria-expanded="${!!RM.cfgOpen}" aria-controls="rm-cfg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="bl">Room settings</span></button></div>
       <div class="rm-cfg" id="rm-cfg"${RM.cfgOpen?"":" hidden"}>
         <div class="rm-cfgr"><span>View</span><div class="rt-tog" role="group" aria-label="Room view"><button type="button" data-rm="tv" data-v="table" aria-pressed="${RM.tv==="table"}">Table</button><button type="button" data-rm="tv" data-v="list" aria-pressed="${RM.tv==="list"}">List</button></div></div>
         <label class="rm-cfgr rt-snd"><span>Room sound</span><select data-rm="snd"${g?" disabled":""}><option value="-1">None</option>${JB_MIXES.map(([n],i)=>`<option value="${i}"${(g?g.snd:RM.snd)===i?" selected":""}>${n}</option>`).join("")}</select></label>
@@ -7953,7 +8006,7 @@ const RT_IC={break:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h1.5a
   away:'<path d="M5 4h14v12l-4 4H5zM15 20v-4h4"/>'};
 function rmTableHtml(){
   const seat=(c,i)=>{const [[x,y,sd],[nx,ny,ns]]=c,[ox,oy]=RT_DIR[sd],[nox,noy]=RT_DIR[ns],side=d=>d==="l"||d==="r";
-    return `<button type="button" class="rt-seat st-empty" data-rm="seat" data-seat="${i}" data-side="${sd}" data-nside="${ns}" tabindex="-1" aria-hidden="true" style="--x:${x}%;--y:${y}%;--ox:${ox};--oy:${oy};--nx:${nx}%;--ny:${ny}%;--nox:${nox};--noy:${noy};--rw:${side(sd)?152:78}px;--spw:${x===50?2.3:1};--px:${Math.abs(oy)};--py:${Math.abs(ox)};--npx:${Math.abs(noy)};--npy:${Math.abs(nox)}">${RT_DESK}
+    return `<button type="button" class="rt-seat st-empty" data-rm="seat" data-seat="${i}" data-side="${sd}" data-nside="${ns}" tabindex="-1" aria-hidden="true" style="--x:${x}%;--y:${y}%;--ox:${ox};--oy:${oy};--nx:${nx}%;--ny:${ny}%;--nox:${nox};--noy:${noy};--rw:${side(sd)?152:78}px;--spw:${x===50?3.1:1};--px:${Math.abs(oy)};--py:${Math.abs(ox)};--npx:${Math.abs(noy)};--npy:${Math.abs(nox)}">${RT_DESK}
       <span class="rt-spot" aria-hidden="true"><span class="rt-chair"></span><span class="rt-person"><span class="rt-glow"></span><span class="rt-ring"></span><span class="rm-av"></span></span>
         <span class="rt-ic">${Object.entries(RT_IC).map(([k,d])=>`<svg class="ic-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`).join("")}</span><span class="rt-bd"></span></span>
       <span class="rt-lbl"><b class="rt-n" translate="no"></b><span class="rt-s"><span class="rt-s1"></span><span class="rt-s2"></span></span><span class="rt-x" translate="no"></span><span class="sr-only rt-e">Empty seat</span></span></button>`;};
@@ -7973,13 +8026,31 @@ function rmAlone(rt,on){
   const h=on?rmAloneHtml():"";if(box._html!==h){box._html=h;box.innerHTML=h;}
 }
 
+
+const rmPhone=()=>matchMedia("(max-width:860px)").matches;
+function rmSheet(open){ /* phones, zoomed: the chat slides up from the bottom */
+  const sec=$("#room");open=!!open&&!!RM.zoom;RM.sheet=open;if(!sec)return;
+  sec.classList.toggle("sheet",open);const b=$('#room [data-rm="sheet"]');if(b)b.setAttribute("aria-expanded",open);
+  const ch=$("#rm-chat");if(ch){ch.style.transform="";if(open){RM.chatOpen=true;rmCRender();rmCBottom(true);requestAnimationFrame(()=>{const h=ch.querySelector(".rc-h");if(h)h.focus({preventScroll:true});});}else if(b&&ch.contains(document.activeElement))b.focus({preventScroll:true});}
+  if(open)RM.unread=0;rmCRender();
+}
+document.addEventListener("pointerdown",e=>{ /* swipe the sheet down by its header to close it */
+  if(!RM.sheet)return;const h=e.target.closest&&e.target.closest("#room.sheet #rm-chat .rc-h");if(!h)return;
+  const ch=$("#rm-chat"),y0=e.clientY,t0=performance.now();let dy=0,moved=false;
+  const mv=ev=>{dy=Math.max(0,ev.clientY-y0);if(dy>6)moved=true;if(moved){ch.style.transition="none";ch.style.transform=`translateY(${dy}px)`;}};
+  const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);ch.style.transition="";
+    const v=dy/Math.max(1,performance.now()-t0);if(moved&&(dy>90||v>.6)){rmSheet(false);}else ch.style.transform="";
+    if(moved){const stop=c=>{c.stopPropagation();c.preventDefault();removeEventListener("click",stop,true);};addEventListener("click",stop,true);setTimeout(()=>removeEventListener("click",stop,true),400);}};
+  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);
+},{passive:true});
 function rmZoom(on){ /* the table full screen: clock, timer, invite and chat together */
   on=!!on&&!!RM.ch;if(!!RM.zoom===on)return;
   const sec=$("#room");if(!sec){RM.zoom=on;return;}
   const calm=rmq.matches,E="cubic-bezier(0.32,0.72,0,1)";
   const settle=()=>requestAnimationFrame(()=>{const a=document.activeElement,b=$('#room [data-rm="zoom"]'); /* back to the button, unless you've already moved on */
     if(b&&(!a||a===document.body||!a.isConnected||a.dataset&&a.dataset.rm==="zoom"))b.focus({preventScroll:true});});
-  const apply=()=>{RM.zoom=on;sec.classList.toggle("zoom",on);document.documentElement.classList.toggle("rm-zoomed",on);
+  if(!on&&RM.sheet)rmSheet(false);
+  const apply=()=>{RM.zoom=on;sec.classList.toggle("zoom",on);if(on&&!sec.querySelector(".rm-scrim")){const d=document.createElement("div");d.className="rm-scrim";d.dataset.rm="sheet";d.setAttribute("aria-hidden","true");sec.appendChild(d);}document.documentElement.classList.toggle("rm-zoomed",on);
     if(on){sec.setAttribute("role","dialog");sec.setAttribute("aria-modal","true");}else{sec.removeAttribute("role");sec.removeAttribute("aria-modal");}
     rmMenuX();rmRender();if(on)sec.scrollTop=0;};
   if(sec._za){sec._za.cancel();sec._za=null;}
@@ -8002,6 +8073,7 @@ function rmZoom(on){ /* the table full screen: clock, timer, invite and chat tog
 document.addEventListener("keydown",e=>{ /* Esc leaves zoom, unless it's closing a seat menu or list first */
   if(e.key!=="Escape"||!RM.zoom)return;
   if($("#rm-body .rt-menu.on")){rmMenuX();e.stopPropagation();return;} /* a seat menu closes first, wherever focus is */
+  if(RM.sheet){rmSheet(false);e.stopPropagation();return;}
   if(RM.invOpen)return;rmZoom(false);
 },true);
 function rmTableWire(rt){
@@ -8200,6 +8272,7 @@ function rmCEl(){
   sec.insertBefore(el,body.nextSibling);
   const inp=el.querySelector(".rc-in"),sc=el.querySelector(".rc-sc");
   el.addEventListener("click",e=>{const b=e.target.closest("[data-rc]");if(!b)return;const a=b.dataset.rc;
+    if(a==="tog"&&RM.sheet){rmSheet(false);return;} /* on a phone, the chat's header closes the sheet */
     if(a==="tog"){RM.chatOpen=!RM.chatOpen;const st=lsGet(RMK)||{};st.co=RM.chatOpen;lsSet(RMK,st);rmCRender();if(RM.chatOpen){rmCBottom(true);inp.focus({preventScroll:true});}}
     if(a==="send"){rmChatSend(inp.value);inp.focus({preventScroll:true});}
     if(a==="down")rmCBottom(true);
@@ -8211,7 +8284,7 @@ function rmCEl(){
   sc.addEventListener("scroll",()=>{if(rmCNear())el.querySelector(".rc-new").hidden=true;},{passive:true});
   return el;
 }
-const rmCAway=()=>RM.chatOpen===false||document.hidden||!$("#v-focus").classList.contains("on"); /* the chat isn't in front of you */
+const rmCAway=()=>RM.chatOpen===false||document.hidden||!$("#v-focus").classList.contains("on")||(RM.zoom&&rmPhone()&&!RM.sheet); /* the chat isn't in front of you */
 const rmCNear=()=>{const sc=$("#rm-chat .rc-sc");return !sc||sc.scrollHeight-sc.scrollTop-sc.clientHeight<64;};
 function rmCBottom(force){const el=$("#rm-chat");if(!el)return;const sc=el.querySelector(".rc-sc");if(force||rmCNear()){sc.scrollTop=sc.scrollHeight;el.querySelector(".rc-new").hidden=true;}else el.querySelector(".rc-new").hidden=false;}
 function rmCRender(){
@@ -8219,6 +8292,7 @@ function rmCRender(){
   const open=RM.chatOpen!==false;el.classList.toggle("open",open);el.querySelector(".rc-h").setAttribute("aria-expanded",open);el.querySelector(".rc-b").hidden=!open;
   if(!rmCAway()&&RM.unread){RM.unread=0;}
   const n=el.querySelector(".rc-n");n.hidden=!RM.unread;n.textContent=RM.unread>9?"9+":RM.unread;
+  const cb=$("#room .rm-chatn");if(cb){cb.hidden=!RM.unread;cb.textContent=RM.unread>9?"9+":RM.unread||"";}
   el.querySelector(".rc-empty").hidden=RM.msgs.length>0;
   /* who's typing (each line lasts 4 s after their last keystroke) */
   const now=Date.now(),who=Object.keys(RM.ty).filter(id=>RM.ty[id]>now&&!RM.muted.has(id)).map(id=>(RM.peers.find(p=>p.id===id)||{}).name).filter(Boolean);
@@ -8732,6 +8806,7 @@ $("#room").addEventListener("click",e=>{
   else if(a==="react")rmReact(b.dataset.e,b.dataset.to);
   else if(a==="tv")rmSetView(b.dataset.v);
   else if(a==="zoom")rmZoom(!RM.zoom);
+  else if(a==="sheet")rmSheet(!RM.sheet);
   else if(a==="alonex"){RM.aloneX=RM.code;rmRender();}
   else if(a==="cfg"){RM.cfgOpen=!RM.cfgOpen;const c=$("#rm-cfg");if(c)c.hidden=!RM.cfgOpen;b.setAttribute("aria-expanded",RM.cfgOpen);if(RM.cfgOpen){const f=c&&c.querySelector("button,select,input");if(f)f.focus({preventScroll:true});}}
   else if(a==="seat")rmMenu(b);
