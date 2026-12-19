@@ -1861,3 +1861,122 @@
 1898|Ampliar
 1899|Salir de la ampliación
 1900|Ocultar esto
+1901|Enviar un Dash
+1902|Tomado de tu temporizador
+1903|Ánimo
+1904|(opcional)
+1905|Con energía
+1906|Tranqui
+1907|Cansado
+1908|Estresado
+1909|Enviar a
+1910|Seleccionar a todos
+1911|Enviar Dash
+1912|Solo lo ven los amigos que elijas. Los Dashes desaparecen a las 24 horas.
+1913|Inicia sesión para enviar Dashes a tus amigos y hacer rachas juntos.
+1914|Primero activa los amigos. Luego podrás enviar Dashes y hacer rachas juntos.
+1915|Las rachas de Dash aún no están activadas en este sitio.
+1916|Las rachas de Dash aún no están activadas en este sitio
+1917|Primero añade un amigo. Luego podrás enviarle Dashes y hacer una racha.
+1918|Añadir amigos
+1919|Ejercicios de cálculo
+1920|Dashes
+1921|Responder con un Dash
+1922|Cuéntale a un amigo en qué trabajas. Si ambos envían uno cada día, su racha crece.
+1923|Intercambien un Dash cada día para hacer una racha
+1924|1 racha activa
+1925|{n} rachas activas
+1926|Nuevo
+1927|Dash
+1928|Buena sesión. ¿Envías un Dash con tu progreso?
+1929|Recién empezando
+1930|quedan {n} min de enfoque
+1931|{0} de enfoque hoy
+1932|Racha de Dash de {n} días
+1933|termina pronto
+1934|Enviar a {n} amigos
+1935|🔥 Racha de {n} días con {0}
+1936|Racha de {n} días con {0}
+1937|Dash enviado a {0}
+1938|Dash enviado a {n} amigos
+1939|tu amigo
+1940|Di en qué estás trabajando
+1941|Elige al menos un amigo
+1942|Ve más despacio. Inténtalo en un minuto
+1943|Son muchos Dashes por hoy. Inténtalo mañana
+1944|Estás sin conexión. Conéctate a internet e inténtalo de nuevo
+1945|{0} te envió un Dash
+1946|Esta es una sala de demostración. Los Dashes funcionan con tus amigos reales.
+1947|Enviar un Dash a {0}
+1948|Pasar una nota
+1949|Tú puedes
+1950|¿Descanso pronto?
+1951|Estoy orgulloso de ti
+1952|Pausa para agua 💧
+1953|Escribe una nota
+1954|Pasar
+1955|Notas rápidas
+1956|Espera {n} s para pasar otra nota
+1957|Primero escribe una nota
+1958|Le pasaste una nota a {0}
+1959|{0} te pasó una nota
+1960|Nota de {0}
+1961|Guardar la nota
+1962|Tema de la mesa
+1963|Café nocturno
+1964|Biblioteca antigua
+1965|Ventana con lluvia
+1966|{0} elige el tema de esta mesa
+1967|Copiar enlace
+1968|Código QR
+1969|Enlace de invitación
+1970|Escanéalo con la cámara del móvil para unirte a esta mesa
+1971|Código QR del enlace de invitación
+1972|Envía el enlace, muestra el código QR o invita a un amigo con un toque.
+1973|Estudia conmigo en Digital Dash:
+1974|Estudia conmigo
+1975|Recordatorio activo
+1976|Sin conexión · le invitaremos
+1977|Se unió ✓
+1978|Ya no esperas a {0}
+1979|Invitaremos a {0} cuando se conecte
+1980|{0} está en línea. Le invitamos a tu mesa
+1981|Tienes un temporizador de enfoque en marcha. ¿Unirte a la mesa de {0}? Tu temporizador seguirá.
+1982|Tienes un temporizador de enfoque en marcha. ¿Unirte a esta mesa? Tu temporizador seguirá.
+1983|Te invitaron a una mesa de estudio
+1984|Sala
+1985|Unirse a la mesa
+1986|Todos en la mesa ven tu nombre y si estás enfocado. No necesitas cuenta.
+1987|¿Añadir a {0} como amigo?
+1988|Verán el tiempo de enfoque del otro y podrán invitarse.
+1989|Añadir amigo
+1990|No hay nadie en esta mesa ahora
+1991|Quien te invitó puede que se haya ido. Espera aquí, crea tu propia mesa o vuelve a invitarle.
+1992|Crear tu propia mesa
+1993|Volver a invitar
+1994|Los códigos de sala nunca usan O, 0, I ni 1. Revisa el código e inténtalo de nuevo
+1995|Estás sin conexión. Conéctate a internet para unirte a una mesa
+1996|Estás sin conexión. Te reconectaremos cuando vuelvas…
+1997|No se puede conectar con el servicio de mesas de estudio. Reintentando…
+1998|La mesa está llena, así que de momento estás de pie. Tendrás el próximo asiento libre.
+1999|Sesión terminada juntos
+2000|Crea una tarjeta de la mesa de hoy para compartir.
+2001|Crear tarjeta resumen
+2002|Resumen de la sesión
+2003|Ocultar nombres
+2004|Se crea en este dispositivo. Los nombres quedan ocultos salvo que los muestres.
+2005|Sesión de estudio
+2006|de enfoque juntos
+2007|juntos en la mesa
+2008|Amigo {n}
+2009|Persona
+2010|Personas
+2011|y {n} más
+2012|Tarjeta resumen
+2013|Aún no hay nada para crear una tarjeta
+2014|Resumen de la sesión: {0} juntos, {n} sesiones, {m} personas
+2015|Estudiamos juntos en Digital Dash
+2016|Concentrado
+2017|Avisarme cuando un amigo envíe un Dash
+2018|Recordarme antes de que termine una racha de Dash
+2019|Guardado

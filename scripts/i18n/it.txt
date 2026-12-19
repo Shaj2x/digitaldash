@@ -1861,3 +1861,122 @@
 1898|Ingrandisci
 1899|Esci dall'ingrandimento
 1900|Nascondi
+1901|Invia un Dash
+1902|Preso dal tuo timer
+1903|Umore
+1904|(facoltativo)
+1905|Carico
+1906|Rilassato
+1907|Stanco
+1908|Stressato
+1909|Invia a
+1910|Seleziona tutti
+1911|Invia Dash
+1912|Lo vedono solo gli amici che scegli. I Dash spariscono dopo 24 ore.
+1913|Accedi per inviare Dash agli amici e costruire serie insieme.
+1914|Prima attiva gli amici. Poi potrai inviare Dash e costruire serie insieme.
+1915|Le serie Dash non sono ancora attive su questo sito.
+1916|Le serie Dash non sono ancora attive su questo sito
+1917|Prima aggiungi un amico. Poi potrai inviargli Dash e costruire una serie.
+1918|Aggiungi amici
+1919|Esercizi di analisi
+1920|Dash
+1921|Rispondi con un Dash
+1922|Racconta a un amico a cosa stai lavorando. Se ve ne mandate uno a testa ogni giorno, la serie cresce.
+1923|Scambiatevi un Dash ogni giorno per costruire una serie
+1924|1 serie in corso
+1925|{n} serie in corso
+1926|Nuovo
+1927|Dash
+1928|Bella sessione. Mandi un Dash con i tuoi progressi?
+1929|Ho appena iniziato
+1930|ancora {n} min di concentrazione
+1931|{0} di concentrazione oggi
+1932|Serie Dash di {n} giorni
+1933|finisce presto
+1934|Invia a {n} amici
+1935|🔥 Serie di {n} giorni con {0}
+1936|Serie di {n} giorni con {0}
+1937|Dash inviato a {0}
+1938|Dash inviato a {n} amici
+1939|il tuo amico
+1940|Scrivi a cosa stai lavorando
+1941|Scegli almeno un amico
+1942|Rallenta un po'. Riprova tra un minuto
+1943|Sono tanti Dash per oggi. Riprova domani
+1944|Sei offline. Connettiti a internet e riprova
+1945|{0} ti ha inviato un Dash
+1946|Questa è una stanza demo. I Dash funzionano con i tuoi amici veri.
+1947|Invia un Dash a {0}
+1948|Passa un bigliettino
+1949|Ce la fai
+1950|Pausa a breve?
+1951|Fiero di te
+1952|Pausa acqua 💧
+1953|Scrivi un bigliettino
+1954|Passa
+1955|Bigliettini rapidi
+1956|Aspetta {n} s per passare un altro bigliettino
+1957|Prima scrivi un bigliettino
+1958|Bigliettino passato a {0}
+1959|{0} ti ha passato un bigliettino
+1960|Bigliettino da {0}
+1961|Metti via il bigliettino
+1962|Tema del tavolo
+1963|Caffè notturno
+1964|Vecchia biblioteca
+1965|Finestra con la pioggia
+1966|{0} sceglie il tema di questo tavolo
+1967|Copia link
+1968|Codice QR
+1969|Link di invito
+1970|Inquadra con la fotocamera del telefono per unirti a questo tavolo
+1971|Codice QR del link di invito
+1972|Invia il link, mostra il codice QR o invita un amico con un tocco.
+1973|Studia con me su Digital Dash:
+1974|Studia con me
+1975|Promemoria attivo
+1976|Offline · lo inviteremo
+1977|Entrato ✓
+1978|Non aspetti più {0}
+1979|Inviteremo {0} quando sarà online
+1980|{0} è online. Invitato al tuo tavolo
+1981|Hai un timer di concentrazione attivo. Unirti al tavolo di {0}? Il timer continua.
+1982|Hai un timer di concentrazione attivo. Unirti a questo tavolo? Il timer continua.
+1983|Sei invitato a un tavolo di studio
+1984|Stanza
+1985|Unisciti al tavolo
+1986|Tutti al tavolo vedono il tuo nome e se sei concentrato. Non serve un account.
+1987|Aggiungere {0} come amico?
+1988|Vedrete il tempo di concentrazione dell'altro e potrete invitarvi.
+1989|Aggiungi amico
+1990|Al momento non c'è nessuno a questo tavolo
+1991|Chi ti ha invitato potrebbe essere uscito. Aspetta qui, apri un tuo tavolo o invitalo di nuovo.
+1992|Apri il tuo tavolo
+1993|Invita di nuovo
+1994|I codici stanza non usano mai O, 0, I o 1. Controlla il codice e riprova
+1995|Sei offline. Connettiti a internet per unirti a un tavolo
+1996|Sei offline. Ci riconnetteremo al tuo ritorno…
+1997|Impossibile raggiungere il servizio dei tavoli di studio. Nuovo tentativo…
+1998|Il tavolo è pieno, per ora sei in piedi. Avrai il prossimo posto libero.
+1999|Sessione completata insieme
+2000|Crea una card del tavolo di oggi da condividere.
+2001|Crea card riepilogo
+2002|Riepilogo sessione
+2003|Nascondi i nomi
+2004|Creata su questo dispositivo. I nomi restano nascosti a meno che tu non li mostri.
+2005|Sessione di studio
+2006|di concentrazione insieme
+2007|insieme al tavolo
+2008|Amico {n}
+2009|Persona
+2010|Persone
+2011|e altri {n}
+2012|Card riepilogo
+2013|Ancora niente per creare una card
+2014|Riepilogo sessione: {0} insieme, {n} sessioni, {m} persone
+2015|Abbiamo studiato insieme su Digital Dash
+2016|Concentratissimo
+2017|Avvisami quando un amico invia un Dash
+2018|Ricordamelo prima che una serie Dash finisca
+2019|Salvato

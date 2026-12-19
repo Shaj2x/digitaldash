@@ -1861,3 +1861,122 @@
 1898|Vergrößern
 1899|Vergrößerung beenden
 1900|Ausblenden
+1901|Dash senden
+1902|Aus deinem Timer übernommen
+1903|Stimmung
+1904|(optional)
+1905|Motiviert
+1906|Entspannt
+1907|Müde
+1908|Gestresst
+1909|Senden an
+1910|Alle auswählen
+1911|Dash senden
+1912|Nur die Freunde, die du auswählst, sehen ihn. Dashes verschwinden nach 24 Stunden.
+1913|Melde dich an, um Freunden Dashes zu senden und gemeinsam Serien aufzubauen.
+1914|Aktiviere zuerst Freunde. Dann kannst du Dashes senden und gemeinsam Serien aufbauen.
+1915|Dash-Serien sind auf dieser Seite noch nicht aktiviert.
+1916|Dash-Serien sind auf dieser Seite noch nicht aktiviert
+1917|Füge zuerst einen Freund hinzu. Dann kannst du ihm Dashes senden und eine Serie aufbauen.
+1918|Freunde hinzufügen
+1919|Mathe-Übungsblatt
+1920|Dashes
+1921|Dash zurück
+1922|Erzähl einem Freund, woran du arbeitest. Wenn ihr beide jeden Tag einen sendet, wächst eure Serie.
+1923|Tauscht jeden Tag einen Dash, um eine Serie aufzubauen
+1924|1 laufende Serie
+1925|{n} laufende Serien
+1926|Neu
+1927|Dash
+1928|Starke Session. Fortschritt als Dash senden?
+1929|Gerade erst angefangen
+1930|noch {n} Min. Fokus
+1931|heute {0} fokussiert
+1932|{n}-Tage-Dash-Serie
+1933|endet bald
+1934|An {n} Freunde senden
+1935|🔥 {n}-Tage-Serie mit {0}
+1936|{n}-Tage-Serie mit {0}
+1937|Dash an {0} gesendet
+1938|Dash an {n} Freunde gesendet
+1939|deinem Freund
+1940|Sag, woran du arbeitest
+1941|Wähle mindestens einen Freund
+1942|Etwas langsamer. Versuch es in einer Minute erneut
+1943|Das sind heute viele Dashes. Versuch es morgen wieder
+1944|Du bist offline. Verbinde dich mit dem Internet und versuch es erneut
+1945|{0} hat dir einen Dash gesendet
+1946|Das ist ein Demoraum. Dashes funktionieren mit deinen echten Freunden.
+1947|{0} einen Dash senden
+1948|Zettel weitergeben
+1949|Du schaffst das
+1950|Bald Pause?
+1951|Stolz auf dich
+1952|Trinkpause 💧
+1953|Schreib einen Zettel
+1954|Weitergeben
+1955|Schnelle Zettel
+1956|Warte {n} s für den nächsten Zettel
+1957|Schreib zuerst einen Zettel
+1958|Zettel an {0} weitergegeben
+1959|{0} hat dir einen Zettel gegeben
+1960|Zettel von {0}
+1961|Zettel weglegen
+1962|Tisch-Design
+1963|Nachtcafé
+1964|Alte Bibliothek
+1965|Regenfenster
+1966|{0} wählt das Design für diesen Tisch
+1967|Link kopieren
+1968|QR-Code
+1969|Einladungslink
+1970|Mit der Handykamera scannen, um diesem Tisch beizutreten
+1971|QR-Code für den Einladungslink
+1972|Sende den Link, zeig den QR-Code oder lade einen Freund mit einem Tipp ein.
+1973|Lern mit mir auf Digital Dash:
+1974|Lern mit mir
+1975|Erinnerung an
+1976|Offline · wir laden ein
+1977|Beigetreten ✓
+1978|Du wartest nicht mehr auf {0}
+1979|Wir laden {0} ein, sobald die Person online ist
+1980|{0} ist online. Zu deinem Tisch eingeladen
+1981|Dein Fokus-Timer läuft. Dem Tisch von {0} beitreten? Dein Timer läuft weiter.
+1982|Dein Fokus-Timer läuft. Diesem Tisch beitreten? Dein Timer läuft weiter.
+1983|Du bist zu einem Lerntisch eingeladen
+1984|Raum
+1985|Tisch beitreten
+1986|Alle am Tisch sehen deinen Namen und ob du fokussiert bist. Kein Konto nötig.
+1987|{0} als Freund hinzufügen?
+1988|Ihr seht gegenseitig eure Fokuszeit und könnt euch einladen.
+1989|Freund hinzufügen
+1990|Gerade ist niemand an diesem Tisch
+1991|Die Person, die dich eingeladen hat, ist vielleicht gegangen. Warte hier, starte deinen eigenen Tisch oder lade sie wieder ein.
+1992|Eigenen Tisch starten
+1993|Wieder einladen
+1994|Raumcodes enthalten nie O, 0, I oder 1. Prüf den Code und versuch es erneut
+1995|Du bist offline. Verbinde dich mit dem Internet, um einem Tisch beizutreten
+1996|Du bist offline. Verbindung wird wiederhergestellt, sobald du zurück bist…
+1997|Der Lerntisch-Dienst ist gerade nicht erreichbar. Neuer Versuch…
+1998|Der Tisch ist voll, du stehst also vorerst. Du bekommst den nächsten freien Platz.
+1999|Session gemeinsam geschafft
+2000|Erstelle eine Karte vom heutigen Tisch zum Teilen.
+2001|Rückblick-Karte erstellen
+2002|Session-Rückblick
+2003|Namen ausblenden
+2004|Auf diesem Gerät erstellt. Namen bleiben verborgen, außer du zeigst sie.
+2005|Lernsession
+2006|gemeinsam fokussiert
+2007|gemeinsam am Tisch
+2008|Freund {n}
+2009|Person
+2010|Personen
+2011|und {n} weitere
+2012|Rückblick-Karte
+2013|Noch nichts für eine Karte da
+2014|Session-Rückblick: {0} gemeinsam, {n} Sessions, {m} Personen
+2015|Gemeinsam gelernt auf Digital Dash
+2016|Voll fokussiert
+2017|Benachrichtigen, wenn ein Freund einen Dash sendet
+2018|Erinnern, bevor eine Dash-Serie endet
+2019|Gespeichert

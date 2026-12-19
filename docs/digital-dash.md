@@ -612,7 +612,7 @@ Other behaviour:
 Study rooms show as a table with up to 8 chairs and the room timer in the middle. Anyone past 8 stands in a row below. The Table / List toggle is remembered as `tv` in `digitaldash.room`. The code is the "study table" block in the study rooms section of `public/digital-dash.html`, and it loads with the rooms chunk.
 
 - **Layout:**
-  - **Scene:** the table sits in the night café scene used by the Friends preview: dark in every theme, with string lights (`.rt-lights`). Seat rows sit at 27% and 75% (phones 28% and 76%) so labels clear the lights and the edges.
+  - **Scene:** the table sits in a night scene (see Table themes below) shared with the Friends preview: dark in every app theme, with string lights (`.rt-lights`). Seat rows sit at 27% and 75% (phones 28% and 76%) so labels clear the lights and the edges.
   - **Header:** Invite friends, the room code (tap to copy the invite link) and Leave.
   - **Controls (`.rm-bar`):** Working on, Start together or the running room timer, reactions, and "Room settings". The settings hold View (Table or List), Room sound, "Play the room's sound", "Show my top task" and "Let friends nudge me". Today's numbers are one slim line under the panel.
   - **Alone in a room:** "It's just you here", with Invite friends (or Copy invite link) and Focus 25, shown over the empty side of the table (`rmAlone`) and above the list in List view. It hides while a timer runs, and for good in that room once you've started a focus there or closed it with ✕ (`RM.aloneX`).
@@ -708,3 +708,67 @@ Study rooms show as a table with up to 8 chairs and the room timer in the middle
   - Open or collapsed is remembered as `co` in `digitaldash.room`.
   - The demo room has pretend chatter and answers what you write.
 
+
+## Dash Streaks, notes, table themes, invites and session recaps
+
+### Dash Streaks
+
+- A **Dash** is a small card for a friend. It holds:
+  - what you're working on (up to 60 characters, prefilled from "Working on", your top task or your last Dash);
+  - today's numbers, filled in from your own timer and log, never typed: minutes left in a running focus, focus time today and sessions;
+  - an optional mood: Locked in, Hyped, Chill, Tired, Stressed.
+- **Streaks:** when two friends each send the other at least one Dash on the same day, their streak (🔥N) grows by one. A full missed day resets it to 0; the best is kept. The 🔥 shows on leaderboard rows, Friends café cards, the invite list, seat menus and the Dash dialog. When today's swap is still missing with under 4 hours to go it shows ⏳ ("ends soon").
+- **Days** follow the pair's time zone: the zone of whoever sent the first Dash between them (an IANA name; anything unknown becomes UTC). So both people always agree on when a day ends.
+- **Milestones** at 3, 7, 30, 100 and 365 days show a flame that pops on screen (a plain fade with reduced motion).
+- **Where to send one:** Send a Dash in the Dashes tray (Friends panel), "Dash back" on a Dash you got, a friend's seat menu, the 🔥 button in the room controls, the command bar ("dash", "send a dash", "streaks"), and the toast after a focus session ends ("Nice session. Dash your progress?").
+- **Dashes tray** (Friends panel, signed in with friends): Dashes from the last 24 hours, newest first, with a badge for new ones. Opening one marks it opened.
+- **Notifications:** the sender's app pings the friend's inbox channel (`dash` broadcast) so an open app fetches it at once. The database also queues a push in `dash_reminders`:
+  - `kind 'dash'`: "Robin sent you a Dash";
+  - `kind 'dashstreak'`: "⏳ Your streak with Robin ends soon", 4 hours before the day ends, for a friend who hasn't sent theirs. It's removed as soon as they send. It's a separate kind from the personal focus streak reminders (`streak`), which the app rewrites on its own.
+  - The existing `dash-push` function sends both; nothing changed there. `dash_dash_prefs_save(p_dashes, p_streaks)` turns either off.
+- **Limits:** 60 Dashes a day per person, 5 a minute to the same friend, 20 friends per send. Only accepted friends; text has control characters removed and is cut to 60.
+- **Signed out:** the dialog asks you to sign in. Without friends turned on, or without friends, it says what to do first.
+- **One-time setup:** run `supabase/migrations/20261218120000_digital_dash_streaks.sql` (safe to run twice). Until then Dashes stay hidden and the rest of Friends keeps working.
+  - Tables `dash_dashes` (deleted 24 hours after sending, cleaned up as people send), `dash_streaks` (one row per pair, `a < b`) and `dash_dash_prefs`. Row level security: you can read only your own; no direct writes.
+  - Functions (security definer, signed in only): `dash_dash_send`, `dash_dash_inbox`, `dash_dash_open`, `dash_streaks_list`, `dash_dash_prefs_get`, `dash_dash_prefs_save`. Unfriending hides the pair's Dashes and streak.
+  - Client code: `rmDash*`, `rmFlame`, `rmStreakOf`, `rmGotDash`.
+
+### Passing notes
+
+- In someone's seat menu: four quick notes ("You got this", "Break soon?", "Proud of you", "Water break 💧") or your own (up to 80 characters).
+- It slides across the table as folded paper and lands on their side as a note they can put away. With reduced motion it simply fades in.
+- **Privacy:** to a friend it goes by their inbox channel (`note`), and only shows if they're at the same table. To anyone else it goes by the room broadcast addressed to them; only their app shows it. Quick notes travel as a number, so each person reads them in their own language.
+- One note every 20 seconds; at most one every 15 seconds is shown from the same person; notes from someone you've muted never show. Code: `rmNote`, `rmGotNote`, `rmPaper`, `rmNotesPaint`.
+
+### Table themes
+
+- **Themes:** Night café (string lights), Old library (bookshelves, green banker's lamps, a rolling ladder) and Rainy window (rain on the glass, blurred city lights). Each is CSS on `data-th` with a light `.rt-scene` of shapes and gradients, no images.
+- **Time of day:** each has day (7 am to 4 pm), golden hour (4 to 7 pm, and 6 am) and night light, from the device's clock (`data-tod`).
+- **Who picks:** the host, meaning the person who has been at the table longest (presence `jt`). The choice travels in presence (`th`), so everyone sees the same room; others see "Robin picks the theme for this table". Your last choice is remembered (`th` in `digitaldash.room`).
+- **Room sound:** picking a theme also sets its matching room sound (Rainy café, Night piano or Lo-fi rain) unless a room timer is running.
+- **Where it shows:** the table, Zoom (wide and phone), the Friends café preview and the recap card.
+
+### Invites
+
+- **One link:** `?room=CODE`, plus `&f=<your friend code>` when you have one. The address bar is cleaned on arrival.
+  - Signed in: you join at once.
+  - Signed out without a saved name: "You're invited to a study table" with one name field.
+  - If the room is empty 6 seconds after you arrive: "Nobody's at this table right now", with Start your own table and Invite them back.
+  - If the table is full you stand ("The table is full, so you're standing for now") and sit at the next free seat.
+- **Adding the inviter:** with `f`, once the inviter is at the table (presence carries `fc`, the friend code, for signed-in people) you're offered "Add Robin as a friend?". It's never automatic. Signed out, it asks you to sign in first.
+- **Invite panel** (works signed out too): the link with Share (phones) or Copy link. The copied text is "Study with me on Digital Dash: <link>". There's a QR code made on the device (`rmQR`: byte mode, error correction M, versions 1 to 10, checked with zbar), and the one-tap friend list.
+- **Friend list states:** Invite → Invited (60 s) → Joined ✓.
+  - For offline friends, "Remind me" invites them automatically when they come online within 2 hours.
+  - Incoming invites stack, newest first.
+- **Joining while your own focus timer runs** asks first; your timer keeps going. An unsent chat message comes with you to the new table.
+- **Plain errors:**
+  - offline: "You're offline. Connect to the internet to join a table";
+  - service down: "Can't reach the study table service right now. Retrying…";
+  - a code containing O, 0, I or 1 (never used in codes): "Room codes never use O, 0, I or 1".
+
+### Session recap card
+
+- **When it's offered:** when a room focus timer runs out ("Session done together", above the table), or when you leave after 25 minutes or more (Recap card in the "Left the room" toast).
+- **On the card:** the table in its theme and light, the people who sat there for at least 2 minutes (up to 8) around it, focus time together (or time at the table if no room timer finished), sessions, people, how many finished, each person's "working on" with ✓ when they checked it off, streak flames for your friends, and the date.
+- **Options:** Story (1080 × 1920) or Square (1080 × 1080), with "Hide names" on by default (people become Friend 1, Friend 2…). Share, Save image or Copy, like the weekly recap.
+- Made on this device; nothing is uploaded. Code: `rmSessNote`, `rmSessSnap`, `rmRecapPaint`, `rmRecapOpen`.

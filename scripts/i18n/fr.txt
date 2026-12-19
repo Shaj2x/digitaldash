@@ -1861,3 +1861,122 @@
 1898|Agrandir
 1899|Quitter l'agrandissement
 1900|Masquer
+1901|Envoyer un Dash
+1902|Rempli à partir de ton minuteur
+1903|Humeur
+1904|(facultatif)
+1905|À fond
+1906|Zen
+1907|Fatigué
+1908|Stressé
+1909|Envoyer à
+1910|Tout sélectionner
+1911|Envoyer le Dash
+1912|Seuls les amis choisis le voient. Les Dashes disparaissent après 24 heures.
+1913|Connecte-toi pour envoyer des Dashes à tes amis et construire des séries ensemble.
+1914|Active d'abord les amis. Ensuite tu pourras envoyer des Dashes et construire des séries ensemble.
+1915|Les séries de Dash ne sont pas encore activées sur ce site.
+1916|Les séries de Dash ne sont pas encore activées sur ce site
+1917|Ajoute d'abord un ami. Ensuite tu pourras lui envoyer des Dashes et construire une série.
+1918|Ajouter des amis
+1919|Exercices de maths
+1920|Dashes
+1921|Répondre par un Dash
+1922|Dis à un ami sur quoi tu travailles. Si vous en envoyez un chaque jour tous les deux, votre série grandit.
+1923|Échangez un Dash chaque jour pour construire une série
+1924|1 série en cours
+1925|{n} séries en cours
+1926|Nouveau
+1927|Dash
+1928|Belle session. Envoyer un Dash avec ta progression ?
+1929|Je viens de commencer
+1930|encore {n} min de concentration
+1931|{0} de concentration aujourd'hui
+1932|Série de Dash de {n} jours
+1933|se termine bientôt
+1934|Envoyer à {n} amis
+1935|🔥 Série de {n} jours avec {0}
+1936|Série de {n} jours avec {0}
+1937|Dash envoyé à {0}
+1938|Dash envoyé à {n} amis
+1939|ton ami
+1940|Dis sur quoi tu travailles
+1941|Choisis au moins un ami
+1942|Doucement. Réessaie dans une minute
+1943|Ça fait beaucoup de Dashes aujourd'hui. Réessaie demain
+1944|Tu es hors ligne. Connecte-toi à Internet et réessaie
+1945|{0} t'a envoyé un Dash
+1946|C'est une salle de démo. Les Dashes fonctionnent avec tes vrais amis.
+1947|Envoyer un Dash à {0}
+1948|Passer un mot
+1949|Tu vas y arriver
+1950|Pause bientôt ?
+1951|Fier de toi
+1952|Pause eau 💧
+1953|Écris un mot
+1954|Passer
+1955|Mots rapides
+1956|Attends {n} s pour passer un autre mot
+1957|Écris d'abord un mot
+1958|Mot passé à {0}
+1959|{0} t'a passé un mot
+1960|Mot de {0}
+1961|Ranger le mot
+1962|Thème de la table
+1963|Café de nuit
+1964|Vieille bibliothèque
+1965|Fenêtre sous la pluie
+1966|{0} choisit le thème de cette table
+1967|Copier le lien
+1968|Code QR
+1969|Lien d'invitation
+1970|Scanne avec l'appareil photo d'un téléphone pour rejoindre cette table
+1971|Code QR du lien d'invitation
+1972|Envoie le lien, montre le code QR ou invite un ami en un geste.
+1973|Étudie avec moi sur Digital Dash :
+1974|Étudie avec moi
+1975|Rappel activé
+1976|Hors ligne · on l'invitera
+1977|A rejoint ✓
+1978|Tu n'attends plus {0}
+1979|On invitera {0} dès qu'il sera en ligne
+1980|{0} est en ligne. Invité à ta table
+1981|Ton minuteur de concentration tourne. Rejoindre la table de {0} ? Ton minuteur continue.
+1982|Ton minuteur de concentration tourne. Rejoindre cette table ? Ton minuteur continue.
+1983|Tu es invité à une table d'étude
+1984|Salle
+1985|Rejoindre la table
+1986|Tout le monde à la table voit ton nom et si tu te concentres. Aucun compte requis.
+1987|Ajouter {0} en ami ?
+1988|Vous verrez le temps de concentration de l'autre et pourrez vous inviter.
+1989|Ajouter en ami
+1990|Personne n'est à cette table pour l'instant
+1991|La personne qui t'a invité est peut-être partie. Attends ici, crée ta propre table ou réinvite-la.
+1992|Créer ta propre table
+1993|Réinviter
+1994|Les codes de salle n'utilisent jamais O, 0, I ni 1. Vérifie le code et réessaie
+1995|Tu es hors ligne. Connecte-toi à Internet pour rejoindre une table
+1996|Tu es hors ligne. Reconnexion dès ton retour…
+1997|Impossible de joindre le service des tables d'étude. Nouvelle tentative…
+1998|La table est pleine, tu es debout pour l'instant. Tu auras la prochaine place libre.
+1999|Session terminée ensemble
+2000|Crée une carte de la table du jour à partager.
+2001|Créer une carte récap
+2002|Récap de la session
+2003|Masquer les noms
+2004|Créée sur cet appareil. Les noms restent masqués sauf si tu les affiches.
+2005|Session d'étude
+2006|de concentration ensemble
+2007|ensemble à la table
+2008|Ami {n}
+2009|Personne
+2010|Personnes
+2011|et {n} de plus
+2012|Carte récap
+2013|Rien pour créer une carte pour l'instant
+2014|Récap de la session : {0} ensemble, {n} sessions, {m} personnes
+2015|On a étudié ensemble sur Digital Dash
+2016|Dans ma bulle
+2017|Me prévenir quand un ami envoie un Dash
+2018|Me rappeler avant la fin d'une série de Dash
+2019|Enregistré

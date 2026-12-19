@@ -1861,3 +1861,122 @@
 1898|Phóng to
 1899|Thoát phóng to
 1900|Ẩn mục này
+1901|Gửi một Dash
+1902|Lấy từ bộ hẹn giờ của bạn
+1903|Tâm trạng
+1904|(không bắt buộc)
+1905|Hào hứng
+1906|Thư thả
+1907|Mệt
+1908|Căng thẳng
+1909|Gửi đến
+1910|Chọn tất cả
+1911|Gửi Dash
+1912|Chỉ những bạn bạn chọn mới thấy. Dash biến mất sau 24 giờ.
+1913|Đăng nhập để gửi Dash cho bạn bè và cùng xây chuỗi.
+1914|Hãy bật tính năng bạn bè trước. Sau đó bạn có thể gửi Dash và cùng xây chuỗi.
+1915|Chuỗi Dash chưa được bật trên trang này.
+1916|Chuỗi Dash chưa được bật trên trang này
+1917|Hãy thêm một người bạn trước. Sau đó bạn có thể gửi Dash và xây chuỗi.
+1918|Thêm bạn bè
+1919|Bài tập giải tích
+1920|Dash
+1921|Gửi Dash lại
+1922|Kể cho bạn biết bạn đang làm gì. Khi cả hai cùng gửi mỗi ngày, chuỗi sẽ tăng lên.
+1923|Trao đổi Dash mỗi ngày để xây chuỗi
+1924|1 chuỗi đang diễn ra
+1925|{n} chuỗi đang diễn ra
+1926|Mới
+1927|Dash
+1928|Phiên tốt lắm. Gửi Dash về tiến độ nhé?
+1929|Mới bắt đầu
+1930|còn {n} phút tập trung
+1931|hôm nay tập trung {0}
+1932|Chuỗi Dash {n} ngày
+1933|sắp hết
+1934|Gửi cho {n} người bạn
+1935|🔥 Chuỗi {n} ngày với {0}
+1936|Chuỗi {n} ngày với {0}
+1937|Đã gửi Dash cho {0}
+1938|Đã gửi Dash cho {n} người bạn
+1939|bạn của bạn
+1940|Hãy cho biết bạn đang làm gì
+1941|Chọn ít nhất một người bạn
+1942|Chậm lại một chút. Thử lại sau một phút
+1943|Hôm nay bạn đã gửi rất nhiều Dash. Hãy thử lại vào ngày mai
+1944|Bạn đang ngoại tuyến. Hãy kết nối internet và thử lại
+1945|{0} đã gửi cho bạn một Dash
+1946|Đây là phòng demo. Dash hoạt động với bạn bè thật của bạn.
+1947|Gửi Dash cho {0}
+1948|Chuyền giấy
+1949|Bạn làm được mà
+1950|Sắp nghỉ chưa?
+1951|Tự hào về bạn
+1952|Nghỉ uống nước 💧
+1953|Viết lời nhắn
+1954|Chuyền
+1955|Lời nhắn nhanh
+1956|Đợi {n} giây để chuyền giấy tiếp
+1957|Hãy viết lời nhắn trước
+1958|Đã chuyền giấy cho {0}
+1959|{0} chuyền giấy cho bạn
+1960|Lời nhắn từ {0}
+1961|Cất lời nhắn
+1962|Chủ đề bàn
+1963|Quán cà phê đêm
+1964|Thư viện cổ
+1965|Cửa sổ mưa
+1966|{0} chọn chủ đề cho bàn này
+1967|Sao chép liên kết
+1968|Mã QR
+1969|Liên kết mời
+1970|Quét bằng camera điện thoại để vào bàn này
+1971|Mã QR của liên kết mời
+1972|Gửi liên kết, cho xem mã QR hoặc mời bạn bằng một chạm.
+1973|Học cùng mình trên Digital Dash:
+1974|Học cùng mình
+1975|Đang nhắc
+1976|Ngoại tuyến · sẽ tự mời
+1977|Đã vào ✓
+1978|Đã ngừng chờ {0}
+1979|Sẽ mời {0} khi họ trực tuyến
+1980|{0} đã trực tuyến. Đã mời vào bàn của bạn
+1981|Bộ hẹn giờ tập trung đang chạy. Vào bàn của {0}? Bộ hẹn giờ vẫn tiếp tục.
+1982|Bộ hẹn giờ tập trung đang chạy. Vào bàn này? Bộ hẹn giờ vẫn tiếp tục.
+1983|Bạn được mời vào một bàn học
+1984|Phòng
+1985|Vào bàn
+1986|Mọi người trong bàn thấy tên bạn và bạn có đang tập trung không. Không cần tài khoản.
+1987|Thêm {0} làm bạn?
+1988|Hai bạn sẽ thấy thời gian tập trung của nhau và có thể mời nhau.
+1989|Thêm bạn
+1990|Hiện chưa có ai ở bàn này
+1991|Người mời bạn có thể đã rời đi. Hãy đợi ở đây, tạo bàn riêng hoặc mời họ quay lại.
+1992|Tạo bàn của bạn
+1993|Mời họ quay lại
+1994|Mã phòng không bao giờ dùng O, 0, I hoặc 1. Hãy kiểm tra lại mã
+1995|Bạn đang ngoại tuyến. Hãy kết nối internet để vào bàn
+1996|Bạn đang ngoại tuyến. Sẽ kết nối lại khi có mạng…
+1997|Không thể kết nối dịch vụ bàn học lúc này. Đang thử lại…
+1998|Bàn đã đầy nên tạm thời bạn đứng. Bạn sẽ được ghế trống tiếp theo.
+1999|Đã cùng hoàn thành phiên
+2000|Tạo thẻ về bàn hôm nay để chia sẻ.
+2001|Tạo thẻ tổng kết
+2002|Tổng kết phiên
+2003|Ẩn tên
+2004|Được tạo trên thiết bị này. Tên vẫn ẩn trừ khi bạn hiện chúng.
+2005|Phiên học
+2006|cùng tập trung
+2007|cùng ngồi bàn
+2008|Bạn {n}
+2009|Người
+2010|Người
+2011|và {n} mục khác
+2012|Thẻ tổng kết
+2013|Chưa có gì để tạo thẻ
+2014|Tổng kết phiên: {0} cùng nhau, {n} phiên, {m} người
+2015|Đã cùng học trên Digital Dash
+2016|Tập trung cao độ
+2017|Báo cho tôi khi bạn bè gửi Dash
+2018|Nhắc tôi trước khi chuỗi Dash kết thúc
+2019|Đã lưu
