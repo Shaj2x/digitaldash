@@ -2618,7 +2618,7 @@ html.lg .rmini{background:var(--glass-tint)}
 .dash-th b{font-size:15px}.dash-th span{font-size:12.5px;color:var(--muted)}
 .dash-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--accent);color:var(--accent-ink)!important;font:800 11.5px/1 var(--ui);vertical-align:2px}
 .dash-empty{margin:0;font-size:13px;color:var(--muted)}
-.dash-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:340px;overflow:auto;overscroll-behavior:contain}
+.dash-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:340px;overflow:auto}
 .dash-c{border-radius:14px;background:var(--panel);border:1px solid var(--line);transition:border-color .2s ease}
 .dash-c.new{border-color:color-mix(in srgb,#ff8a3d 45%,var(--line))}
 .dash-cb{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:14px}
@@ -3774,7 +3774,8 @@ async function connect(){
 
 let toastT;
 function toast(m,undo){
-  const t=$("#toast"),dlg=[...document.querySelectorAll("dialog[open]")].pop(); /* inside an open dialog so its Undo can be clicked (a modal blocks the page) */
+  let t=$("#toast");if(!t){t=document.createElement("div");t.className="toast";t.id="toast";t.setAttribute("role","status");document.body.appendChild(t);}
+  const dlg=[...document.querySelectorAll("dialog[open]")].pop(); /* inside an open dialog so its Undo can be clicked (a modal blocks the page) */
   const home=dlg||document.body;if(t.parentNode!==home)home.appendChild(t);
   t.textContent=m;t.classList.toggle("act",!!undo);
   if(undo){const b=document.createElement("button");b.type="button";b.className="undo";b.textContent=undo.label||"Undo";b.onclick=()=>{clearTimeout(toastT);t.classList.remove("on","act");undo.run();};t.appendChild(b);}
@@ -8881,6 +8882,7 @@ function rmDashForm(){
         ${fr.length>1?`<button type="button" class="btn ghost small dash-all" data-dd="all">Select everyone</button>`:""}
         <div class="rm-btns"><button type="submit" class="btn" id="dash-go">Send Dash</button></div>
         <p class="ac-priv">Only the friends you pick see it. Dashes disappear after 24 hours.</p></form>`;}}
+  {const t=d.querySelector("#toast");if(t)document.body.appendChild(t);} /* the toast moves into open dialogs; don't wipe it with the form */
   d.innerHTML=`<div class="acd-in"><div class="acd-top"><h2 id="dash-h"><span aria-hidden="true">🔥</span> Send a Dash</h2><button class="icon-btn" type="button" data-dd="close" aria-label="Close">${RM_X}</button></div><div class="acd-body">${body}</div></div>`;
   rmDashGo();
 }
