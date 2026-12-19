@@ -1980,3 +1980,6 @@
 2017|Báo cho tôi khi bạn bè gửi Dash
 2018|Nhắc tôi trước khi chuỗi Dash kết thúc
 2019|Đã lưu
+2020|Chọn tối đa 20 người bạn
+2021|Thẻ tổng kết từ bàn trước của bạn
+2022|{n} Dash mới

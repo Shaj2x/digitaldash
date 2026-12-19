@@ -155,6 +155,15 @@ BEGIN
       ON CONFLICT DO NOTHING;
     END IF;
 
+    -- the streak grew: tomorrow, remind both of them 4 hours before the day ends (each reminder goes once that person sends)
+    IF grew AND ends + interval '20 hours' > now() THEN
+      INSERT INTO public.dash_reminders (id, user_id, at, kind, title, body, tag, url)
+      SELECT 'dstreak:' || f || ':' || (today + 1), u, ends + interval '20 hours', 'dashstreak', '⏳ Your streak with ' || n || ' ends soon',
+             'Send ' || n || ' a Dash to keep your 🔥 ' || s.count, 'dstreak-' || f, '/digital-dash#friends'
+      FROM (VALUES (me, other, (SELECT name FROM public.dash_profiles WHERE user_id = other)), (other, me, my_name)) v(u, f, n)
+      WHERE coalesce((SELECT push_streaks FROM public.dash_dash_prefs WHERE user_id = v.u), true)
+      ON CONFLICT DO NOTHING;
+    END IF;
     out := out || (public.dash_streak_view(s, me) || jsonb_build_object('dash_id', dash_id, 'grew', grew, 'milestone', milestone));
   END LOOP;
   RETURN out;

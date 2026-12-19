@@ -1980,3 +1980,6 @@
 2017|Avvisami quando un amico invia un Dash
 2018|Ricordamelo prima che una serie Dash finisca
 2019|Salvato
+2020|Scegli fino a 20 amici
+2021|Card riepilogo del tuo ultimo tavolo
+2022|{n} nuovi Dash

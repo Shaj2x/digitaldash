@@ -1980,3 +1980,6 @@
 2017|Benachrichtigen, wenn ein Freund einen Dash sendet
 2018|Erinnern, bevor eine Dash-Serie endet
 2019|Gespeichert
+2020|Wähle bis zu 20 Freunde
+2021|Rückblick-Karte von deinem letzten Tisch
+2022|{n} neue Dashes

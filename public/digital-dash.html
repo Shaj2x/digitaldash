@@ -2130,7 +2130,7 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .rem-ch button.warn::after,.warn-dot{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--warn,#e0a100);margin-left:6px;vertical-align:middle}
 .rem-warn{margin:8px 0 0;font-size:12.5px}
 .rem-pair input[type=time]{width:auto}
-.room{position:relative;margin-top:18px;display:grid;gap:14px;overflow:hidden}
+.room{position:relative;margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow:hidden}
 .room[hidden]{display:none}
 #fr-body{display:grid;gap:14px}
 .fr-board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -2153,8 +2153,8 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .fr-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .rm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .rm-head h3{margin:0;font-size:16px}
-#rm-body{display:grid;gap:14px}
-.rm-ctl{display:grid;gap:14px;margin-top:6px} /* the controls under the table: same spacing as the list view */
+#rm-body{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.rm-ctl{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:6px} /* the controls under the table: same spacing as the list view */
 #rm-body:empty{display:none}
 .rm-join .ac-priv{flex-basis:100%}
 .rm-head p{margin:6px 0 0;line-height:1.5;font-size:13.5px}
@@ -2203,7 +2203,7 @@ html.lg .tray-chip{background:var(--glass-tint)}
 .rm-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 9%,var(--panel2))}
 .rm-gl{display:grid;gap:1px;flex:1 1 200px;font-size:13px}
 .rm-gl b{font-size:14px}
-.rm-gl span{color:var(--muted)}
+.rm-gl span{color:color-mix(in srgb,var(--muted) 85%,var(--ink))}
 .rm-tg{display:flex;align-items:center;gap:7px;font-size:13px;cursor:pointer}
 .rm-tg input{accent-color:var(--accent);width:16px;height:16px}
 .rm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -2521,7 +2521,7 @@ html.lg .rc{background:var(--glass-tint)}
   background:var(--nc);color:#3a2e26;transform:rotate(var(--rot));box-shadow:0 1px 0 rgba(0,0,0,.08),0 10px 16px -10px rgba(0,0,0,.55);animation:cafe-note .35s var(--ease-out,ease)}
 .cafe-note::before{content:"";position:absolute;left:50%;top:-7px;width:46px;height:14px;margin-left:-23px;background:rgba(255,255,255,.45);box-shadow:0 1px 2px rgba(0,0,0,.12);transform:rotate(calc(var(--rot)*-1.5))}
 .cafe-note .rmini-ft{font-size:13px;line-height:1.35;font-weight:600;white-space:normal;overflow:visible}
-.cafe-note time{font-size:11px;color:rgba(58,46,38,.62)}
+.cafe-note time{font-size:11px;color:rgba(58,46,38,.82)}
 @keyframes cafe-note{from{opacity:0;transform:translateY(-6px) rotate(var(--rot))}}
 .rmini-fe{margin:0;font-size:12.5px;color:var(--muted)}
 .rt-invc.ask{background:color-mix(in srgb,var(--good,#1F9D6B) 12%,var(--panel2));border-color:color-mix(in srgb,var(--good,#1F9D6B) 35%,transparent)}
@@ -2664,6 +2664,7 @@ html.lg .rmini{background:var(--glass-tint)}
 
 /* ---- passing notes ---- */
 .rt-pnr{display:flex;gap:6px}
+@media (max-width:560px){.rt-qn{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;scroll-padding:0 14px}.rt-qn::-webkit-scrollbar{display:none}.rt-qn button{flex:none}}
 .rt-pnr .rt-in{flex:1;min-width:0}
 .rt-fold{position:absolute;left:0;top:0;z-index:7;width:22px;height:16px;margin:-8px 0 0 -11px;border-radius:2px;pointer-events:none;
   background:linear-gradient(135deg,#fffdf4 0 50%,#e9dfc6 50%);box-shadow:0 4px 10px rgba(0,0,0,.4)}
@@ -2722,7 +2723,7 @@ html.lg .rmini{background:var(--glass-tint)}
 #rm-body>.rt-al{background:var(--panel2);color:var(--ink);border-color:var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
 #rm-body>.rt-al>span{color:var(--muted)}#rm-body>.rt-al .btn.ghost{color:var(--ink);border-color:var(--line);background:none}
 /* the controls: one tidy panel; settings behind a button; today's numbers in one slim line */
-.rm-bar{display:grid;gap:12px;padding:14px;border-radius:18px;background:var(--panel2);border:1px solid var(--line)}
+.rm-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px;border-radius:18px;background:var(--panel2);border:1px solid var(--line)}
 .rm-bar .rm-group{padding:10px 12px}
 .rm-bar .rm-foot{padding-top:2px}
 .rm-cfgb svg,.rt-invb svg,.rt-al .btn svg,.rm-leaveb svg{margin-right:6px;flex:none}
@@ -3113,11 +3114,11 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
         </div>
       </div>
       <section class="panel room" id="room" aria-labelledby="rm-h" hidden>
-        <div class="rm-head"><div><h3 id="rm-h">Study room</h3><p class="muted" id="rm-sub">Focus alongside friends. See who's working and start timers together.</p></div><div class="rm-hact" id="rm-hact"></div></div>
+        <div class="rm-head"><div><h3 id="rm-h" aria-level="2">Study room</h3><p class="muted" id="rm-sub">Focus alongside friends. See who's working and start timers together.</p></div><div class="rm-hact" id="rm-hact"></div></div>
         <div id="rm-body"></div>
       </section>
       <section class="panel room fr" id="friends" aria-labelledby="fr-h" hidden>
-        <div class="rm-head"><div><h3 id="fr-h">Friends</h3><p class="muted" id="fr-sub">Add friends and see who focused most this week.</p></div><div class="rm-hact" id="fr-hact"></div></div>
+        <div class="rm-head"><div><h3 id="fr-h" aria-level="2">Friends</h3><p class="muted" id="fr-sub">Add friends and see who focused most this week.</p></div><div class="rm-hact" id="fr-hact"></div></div>
         <div id="fr-body"></div>
       </section>
       <section class="panel jukebox" id="jukebox" aria-labelledby="jb-h">
@@ -8013,7 +8014,8 @@ function rmJoin(code){
   if(navigator.onLine===false){toast("You're offline. Connect to the internet to join a table");return;}
   if(!AC.sb){toast("Study rooms need the account service, which isn't connected here");return;}
   const me=rmMe();if(!me.name){const n=$("#rm-name");if(n){n.focus();toast("Add your name so friends know who you are");}return;}
-  const dr=$("#rm-chat .rc-in"),draft=dr?dr.value:"";
+  const dr=$("#rm-chat .rc-in"),draft=dr?dr.value:"",snap=RM.ch&&!RM.demo&&RM.sess&&RM.code!==code&&Date.now()-RM.sess.start>=15e5?rmSessSnap():null;
+  if(snap&&snap.ppl.length)setTimeout(()=>toast(T_("Recap card from your last table"),{label:T_("Recap card"),run:()=>rmRecapOpen(snap)}),1200);
   rmLeave(true);rmCClear();RM.me=me;RM.code=code;RM.peers=[];RM.group=null;RM.sig="";RM.lp=0;RM.joined=Date.now();RM.pend="";
   RM.notes=[];RM.rcAsk=false;RM.empty=false;RM.sess={code,start:Date.now(),n:0,min:0,ppl:new Map()};
   if(draft)setTimeout(()=>{const i=$("#rm-chat .rc-in");if(i&&!i.value)i.value=draft;},0); /* an unsent message comes along */
@@ -8377,7 +8379,9 @@ function rmMenu(el){
     (rmCanNudge(p)?`<button type="button" class="btn ghost small" data-rm="nudge" data-to="${esc(p.id)}">Nudge ${esc(p.name||"Someone")}</button>`:(k==="gone"||k==="away")&&!p.nz?`<p class="rt-mn">${esc(p.name||"Someone")} turned nudges off</p>`:"")+
     `<button type="button" class="btn ghost small" data-rm="mute" data-to="${esc(p.id)}">${RM.muted.has(p.id)?"Unmute chat from":"Mute chat from"} ${esc(p.name||"Someone")}</button>`);
   /* place it beside the seat, on whichever side has room inside the study room panel (it scrolls if neither does) */
-  {const q=el.getBoundingClientRect();if(q.top<0||q.bottom>(innerHeight||0))el.scrollIntoView({block:"center",behavior:"instant"});} /* the seat itself first, if it's off screen */
+  {const q=el.getBoundingClientRect(),sc=document.querySelector("main");
+    if(!RM.zoom&&innerWidth<=560&&innerHeight<900&&sc)sc.scrollBy({top:q.top-64,behavior:"instant"}); /* small phones: the seat goes near the top, so the menu opens below it with room to breathe */
+    else if(q.top<0||q.bottom>(innerHeight||0))el.scrollIntoView({block:"center",behavior:"instant"});} /* the seat itself first, if it's off screen */
   const st=rt.querySelector(".rt-stage"),r=el.getBoundingClientRect(),R=st.getBoundingClientRect(),P=$("#room").getBoundingClientRect(),w=Math.min(290,R.width-16);
   m.style.width=w+"px";m.style.left=Math.max(8,Math.min(R.width-w-8,r.left-R.left+r.width/2-w/2))+"px";m.style.maxHeight="";
   /* room to open into: what you can actually see of the study room, above or below the seat */
@@ -8446,7 +8450,7 @@ function rmCEl(){
   RM.chatOpen=(lsGet(RMK)||{}).co!==false; /* your last open/closed choice */
   el=document.createElement("section");el.id="rm-chat";el.className="rc";el.hidden=true;el.setAttribute("aria-label","Room chat");
   el.innerHTML=`<button type="button" class="rc-h" data-rc="tog" aria-expanded="true" aria-controls="rc-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><b>Chat</b><span class="rc-n" hidden></span><svg class="rc-cv" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-    <div class="rc-b" id="rc-b"><div class="rc-sc"><ol class="rc-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Room chat"></ol><p class="rc-empty">No messages yet. Say hi 👋</p></div>
+    <div class="rc-b" id="rc-b"><div class="rc-sc" role="log" aria-live="polite" aria-relevant="additions" aria-label="Room chat"><ol class="rc-log"></ol><p class="rc-empty">No messages yet. Say hi 👋</p></div>
       <button type="button" class="rc-new" data-rc="down" hidden>New messages ↓</button>
       <div class="rc-ty" aria-hidden="true"></div>
       <div class="rc-re" hidden><span class="rc-rel"></span><button type="button" class="icon-btn" data-rc="rx" aria-label="Cancel reply"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -8740,7 +8744,7 @@ function rmInboxOn(){
 function rmInboxOff(){
   if(AC.sb){if(RM.inbox)try{AC.sb.removeChannel(RM.inbox);}catch(e){}Object.values(RM.fch).forEach(c=>{try{AC.sb.removeChannel(c);}catch(e){}});}
   clearInterval(RM.iT);RM.inbox=null;RM.fch={};RM.onl={};RM.inv=[];RM.invOpen=false;RM.fst={};RM.feed=[];RM.asks=[];RM.asked={};RM.isig="";RM.rem={};
-  RM.dash=Object.assign(RM.dash,{inbox:[],st:{},at:0,exp:null,pref:null});
+  RM.dash=Object.assign(RM.dash,{inbox:[],st:{},at:0,exp:null,pref:null,told:null});
 }
 function rmWatch(){ /* listen on friends' inboxes (without showing up there) for their online dot */
   if(RM.demo||!AC.sb||!AC.user)return;
@@ -8808,6 +8812,7 @@ function rmInvList(){ /* the invite list: friends, who's online, one tap to invi
    phones get a push from the dash-push function. */
 const RM_MOODS=[["focused","🎯","Locked in"],["hyped","⚡","Hyped"],["chill","😌","Chill"],["tired","😴","Tired"],["stressed","😵","Stressed"]];
 const RM_X='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const rmDashFr=()=>(FR.list||[]).filter(x=>x.state==="friend");
 const rmDashOk=()=>!RM.demo&&!!(AC.user&&AC.sb&&FR.prof)&&!RM.dash.missing;
 const rmTz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";}catch(e){return "UTC";}};
 async function rmDashRpc(fn,args){ /* like frRpc, but a missing Dash function only switches Dashes off, never the Friends panel */
@@ -8817,13 +8822,14 @@ async function rmDashRpc(fn,args){ /* like frRpc, but a missing Dash function on
 }
 async function rmDashLoad(){
   if(!(AC.user&&AC.sb&&FR.prof)||RM.dash.missing||RM.demo)return;
-  const now=Date.now();if(RM.dash.busy)return;RM.dash.busy=1;
+  const now=Date.now();if(RM.dash.busy){RM.dash.again=1;return;}RM.dash.busy=1;RM.dash.again=0;
   try{const [inb,st,pf]=await Promise.all([rmDashRpc("dash_dash_inbox"),rmDashRpc("dash_streaks_list"),RM.dash.pref?null:rmDashRpc("dash_dash_prefs_get").catch(()=>null)]);
     if(pf&&!RM.dash.pref){RM.dash.pref=pf;frRender();}
     RM.dash.inbox=(Array.isArray(inb)?inb:[]).filter(d=>d&&d.id&&d.sender);RM.dash.st={};
     (Array.isArray(st)?st:[]).forEach(s=>{if(s&&s.user_id)RM.dash.st[s.user_id]=s;});RM.dash.at=now;
+    if(!RM.dash.told)RM.dash.told=new Set(RM.dash.inbox.map(d=>d.id)); /* what was already there when you signed in isn't news */
   }catch(e){RM.dash.at=now;}
-  RM.dash.busy=0;rmDashPaint();
+  RM.dash.busy=0;rmDashPaint();if(RM.dash.again)return rmDashLoad();
 }
 function rmStreakOf(id){ /* a friend's streak as you see it: the count, and whether today's swap is still missing with under 4 hours to go */
   const s=RM.dash.st[id];if(!s||!(s.count>0))return null;const left=Date.parse(s.ends_at)-Date.now();
@@ -8861,7 +8867,7 @@ function rmDashForm(){
   if(!AC.user)body=`<p class="muted">Sign in to send Dashes to friends and build streaks together.</p><div class="rm-btns"><button type="button" class="btn" data-dd="signin">Sign in</button></div>`;
   else if(!FR.prof)body=`<p class="muted">Turn on friends first. Then you can send Dashes and build streaks together.</p><div class="rm-btns"><button type="button" class="btn" data-dd="friends">Turn on friends</button></div>`;
   else if(RM.dash.missing)body=`<p class="muted">Dash Streaks aren't switched on for this site yet.</p>`;
-  else{const fr=rmFriends();
+  else{const fr=rmDashFr();
     if(!fr.length)body=`<p class="muted">Add a friend first. Then you can send them Dashes and build a streak.</p><div class="rm-btns"><button type="button" class="btn" data-dd="friends">Add friends</button></div>`;
     else{const st=rmDashStat(),pre=rmDashGuess();
       body=`<form id="dash-f" class="dash-f" autocomplete="off">
@@ -8878,23 +8884,24 @@ function rmDashForm(){
   d.innerHTML=`<div class="acd-in"><div class="acd-top"><h2 id="dash-h"><span aria-hidden="true">🔥</span> Send a Dash</h2><button class="icon-btn" type="button" data-dd="close" aria-label="Close">${RM_X}</button></div><div class="acd-body">${body}</div></div>`;
   rmDashGo();
 }
-function rmDashGo(){const b=$("#dash-go");if(!b)return;const n=RM.dash.to.size;b.disabled=!n;b.textContent=n>1?T_(`Send to ${n} friends`):T_("Send Dash");}
+function rmDashGo(){const b=$("#dash-go");if(!b)return;const n=RM.dash.to.size;b.disabled=!n||n>20;b.textContent=n>20?T_("Pick up to 20 friends"):n>1?T_(`Send to ${n} friends`):T_("Send Dash");}
 function rmDashClick(e){
   const b=e.target.closest("[data-dd]");if(!b)return;const a=b.dataset.dd,d=$("#dash-d");
   if(a==="close")d.close();
   else if(a==="signin"){d.close();acOpen();}
   else if(a==="friends"){d.close();show("focus");const f=$("#friends");if(f)f.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});}
   else if(a==="mood"){const on=RM.dash.mood!==b.dataset.v;RM.dash.mood=on?b.dataset.v:"";$$('#dash-d [data-dd="mood"]').forEach(x=>x.setAttribute("aria-pressed",on&&x===b));}
-  else if(a==="all"){const all=$$('#dash-d [data-dd="to"]'),every=all.every(x=>x.checked);all.forEach(x=>{x.checked=!every;every?RM.dash.to.delete(x.value):RM.dash.to.add(x.value);});rmDashGo();}
+  else if(a==="all"){const all=$$('#dash-d [data-dd="to"]').slice(0,20),every=all.every(x=>x.checked);all.forEach(x=>{x.checked=!every;every?RM.dash.to.delete(x.value):RM.dash.to.add(x.value);});rmDashGo();}
 }
 async function rmDashSend(){
   const i=$("#dash-t"),t=String(i&&i.value||"").replace(/[\u0000-\u001f\u007f]+/g," ").trim().slice(0,60),to=[...RM.dash.to];
   if(!t){toast("Say what you're working on");i&&i.focus();return;}
   if(!to.length){toast("Pick at least one friend");return;}
+  if(to.length>20){toast("Pick up to 20 friends");return;}
   const b=$("#dash-go");if(b)b.disabled=true;const st=rmDashStat();
   try{
     const r=await rmDashRpc("dash_dash_send",{p_to:to,p_body:t,p_minutes:st.m,p_sessions:st.s,p_live_left:st.l,p_mood:RM.dash.mood||null,p_tz:rmTz()})||[];
-    const ok=r.filter(x=>x&&!x.error),nm=id=>(rmFriends().find(f=>f.user_id===id)||{}).name||T_("your friend");
+    const ok=r.filter(x=>x&&!x.error),nm=id=>(rmDashFr().find(f=>f.user_id===id)||{}).name||T_("your friend");
     ok.forEach(x=>{RM.dash.st[x.user_id]=Object.assign({},RM.dash.st[x.user_id]||{},x);rmToInbox(x.user_id,"dash",{from:AC.user.id,at:Date.now()});});
     lsSet(RMK,Object.assign(lsGet(RMK)||{},{dt:t}));
     if(!ok.length){if(b)b.disabled=false;toast(r.some(x=>x&&x.error==="too_fast")?"Slow down a little. Try again in a minute":"Couldn't send that. Check your connection.");return;}
@@ -8915,9 +8922,12 @@ function rmDashCheer(n,name){ /* a streak milestone (3, 7, 30, 100, 365 days): a
 }
 function rmGotDash(p){ /* a friend says they sent you a Dash: fetch it (at most every few seconds) */
   if(!p||typeof p!=="object")return;const from=rmStr(p.from,64),f=(FR.list||[]).find(x=>x.user_id===from&&x.state==="friend");if(!f)return;
-  clearTimeout(RM.dash.pt);const wait=Math.max(400,(RM.dash.pingAt||0)+4000-Date.now());RM.dash.pingAt=Date.now()+wait;
-  RM.dash.pt=setTimeout(async()=>{await rmDashLoad();const d=RM.dash.inbox.find(x=>x.sender===from&&!x.opened_at);
-    if(d&&RM.dash.told!==d.id){RM.dash.told=d.id;toast(T_(`${f.name||"A friend"} sent you a Dash`),{label:T_("View"),run:()=>rmDashView(d.id)});}},wait);
+  if(RM.dash.pt)return; /* a fetch is already on its way; it picks this one up too */
+  const wait=Math.max(400,(RM.dash.lastPing||0)+4000-Date.now());
+  RM.dash.pt=setTimeout(async()=>{RM.dash.pt=0;RM.dash.lastPing=Date.now();await rmDashLoad();
+    const told=RM.dash.told||(RM.dash.told=new Set()),fresh=RM.dash.inbox.filter(x=>!x.opened_at&&!told.has(x.id));fresh.forEach(x=>told.add(x.id));
+    if(fresh.length===1)toast(T_(`${fresh[0].name||"A friend"} sent you a Dash`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});
+    else if(fresh.length>1)toast(T_(`${fresh.length} new Dashes`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});},wait);
 }
 function rmDashView(id){show("focus");RM.dash.exp=id;rmDashSeen(id);rmDashPaint();const el=$(`#fr-dash [data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
 function rmDashSeen(id){const d=RM.dash.inbox.find(x=>x.id===id);if(!d||d.opened_at)return;d.opened_at=new Date().toISOString();rmDashRpc("dash_dash_open",{p_id:id}).catch(()=>{});}
@@ -8931,7 +8941,7 @@ function rmDashCard(d){
     ${exp?`<div class="dash-ca"><button type="button" class="btn small" data-fr="dash" data-id="${esc(d.sender)}">Dash back</button></div>`:""}</li>`;
 }
 function rmDashTray(){ /* the Dashes tray in the Friends panel: what friends sent you in the last day, newest first */
-  if(!rmDashOk()||!rmFriends().length)return "";const inb=RM.dash.inbox||[],unseen=inb.filter(d=>!d.opened_at).length;
+  if(!rmDashOk()||!rmDashFr().length)return "";const inb=RM.dash.inbox||[],unseen=inb.filter(d=>!d.opened_at).length;
   const st=Object.values(RM.dash.st).filter(s=>s.count>0).length;
   return `<section class="dash-tray" id="fr-dash" aria-labelledby="dash-th"><div class="dash-th"><div><b id="dash-th"><span aria-hidden="true">🔥</span> Dashes${unseen?` <span class="dash-badge">${unseen}</span>`:""}</b><span>${st?T_(st===1?"1 streak going":`${st} streaks going`):T_("Swap a Dash every day to build a streak")}</span></div><button type="button" class="btn small" data-fr="dash">Send a Dash</button></div>
     ${inb.length?`<ol class="dash-list">${inb.slice(0,20).map(rmDashCard).join("")}</ol>`:`<p class="dash-empty">Tell a friend what you're working on. When you both send one every day, your streak grows.</p>`}</section>`;
@@ -8948,7 +8958,7 @@ async function rmDashPref(el){ /* Friends > Settings: push for new Dashes, and t
   catch(e){el.checked=!el.checked;toast("Couldn't change that. Check your connection.");}
 }
 function rmDashAfter(){ /* a focus session just ended: offer to Dash it, once it has sunk in */
-  if(!rmDashOk()||!rmFriends().length)return;clearTimeout(RM.dash.aft);
+  if(!rmDashOk()||!rmDashFr().length)return;clearTimeout(RM.dash.aft);
   RM.dash.aft=setTimeout(()=>toast(T_("Nice session. Dash your progress?"),{label:T_("Dash"),run:()=>rmDashOpen()}),2200);
 }
 
@@ -9320,7 +9330,7 @@ function frRender(){
     ${inc.map(x=>`<div class="fr-req">${frAv(x)}<span><b>${esc(x.name)}</b>${x.username?` <span class="fr-un">@${esc(x.username)}</span>`:""} wants to be friends</span><button type="button" class="btn small" data-fr="accept" data-id="${x.user_id}">Accept</button><button type="button" class="btn ghost small" data-fr="decline" data-id="${x.user_id}">Decline</button></div>`).join("")}
     ${fr.length?`<div id="fr-dashw"></div><div id="fr-mini" class="rmini"></div>`:""}
     <div class="fr-tools"><div class="seg" id="fr-wk" role="group" aria-label="Leaderboard week"><button type="button" data-w="0" aria-pressed="${!FR.wk}">This week</button><button type="button" data-w="1" aria-pressed="${!!FR.wk}">Last week</button></div></div>
-    ${FR.board.length>1||fr.length?`<ol class="fr-board" aria-label="Focus time leaderboard">${FR.board.map((x,i)=>`<li class="fr-row${x.is_me?" me":""}" data-uid="${esc(x.user_id||"")}"><span class="fr-rank" aria-label="Rank ${i+1}">${i+1}</span>${frAv(x)}<span class="fr-nm"><b>${esc(x.name)}${x.is_me?" (you)":""}${x.is_me?"":`<i class="fr-on" title="Online" aria-label="Online"></i><span class="fr-flw" data-fl="${esc(x.user_id||"")}"></span>`}</b><span class="fr-bar" aria-hidden="true"><i style="transform:scaleX(${(x.minutes/max).toFixed(4)})"></i></span></span><span class="fr-val">${fmtMins(x.minutes)}<small>${x.sessions} session${x.sessions===1?"":"s"}</small></span>${x.is_me?"":rmRowInv(x)}</li>`).join("")}</ol>`
+    ${FR.board.length>1||fr.length?`<ol class="fr-board" aria-label="Focus time leaderboard">${FR.board.map((x,i)=>`<li class="fr-row${x.is_me?" me":""}" data-uid="${esc(x.user_id||"")}"><span class="fr-rank" aria-label="Rank ${i+1}">${i+1}</span>${frAv(x)}<span class="fr-nm"><b>${esc(x.name)}${x.is_me?" (you)":""}${x.is_me?"":`<i class="fr-on" role="img" title="Online" aria-label="Online"></i><span class="fr-flw" data-fl="${esc(x.user_id||"")}"></span>`}</b><span class="fr-bar" aria-hidden="true"><i style="transform:scaleX(${(x.minutes/max).toFixed(4)})"></i></span></span><span class="fr-val">${fmtMins(x.minutes)}<small>${x.sessions} session${x.sessions===1?"":"s"}</small></span>${x.is_me?"":rmRowInv(x)}</li>`).join("")}</ol>`
       :`<p class="muted" style="margin:0">${FR.old?"No friends yet. Send someone your invite link, or add their code below.":"No friends yet. Send someone your invite link, or add their username below."}</p>`}
     <form class="rm-join" id="fr-add" autocomplete="off">${FR.old?`<label class="rm-f"><span>Add a friend by code</span><input type="text" id="fr-code" maxlength="9" placeholder="ABCD-2345" autocapitalize="characters" spellcheck="false"></label>`:`<label class="rm-f"><span>Add a friend by username or code</span><input type="text" id="fr-code" maxlength="24" placeholder="@username or ABCD-2345" autocapitalize="none" autocorrect="off" spellcheck="false"></label>`}<div class="rm-btns"><button class="btn ghost" type="submit">Add</button></div></form>
     ${out.length?`<p class="muted" style="margin:0;font-size:13.5px">Waiting on ${out.map(x=>`${esc(x.name)} <button type="button" class="btn ghost small" data-fr="cancel" data-id="${x.user_id}" aria-label="Cancel request to ${esc(x.name)}">Cancel</button>`).join(" ")}</p>`:""}

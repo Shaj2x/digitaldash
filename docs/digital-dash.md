@@ -720,11 +720,12 @@ Study rooms show as a table with up to 8 chairs and the room timer in the middle
 - **Streaks:** when two friends each send the other at least one Dash on the same day, their streak (🔥N) grows by one. A full missed day resets it to 0; the best is kept. The 🔥 shows on leaderboard rows, Friends café cards, the invite list, seat menus and the Dash dialog. When today's swap is still missing with under 4 hours to go it shows ⏳ ("ends soon").
 - **Days** follow the pair's time zone: the zone of whoever sent the first Dash between them (an IANA name; anything unknown becomes UTC). So both people always agree on when a day ends.
 - **Milestones** at 3, 7, 30, 100 and 365 days show a flame that pops on screen (a plain fade with reduced motion).
+- **Picking friends:** every friend is listed; up to 20 per Dash.
 - **Where to send one:** Send a Dash in the Dashes tray (Friends panel), "Dash back" on a Dash you got, a friend's seat menu, the 🔥 button in the room controls, the command bar ("dash", "send a dash", "streaks"), and the toast after a focus session ends ("Nice session. Dash your progress?").
 - **Dashes tray** (Friends panel, signed in with friends): Dashes from the last 24 hours, newest first, with a badge for new ones. Opening one marks it opened.
 - **Notifications:** the sender's app pings the friend's inbox channel (`dash` broadcast) so an open app fetches it at once. The database also queues a push in `dash_reminders`:
   - `kind 'dash'`: "Robin sent you a Dash";
-  - `kind 'dashstreak'`: "⏳ Your streak with Robin ends soon", 4 hours before the day ends, for a friend who hasn't sent theirs. It's removed as soon as they send. It's a separate kind from the personal focus streak reminders (`streak`), which the app rewrites on its own.
+  - `kind 'dashstreak'`: "⏳ Your streak with Robin ends soon", 4 hours before the day ends. It's queued for both people the day after a streak grows, and for a friend who hasn't sent yet once the other has. Each person's reminder is removed as soon as they send. It's a separate kind from the personal focus streak reminders (`streak`), which the app rewrites on its own.
   - The existing `dash-push` function sends both; nothing changed there. `dash_dash_prefs_save(p_dashes, p_streaks)` turns either off.
 - **Limits:** 60 Dashes a day per person, 5 a minute to the same friend, 20 friends per send. Only accepted friends; text has control characters removed and is cut to 60.
 - **Signed out:** the dialog asks you to sign in. Without friends turned on, or without friends, it says what to do first.
