@@ -2025,6 +2025,25 @@
 "Saved",
 "Pick up to 20 friends",
 "Recap card from your last table",
-"{n} new Dashes"
+"{n} new Dashes",
+"Take photo",
+"Choose photo",
+"Optional. Friends can open it once.",
+"Friends can open it once",
+"Your photo",
+"Send photo Dash",
+"Send photo to {n} friends",
+"Uploading photo…",
+"That photo is too big. Try another",
+"Photo Dashes aren't switched on for this site yet",
+"Couldn't upload the photo. Try again",
+"You've already opened this photo",
+"This photo can't be opened any more",
+"Photo from {0}",
+"Tap to open. You can see it once.",
+"Opened",
+"Photos can be opened once",
+"This photo disappears when you close it",
+"{0} sent you a photo Dash"
 ]
 }

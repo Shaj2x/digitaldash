@@ -1983,3 +1983,22 @@
 2020|Chọn tối đa 20 người bạn
 2021|Thẻ tổng kết từ bàn trước của bạn
 2022|{n} Dash mới
+2023|Chụp ảnh
+2024|Chọn ảnh
+2025|Không bắt buộc. Bạn bè chỉ mở được một lần.
+2026|Bạn bè chỉ mở được một lần
+2027|Ảnh của bạn
+2028|Gửi Dash có ảnh
+2029|Gửi ảnh cho {n} người bạn
+2030|Đang tải ảnh lên…
+2031|Ảnh quá lớn. Hãy thử ảnh khác
+2032|Dash có ảnh chưa được bật trên trang này
+2033|Không tải ảnh lên được. Hãy thử lại
+2034|Bạn đã mở ảnh này rồi
+2035|Ảnh này không thể mở nữa
+2036|Ảnh từ {0}
+2037|Chạm để mở. Bạn chỉ xem được một lần.
+2038|Đã mở
+2039|Ảnh chỉ mở được một lần
+2040|Ảnh này sẽ biến mất khi bạn đóng
+2041|{0} đã gửi cho bạn một Dash có ảnh

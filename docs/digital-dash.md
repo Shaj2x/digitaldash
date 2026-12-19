@@ -734,6 +734,18 @@ Study rooms show as a table with up to 8 chairs and the room timer in the middle
   - Functions (security definer, signed in only): `dash_dash_send`, `dash_dash_inbox`, `dash_dash_open`, `dash_streaks_list`, `dash_dash_prefs_get`, `dash_dash_prefs_save`. Unfriending hides the pair's Dashes and streak.
   - Client code: `rmDash*`, `rmFlame`, `rmStreakOf`, `rmGotDash`.
 
+### Photo Dashes
+
+- **Sending:** the Send a Dash window has **Take photo** (opens the camera on phones) and **Choose photo**. One photo per Dash; the caption is optional (without one the Dash shows 📷).
+- **On the device:** the photo is shrunk to 1280px on its long side and re-encoded as WebP (JPEG where WebP isn't available), usually 80–300 KB and never over 1 MB. Re-encoding drops location and camera data.
+- **Storage:** private bucket `dash-photos`, under `<sender id>/<random id>.webp`. Only the sender can upload to or delete from their own folder.
+- **View once:** a friend can read the photo only while a Dash to them carries it, they haven't opened it, and it hasn't expired. Opening it calls `dash_dash_photo_seen`, which ends their access. The app fetches the photo whole and shows it full screen until it's closed; the card then says "Opened". Each friend gets their own single view.
+- **Push:** "Robin sent you a photo Dash".
+- **Clean-up:** the sender's app deletes its own photos older than a day the next time it opens (`rmDashPhotoTidy`). Friends can't open them after 24 hours anyway.
+- **Without the setup:** if the bucket or the new function isn't there, the app says "Photo Dashes aren't switched on for this site yet", hides the photo buttons and keeps plain Dashes working.
+- **One-time setup:** run `supabase/migrations/20261219120000_digital_dash_photo_dashes.sql` after the streaks file (safe to run twice). It adds `photo` and `photo_seen_at` to `dash_dashes`, the bucket and its policies, replaces `dash_dash_send` (now with `p_photo`) and `dash_dash_inbox` (now with `has_photo`, `photo`, `photo_seen_at`), and adds `dash_dash_photo_seen`.
+- Code: `rmDashPhoto`, `rmDashPhotoUp`, `rmDashPhotoOpen`, `rmDashPhotoTidy`.
+
 ### Passing notes
 
 - In someone's seat menu: four quick notes ("You got this", "Break soon?", "Proud of you", "Water break 💧") or your own (up to 80 characters).

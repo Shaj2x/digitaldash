@@ -1983,3 +1983,22 @@
 2020|Wähle bis zu 20 Freunde
 2021|Rückblick-Karte von deinem letzten Tisch
 2022|{n} neue Dashes
+2023|Foto aufnehmen
+2024|Foto auswählen
+2025|Optional. Freunde können es einmal öffnen.
+2026|Freunde können es einmal öffnen
+2027|Dein Foto
+2028|Foto-Dash senden
+2029|Foto an {n} Freunde senden
+2030|Foto wird hochgeladen…
+2031|Das Foto ist zu groß. Versuch ein anderes
+2032|Foto-Dashes sind auf dieser Seite noch nicht aktiviert
+2033|Foto konnte nicht hochgeladen werden. Versuch es erneut
+2034|Du hast dieses Foto schon geöffnet
+2035|Dieses Foto kann nicht mehr geöffnet werden
+2036|Foto von {0}
+2037|Tippen zum Öffnen. Du kannst es einmal sehen.
+2038|Geöffnet
+2039|Fotos lassen sich nur einmal öffnen
+2040|Dieses Foto verschwindet, wenn du es schließt
+2041|{0} hat dir ein Foto-Dash gesendet

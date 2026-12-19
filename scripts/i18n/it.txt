@@ -1983,3 +1983,22 @@
 2020|Scegli fino a 20 amici
 2021|Card riepilogo del tuo ultimo tavolo
 2022|{n} nuovi Dash
+2023|Scatta foto
+2024|Scegli foto
+2025|Facoltativo. Gli amici possono aprirla una volta.
+2026|Gli amici possono aprirla una volta
+2027|La tua foto
+2028|Invia Dash con foto
+2029|Invia foto a {n} amici
+2030|Caricamento foto…
+2031|Quella foto è troppo grande. Provane un'altra
+2032|I Dash con foto non sono ancora attivi su questo sito
+2033|Impossibile caricare la foto. Riprova
+2034|Hai già aperto questa foto
+2035|Questa foto non si può più aprire
+2036|Foto da {0}
+2037|Tocca per aprire. Puoi vederla una sola volta.
+2038|Aperta
+2039|Le foto si possono aprire una sola volta
+2040|Questa foto sparisce quando la chiudi
+2041|{0} ti ha inviato un Dash con foto

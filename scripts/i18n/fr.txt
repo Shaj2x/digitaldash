@@ -1983,3 +1983,22 @@
 2020|Choisis jusqu'à 20 amis
 2021|Carte récap de ta dernière table
 2022|{n} nouveaux Dashes
+2023|Prendre une photo
+2024|Choisir une photo
+2025|Facultatif. Tes amis peuvent l'ouvrir une fois.
+2026|Tes amis peuvent l'ouvrir une fois
+2027|Ta photo
+2028|Envoyer le Dash photo
+2029|Envoyer la photo à {n} amis
+2030|Envoi de la photo…
+2031|Cette photo est trop lourde. Essaie une autre
+2032|Les Dashes photo ne sont pas encore activés sur ce site
+2033|Impossible d'envoyer la photo. Réessaie
+2034|Tu as déjà ouvert cette photo
+2035|Cette photo ne peut plus être ouverte
+2036|Photo de {0}
+2037|Touche pour ouvrir. Tu ne peux la voir qu'une fois.
+2038|Ouverte
+2039|Les photos ne s'ouvrent qu'une fois
+2040|Cette photo disparaît quand tu la fermes
+2041|{0} t'a envoyé un Dash photo

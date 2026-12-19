@@ -2632,6 +2632,28 @@ html.lg .rmini{background:var(--glass-tint)}
 .dash-cs{font-size:12px;color:var(--muted)}
 .dash-dot{flex:none;width:9px;height:9px;margin-top:6px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 0 3px color-mix(in srgb,#ff8a3d 25%,transparent)}
 .dash-ca{padding:0 12px 12px 58px}
+.dash-pt{display:flex;align-items:center;gap:10px;width:calc(100% - 70px);margin:0 12px 12px 58px;padding:10px 12px;border-radius:12px;border:1px dashed color-mix(in srgb,#ff8a3d 55%,var(--line));
+  background:color-mix(in srgb,#ff8a3d 10%,var(--panel2));color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dash-pt>span:first-child{font-size:22px}.dash-pt b{display:block;font-size:13.5px}.dash-pt small{font-size:12px;color:var(--muted)}
+.dash-pt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dash-pt.seen{cursor:default;border-style:solid;border-color:var(--line);background:var(--panel2);opacity:.8}
+.dash-ph .dash-phb{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dash-ph .dash-phb label{cursor:pointer}
+.dash-phn{font-size:12px;color:var(--muted)}
+.dash-php{position:relative;display:flex;align-items:center;gap:12px}
+.dash-php img{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.dash-phx{margin-left:auto}
+.dash-pv{padding:0;border:0;background:#000;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;color:#fff}
+.dash-pv::backdrop{background:#000}
+@media (max-width:560px){.dash-pt{width:calc(100% - 24px);margin-left:12px}.dash-ca{padding-left:12px}}
+.dash-pv figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:56px 16px 20px;box-sizing:border-box}
+.dash-pv img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;animation:pv-in .25s ease-out}
+.dash-pv figcaption{display:grid;justify-items:center;gap:2px;padding-top:12px;text-align:center}
+.dash-pv figcaption b{font-size:15px}.dash-pv figcaption span{font-size:14px;opacity:.9}.dash-pv figcaption small{font-size:12px;opacity:.65}
+.dash-pvx{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;color:#fff;background:rgba(255,255,255,.12)}
+@keyframes pv-in{from{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.dash-pv img{animation:pv-fade .2s ease}}
+@keyframes pv-fade{from{opacity:0}}
 .dash-d .acd-body{display:grid;gap:12px}
 .dash-f{display:grid;gap:10px}
 .dash-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-2px}
@@ -8837,6 +8859,7 @@ async function rmDashLoad(){
     RM.dash.inbox=(Array.isArray(inb)?inb:[]).filter(d=>d&&d.id&&d.sender);RM.dash.st={};
     (Array.isArray(st)?st:[]).forEach(s=>{if(s&&s.user_id)RM.dash.st[s.user_id]=s;});RM.dash.at=now;
     if(!RM.dash.told)RM.dash.told=new Set(RM.dash.inbox.map(d=>d.id)); /* what was already there when you signed in isn't news */
+    rmDashPhotoTidy();
   }catch(e){RM.dash.at=now;}
   RM.dash.busy=0;rmDashPaint();if(RM.dash.again)return rmDashLoad();
 }
@@ -8865,9 +8888,9 @@ function rmDashOpen(to){
   let d=$("#dash-d");
   if(!d){d=document.createElement("dialog");d.id="dash-d";d.className="acd dash-d";d.setAttribute("aria-labelledby","dash-h");document.body.appendChild(d);
     d.addEventListener("click",rmDashClick);d.addEventListener("input",e=>{if(e.target.id==="dash-t"){const n=$("#dash-n");if(n)n.textContent=`${e.target.value.length}/60`;}});
-    d.addEventListener("change",e=>{if(e.target.dataset.dd==="to"){e.target.checked?RM.dash.to.add(e.target.value):RM.dash.to.delete(e.target.value);rmDashGo();}});
+    d.addEventListener("change",e=>{if(e.target.dataset.dd==="photo"){const f=e.target.files&&e.target.files[0];e.target.value="";rmDashPhoto(f);return;}if(e.target.dataset.dd==="to"){e.target.checked?RM.dash.to.add(e.target.value):RM.dash.to.delete(e.target.value);rmDashGo();}});
     d.addEventListener("submit",e=>{e.preventDefault();rmDashSend();});d.addEventListener("click",e=>{if(e.target===d)d.close();});}
-  RM.dash.to=new Set(to?[to]:[]);RM.dash.mood="";rmDashForm();
+  RM.dash.to=new Set(to?[to]:[]);RM.dash.mood="";rmDashPhotoClear();rmDashForm();
   try{d.showModal();}catch(e){d.setAttribute("open","");}d.classList.remove("in");void d.offsetWidth;d.classList.add("in");
   const i=$("#dash-t");if(i){i.focus();i.select();}
 }
@@ -8883,6 +8906,7 @@ function rmDashForm(){
         <label class="rm-f"><span>What are you working on?</span><input type="text" id="dash-t" maxlength="60" value="${esc(pre)}" placeholder="Calc problem set" enterkeyhint="send"></label>
         <div class="dash-row"><span class="dash-stat"><span aria-hidden="true">📊</span> <span>${esc(rmDashStatTxt(st))}</span></span><small class="dash-n" id="dash-n" aria-hidden="true">${pre.length}/60</small></div>
         <p class="dash-hint">Filled in from your timer</p>
+        ${RM.dash.noPhoto?"":`<div class="dash-ph" id="dash-ph">${rmDashPhotoHtml()}</div>`}
         <div class="rt-ml">Mood <span class="muted">(optional)</span></div>
         <div class="rt-chips dash-moods" role="group" aria-label="Mood">${RM_MOODS.map(([k,e,l])=>`<button type="button" data-dd="mood" data-v="${k}" aria-pressed="false"><span aria-hidden="true">${e}</span> ${l}</button>`).join("")}</div>
         <div class="rt-ml">Send to</div>
@@ -8894,10 +8918,61 @@ function rmDashForm(){
   d.innerHTML=`<div class="acd-in"><div class="acd-top"><h2 id="dash-h"><span aria-hidden="true">🔥</span> Send a Dash</h2><button class="icon-btn" type="button" data-dd="close" aria-label="Close">${RM_X}</button></div><div class="acd-body">${body}</div></div>`;
   rmDashGo();
 }
-function rmDashGo(){const b=$("#dash-go");if(!b)return;const n=RM.dash.to.size;b.disabled=!n||n>20;b.textContent=n>20?T_("Pick up to 20 friends"):n>1?T_(`Send to ${n} friends`):T_("Send Dash");}
+/* ----- photo Dashes: one photo per Dash, opened once by each friend (needs supabase/migrations/20261219120000_digital_dash_photo_dashes.sql) ----- */
+function rmDashPhotoHtml(){
+  const p=RM.dash.photo;
+  if(p)return `<div class="dash-php"><img src="${p.url}" alt="${esc(T_("Your photo"))}"><span class="dash-phn">Friends can open it once</span><button type="button" class="icon-btn dash-phx" data-dd="photo-x" aria-label="Remove photo">${RM_X}</button></div>`;
+  return `<div class="dash-phb"><label class="btn ghost small"><input type="file" accept="image/*" capture="environment" data-dd="photo" hidden><span aria-hidden="true">📷</span> Take photo</label><label class="btn ghost small"><input type="file" accept="image/*" data-dd="photo" hidden>Choose photo</label><span class="dash-phn">Optional. Friends can open it once.</span></div>`;
+}
+async function rmDashPhoto(file){ /* shrink to 1280px and re-encode on this device: smaller, and no location or camera data */
+  if(!file)return;if(!/^image\//.test(file.type)){toast("Pick a photo");return;}
+  try{
+    let src;try{src=await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(file);});}
+    const w0=src.width||src.naturalWidth,h0=src.height||src.naturalHeight,k=Math.min(1,1280/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.imageSmoothingQuality="high";x.drawImage(src,0,0,w,h);
+    const enc=(type,q)=>new Promise(r=>c.toBlob(r,type,q));
+    let blob=await enc("image/webp",.82),ext="webp";if(!blob||blob.type!=="image/webp"){blob=await enc("image/jpeg",.85);ext="jpg";}
+    for(let q=.7;blob&&blob.size>900000&&q>.3;q-=.15)blob=await enc(ext==="webp"?"image/webp":"image/jpeg",q);
+    if(!blob||blob.size>1000000){toast("That photo is too big. Try another");return;}
+    if(RM.dash.photo)URL.revokeObjectURL(RM.dash.photo.url);
+    RM.dash.photo={blob,ext,url:URL.createObjectURL(blob)};
+  }catch(e){toast("Couldn't open that photo");return;}
+  const box=$("#dash-ph");if(box)box.innerHTML=rmDashPhotoHtml();rmDashGo();
+}
+function rmDashPhotoClear(){if(RM.dash.photo)URL.revokeObjectURL(RM.dash.photo.url);RM.dash.photo=null;const box=$("#dash-ph");if(box){if(RM.dash.noPhoto)box.remove();else box.innerHTML=rmDashPhotoHtml();}rmDashGo();}
+async function rmDashPhotoUp(){ /* upload to your own folder; returns its path */
+  const p=RM.dash.photo,path=`${AC.user.id}/${crypto.randomUUID()}.${p.ext}`;
+  const {error}=await AC.sb.storage.from("dash-photos").upload(path,p.blob,{contentType:p.ext==="webp"?"image/webp":"image/jpeg",upsert:false});
+  if(error){if(/bucket not found|not found/i.test(error.message||"")&&!/object/i.test(error.message||""))RM.dash.noPhoto=true;throw error;}
+  return path;
+}
+async function rmDashPhotoOpen(id){ /* open a friend's photo: it can be opened once, so it's fetched whole and shown until you close it */
+  const d=RM.dash.inbox.find(x=>x.id===id);if(!d||!d.has_photo)return;
+  if(!d.photo){toast("You've already opened this photo");return;}
+  let url="";
+  try{const {data,error}=await AC.sb.storage.from("dash-photos").createSignedUrl(d.photo,60);if(error||!data)throw error||0;
+    const r=await fetch(data.signedUrl);if(!r.ok)throw 0;url=URL.createObjectURL(await r.blob());}
+  catch(e){toast(navigator.onLine===false?"You're offline. Connect to the internet and try again":"This photo can't be opened any more");d.photo=null;rmDashPaint();return;}
+  d.photo=null;d.photo_seen_at=new Date().toISOString();d.opened_at=d.opened_at||d.photo_seen_at;rmDashRpc("dash_dash_photo_seen",{p_id:id}).catch(()=>{});
+  let v=$("#dash-pv");
+  if(!v){v=document.createElement("dialog");v.id="dash-pv";v.className="dash-pv";v.setAttribute("aria-label","Photo");document.body.appendChild(v);
+    v.addEventListener("click",e=>{if(e.target===v||e.target.closest("[data-dd=pv-x]"))v.close();});
+    v.addEventListener("close",()=>{const i=v.querySelector("img");if(i&&i.src.startsWith("blob:"))URL.revokeObjectURL(i.src);v.innerHTML="";rmDashPaint();});}
+  v.innerHTML=`<figure><img src="${url}" alt="${esc(T_(`Photo from ${d.name||"a friend"}`))}"><figcaption><b translate="no">${esc(d.name||"Friend")}</b>${d.body&&d.body!=="📷"?`<span translate="no">${esc(d.body)}</span>`:""}<small>This photo disappears when you close it</small></figcaption></figure>
+    <button type="button" class="icon-btn dash-pvx" data-dd="pv-x" aria-label="Close">${RM_X}</button>`;
+  try{v.showModal();}catch(e){v.setAttribute("open","");}v.querySelector(".dash-pvx").focus({preventScroll:true});
+}
+async function rmDashPhotoTidy(){ /* your own photos are deleted after a day (friends can't open them after that anyway) */
+  if(RM.dash.tidied||!AC.user||!AC.sb||!AC.sb.storage)return;RM.dash.tidied=1;
+  try{const {data}=await AC.sb.storage.from("dash-photos").list(AC.user.id,{limit:100});
+    const old=(data||[]).filter(f=>f&&f.name&&Date.now()-Date.parse(f.created_at||f.updated_at||0)>25*36e5).map(f=>`${AC.user.id}/${f.name}`);
+    if(old.length)await AC.sb.storage.from("dash-photos").remove(old);}catch(e){}
+}
+function rmDashGo(){const b=$("#dash-go");if(!b)return;const n=RM.dash.to.size,ph=!!RM.dash.photo;b.disabled=!n||n>20;b.textContent=n>20?T_("Pick up to 20 friends"):n>1?T_(ph?`Send photo to ${n} friends`:`Send to ${n} friends`):T_(ph?"Send photo Dash":"Send Dash");}
 function rmDashClick(e){
   const b=e.target.closest("[data-dd]");if(!b)return;const a=b.dataset.dd,d=$("#dash-d");
   if(a==="close")d.close();
+  else if(a==="photo-x")rmDashPhotoClear();
   else if(a==="signin"){d.close();acOpen();}
   else if(a==="friends"){d.close();show("focus");if(RM.zoom)rmZoomOff();const f=$("#friends");if(f)f.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});}
   else if(a==="mood"){const on=RM.dash.mood!==b.dataset.v;RM.dash.mood=on?b.dataset.v:"";$$('#dash-d [data-dd="mood"]').forEach(x=>x.setAttribute("aria-pressed",on&&x===b));}
@@ -8905,17 +8980,23 @@ function rmDashClick(e){
 }
 async function rmDashSend(){
   const i=$("#dash-t"),t=String(i&&i.value||"").replace(/[\u0000-\u001f\u007f]+/g," ").trim().slice(0,60),to=[...RM.dash.to];
-  if(!t){toast("Say what you're working on");i&&i.focus();return;}
+  if(!t&&!RM.dash.photo){toast("Say what you're working on");i&&i.focus();return;}
   if(!to.length){toast("Pick at least one friend");return;}
   if(to.length>20){toast("Pick up to 20 friends");return;}
   const b=$("#dash-go");if(b)b.disabled=true;const st=rmDashStat();
   try{
-    const r=await rmDashRpc("dash_dash_send",{p_to:to,p_body:t,p_minutes:st.m,p_sessions:st.s,p_live_left:st.l,p_mood:RM.dash.mood||null,p_tz:rmTz()})||[];
+    let photo=null;
+    if(RM.dash.photo){if(b)b.textContent=T_("Uploading photo…");
+      try{photo=await rmDashPhotoUp();}catch(e){if(b){b.disabled=false;rmDashGo();}toast(RM.dash.noPhoto?"Photo Dashes aren't switched on for this site yet":navigator.onLine===false?"You're offline. Connect to the internet and try again":"Couldn't upload the photo. Try again");if(RM.dash.noPhoto)rmDashPhotoClear();return;}}
+    const args={p_to:to,p_body:t,p_minutes:st.m,p_sessions:st.s,p_live_left:st.l,p_mood:RM.dash.mood||null,p_tz:rmTz()};if(photo)args.p_photo=photo;
+    let r;
+    if(photo){const {data,error}=await AC.sb.rpc("dash_dash_send",args);if(error){if(/PGRST202|Could not find the function/i.test((error.code||"")+" "+error.message)){RM.dash.noPhoto=true;AC.sb.storage.from("dash-photos").remove([photo]).catch(()=>{});rmDashPhotoClear();if(b){b.disabled=false;rmDashGo();}toast("Photo Dashes aren't switched on for this site yet");return;}throw error;}r=data||[];}
+    else r=await rmDashRpc("dash_dash_send",args)||[];
     const ok=r.filter(x=>x&&!x.error),nm=id=>(rmDashFr().find(f=>f.user_id===id)||{}).name||T_("your friend");
     ok.forEach(x=>{RM.dash.st[x.user_id]=Object.assign({},RM.dash.st[x.user_id]||{},x);rmToInbox(x.user_id,"dash",{from:AC.user.id,at:Date.now()});});
-    lsSet(RMK,Object.assign(lsGet(RMK)||{},{dt:t}));
+    if(t)lsSet(RMK,Object.assign(lsGet(RMK)||{},{dt:t}));
     if(!ok.length){if(b)b.disabled=false;toast(r.some(x=>x&&x.error==="too_fast")?"Slow down a little. Try again in a minute":"Couldn't send that. Check your connection.");return;}
-    $("#dash-d").close();
+    $("#dash-d").close();rmDashPhotoClear();
     const mile=ok.filter(x=>x.milestone).sort((a,b)=>b.milestone-a.milestone)[0],grew=ok.find(x=>x.grew);
     if(mile)rmDashCheer(mile.milestone,nm(mile.user_id));
     else if(grew)toast(T_(`🔥 ${grew.count}-day streak with ${nm(grew.user_id)}`));
@@ -8936,7 +9017,7 @@ function rmGotDash(p){ /* a friend says they sent you a Dash: fetch it (at most 
   const wait=Math.max(400,(RM.dash.lastPing||0)+4000-Date.now());
   RM.dash.pt=setTimeout(async()=>{RM.dash.pt=0;RM.dash.lastPing=Date.now();await rmDashLoad();
     const told=RM.dash.told||(RM.dash.told=new Set()),fresh=RM.dash.inbox.filter(x=>!x.opened_at&&!told.has(x.id));fresh.forEach(x=>told.add(x.id));
-    if(fresh.length===1)toast(T_(`${fresh[0].name||"A friend"} sent you a Dash`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});
+    if(fresh.length===1)toast(fresh[0].has_photo?T_(`${fresh[0].name||"A friend"} sent you a photo Dash`):T_(`${fresh[0].name||"A friend"} sent you a Dash`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});
     else if(fresh.length>1)toast(T_(`${fresh.length} new Dashes`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});},wait);
 }
 function rmDashView(id){show("focus");if(RM.zoom)rmZoomOff();RM.dash.exp=id;rmDashSeen(id);rmDashPaint();const el=$(`#fr-dash [data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
@@ -8946,8 +9027,10 @@ function rmDashCard(d){
   return `<li class="dash-c${d.opened_at?"":" new"}${exp?" exp":""}" data-id="${esc(d.id)}">
     <button type="button" class="dash-cb" data-fr="dash-open" data-id="${esc(d.id)}" aria-expanded="${exp}">${frAv(f)}
       <span class="dash-cm"><span class="dash-ct"><b translate="no">${esc(d.name||"Friend")}</b>${rmFlame(d.sender)}<time>${rmAgo(Date.parse(d.created_at)||Date.now())}</time></span>
-      <span class="dash-cx" translate="no">${esc(d.body)}</span>
+      ${d.body==="📷"&&d.has_photo?"":`<span class="dash-cx" translate="no">${esc(d.body)}</span>`}
       <span class="dash-cs">${mood?`<span aria-hidden="true">${mood[1]}</span> ${esc(T_(mood[2]))} · `:""}${esc(rmDashStatTxt({m:d.minutes,s:d.sessions,l:d.live_left}))}</span></span>${d.opened_at?"":`<i class="dash-dot" aria-label="New"></i>`}</button>
+    ${d.has_photo?(d.photo?`<button type="button" class="dash-pt" data-fr="dash-photo" data-id="${esc(d.id)}"><span aria-hidden="true">📷</span><span><b>Photo</b><small>Tap to open. You can see it once.</small></span></button>`
+      :`<div class="dash-pt seen"><span aria-hidden="true">📷</span><span><b>Opened</b><small>Photos can be opened once</small></span></div>`):""}
     ${exp?`<div class="dash-ca"><button type="button" class="btn small" data-fr="dash" data-id="${esc(d.sender)}">Dash back</button></div>`:""}</li>`;
 }
 function rmDashTray(){ /* the Dashes tray in the Friends panel: what friends sent you in the last day, newest first */
@@ -9373,6 +9456,7 @@ $("#friends").addEventListener("click",async e=>{
   if(a==="mini-inv"){rmInvite(id);rmMini();return;}
   if(a==="mini-ask"){rmAsk(id);return;}
   if(a==="dash"){rmDashOpen(id);return;}
+  if(a==="dash-photo"){rmDashPhotoOpen(id);return;}
   if(a==="dash-open"){RM.dash.exp=RM.dash.exp===id?null:id;rmDashSeen(id);rmDashPaint();return;}
   if(a==="mini-let"){rmLetIn(id);return;}
   if(a==="inv"){if(!RM.invOpen)rmInvToggle();rmInvite(id);const r=$("#room");if(r)r.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});return;}
