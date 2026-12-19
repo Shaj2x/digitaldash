@@ -4506,6 +4506,7 @@ window.addEventListener("resize",()=>{clearTimeout(window.__rz);window.__rz=setT
 /* ---------- navigation ---------- */
 let curView="focus";
 function show(v){
+  if(v!=="focus"&&document.documentElement.classList.contains("rm-zoomed"))rmZoomOff(); /* the zoomed room lives on Focus: leaving it ends zoom, or the dock and scrolling stay off */
   const same=v===curView;curView=v;
   $$(".view").forEach(s=>{const on=s.id==="v-"+v;if(!(same&&on))s.classList.toggle("on",on);});
   $$(".nav").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));
@@ -4843,7 +4844,7 @@ function tick(force){
   if(tick._dk!==(tick._dk=dkey(new Date())))renderGoal(); /* midnight: a new day starts at 0 */
   const d=new Date(), s=d.getSeconds();
   if(s===lastSec&&!force)return; lastSec=s;
-  if(RM.ch)rmTick();remTick();
+  if(RM.ch||document.documentElement.classList.contains("rm-zoomed"))rmTick();remTick();
   if(clockKind==="analog"&&s===0)syncAnalog();
   {const stg=$("#stage");if(stg&&stg.offsetWidth&&(stg.offsetWidth!==lastStage.w||stg.offsetHeight!==lastStage.h)){lastStage={w:stg.offsetWidth,h:stg.offsetHeight};}}
   const hh=hours(d), mm=d.getMinutes(), ap=S.settings.h24?"":(d.getHours()<12?"AM":"PM");
@@ -8156,6 +8157,8 @@ function rmRender(note){
   rmSessNote(all);rmNotesPaint();rmMini();
 }
 function rmTick(){
+  {const z=document.documentElement.classList.contains("rm-zoomed"),sec=$("#room");
+    if(z&&(!RM.ch||!RM.zoom||curView!=="focus"||!sec||sec.hidden||!sec.classList.contains("zoom"))&&!(sec&&sec._za))rmZoomOff();}
   if(!RM.ch)return;
   if(T.running&&RM.peers.length<2)RM.aloneX=RM.code; /* you've started studying at your own table: no more "just you" card here */
   const met=typeof dayMet==="function"&&dayMet(dkey(new Date()));if(met&&RM.met===false)RM.gd=Date.now();RM.met=!!met;
@@ -8224,6 +8227,11 @@ document.addEventListener("pointerdown",e=>{ /* swipe the sheet down by its head
     if(moved){const stop=c=>{c.stopPropagation();c.preventDefault();removeEventListener("click",stop,true);};addEventListener("click",stop,true);setTimeout(()=>removeEventListener("click",stop,true),400);}};
   addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);
 },{passive:true});
+function rmZoomOff(){ /* end zoom right away, without the animation: for leaving the page, or when zoom is on but the room isn't showing */
+  const sec=$("#room");if(RM.sheet)rmSheet(false);RM.zoom=false;
+  if(sec){if(sec._za){sec._za.cancel();sec._za=null;}sec.classList.remove("zoom","sheet");sec.style.pointerEvents="";sec.style.viewTransitionName="";sec.removeAttribute("role");sec.removeAttribute("aria-modal");}
+  document.documentElement.classList.remove("rm-zoomed");rmMenuX();rmRender();
+}
 function rmZoom(on){ /* the table full screen: clock, timer, invite and chat together */
   on=!!on&&!!RM.ch;if(!!RM.zoom===on)return;
   const sec=$("#room");if(!sec){RM.zoom=on;return;}
@@ -8891,7 +8899,7 @@ function rmDashClick(e){
   const b=e.target.closest("[data-dd]");if(!b)return;const a=b.dataset.dd,d=$("#dash-d");
   if(a==="close")d.close();
   else if(a==="signin"){d.close();acOpen();}
-  else if(a==="friends"){d.close();show("focus");const f=$("#friends");if(f)f.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});}
+  else if(a==="friends"){d.close();show("focus");if(RM.zoom)rmZoomOff();const f=$("#friends");if(f)f.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});}
   else if(a==="mood"){const on=RM.dash.mood!==b.dataset.v;RM.dash.mood=on?b.dataset.v:"";$$('#dash-d [data-dd="mood"]').forEach(x=>x.setAttribute("aria-pressed",on&&x===b));}
   else if(a==="all"){const all=$$('#dash-d [data-dd="to"]').slice(0,20),every=all.every(x=>x.checked);all.forEach(x=>{x.checked=!every;every?RM.dash.to.delete(x.value):RM.dash.to.add(x.value);});rmDashGo();}
 }
@@ -8931,7 +8939,7 @@ function rmGotDash(p){ /* a friend says they sent you a Dash: fetch it (at most 
     if(fresh.length===1)toast(T_(`${fresh[0].name||"A friend"} sent you a Dash`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});
     else if(fresh.length>1)toast(T_(`${fresh.length} new Dashes`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});},wait);
 }
-function rmDashView(id){show("focus");RM.dash.exp=id;rmDashSeen(id);rmDashPaint();const el=$(`#fr-dash [data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
+function rmDashView(id){show("focus");if(RM.zoom)rmZoomOff();RM.dash.exp=id;rmDashSeen(id);rmDashPaint();const el=$(`#fr-dash [data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
 function rmDashSeen(id){const d=RM.dash.inbox.find(x=>x.id===id);if(!d||d.opened_at)return;d.opened_at=new Date().toISOString();rmDashRpc("dash_dash_open",{p_id:id}).catch(()=>{});}
 function rmDashCard(d){
   const f={user_id:d.sender,name:d.name},mood=RM_MOODS.find(m=>m[0]===d.mood),exp=RM.dash.exp===d.id;
