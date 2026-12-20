@@ -2002,3 +2002,6 @@
 2039|As fotos só podem ser abertas uma vez
 2040|Esta foto some quando você fechar
 2041|{0} enviou um Dash com foto para você
+2042|Selecionar tudo
+2043|Foto adicionada
+2044|Escolha amigos para enviar

@@ -2002,3 +2002,6 @@
 2039|Ảnh chỉ mở được một lần
 2040|Ảnh này sẽ biến mất khi bạn đóng
 2041|{0} đã gửi cho bạn một Dash có ảnh
+2042|Chọn tất cả
+2043|Đã thêm ảnh
+2044|Chọn bạn bè để gửi

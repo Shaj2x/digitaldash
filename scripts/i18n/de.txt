@@ -2002,3 +2002,6 @@
 2039|Fotos lassen sich nur einmal öffnen
 2040|Dieses Foto verschwindet, wenn du es schließt
 2041|{0} hat dir ein Foto-Dash gesendet
+2042|Alle auswählen
+2043|Foto hinzugefügt
+2044|Wähle Freunde zum Senden
