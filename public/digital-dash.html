@@ -779,12 +779,31 @@ h1{font-family:var(--clock);font-weight:800;font-size:clamp(34px,5vw,52px);line-
 /* Zen mode: the clock stage morphs to full screen via a view transition */
 .stage{view-transition-name:stage}
 /* Themes: the real clock stage is borrowed into a pinned preview so clock, font, colour and background changes show as you make them */
-.th-prev{position:sticky;top:8px;z-index:6;margin:0 0 20px}
+.th-top{position:sticky;top:0;z-index:6;margin:0 -6px 8px;padding:8px 6px 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:0 0 calc(var(--r,14px) + 8px) calc(var(--r,14px) + 8px)}
+.th-prev{margin:0}
+.th-tabs{display:flex;gap:4px;margin-top:10px;padding:4px;border-radius:calc(var(--r,14px) + 2px);background:var(--panel);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
+.th-tabs::-webkit-scrollbar{display:none}
+.th-tabs button{flex:1 0 auto;min-height:42px;padding:0 16px;border:0;border-radius:calc(var(--r,14px) - 3px);background:none;color:var(--muted);font:600 14px/1 var(--ui);cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+.th-tabs button:hover{color:var(--ink)}
+.th-tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+.th-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.lg .th-tabs{background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+.th-pane{padding-bottom:24px}
+@media (max-width:640px){.th-tabs{margin-top:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.th-tabs.end{mask-image:none;-webkit-mask-image:none}.th-tabs button{padding:0 13px;font-size:13.5px}.th-prev .stage{height:150px!important;padding-top:44px!important}}
+.th-pane>.sec.th-h:first-child{margin-top:18px}
+.sec.th-h{font-family:var(--ui);font-size:17px;font-weight:700;text-transform:none;letter-spacing:0;margin:30px 0 10px}
+.th-hint{margin:-4px 0 12px}
+.th-acc{margin:14px 0 0}
+#v-settings .set-col{display:grid;gap:18px;max-width:780px;margin-top:8px}
+#v-settings .panel h3{margin:0 0 12px;font-size:16px}
+.set-help{gap:8px;flex-wrap:wrap}
+.set-btn[aria-current=page] .av{background:var(--accent);color:var(--accent-ink)}
+.ind.gone{opacity:0}
 /* label and Hide sit in a small pill at the top centre of the clock card, so there's no extra box around it */
 .th-prev-bar{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:3px 3px 3px 12px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;
   background:color-mix(in srgb,var(--card) 70%,transparent);color:color-mix(in srgb,var(--card-ink) 75%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 14%,transparent)}
 .th-prev-bar .btn{min-height:0;padding:3px 10px;font-size:12px;border-radius:999px;background:color-mix(in srgb,var(--card-ink) 16%,transparent);color:var(--card-ink);box-shadow:none}
-.th-prev.off{position:static}
+.th-prev.off{position:relative}
 .th-prev.off .th-prev-bar{position:static;transform:none;display:inline-flex;background:var(--panel2);color:var(--muted);box-shadow:none}
 .th-prev.off .th-prev-bar .btn{background:var(--panel);color:var(--ink)}
 .th-prev .stage{min-height:0;height:clamp(180px,30vh,280px);padding:40px 14px 18px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
@@ -3156,6 +3175,7 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
         <span class="sync" id="sync">Loading…</span>
         <button class="jb-mini" id="jb-mini" type="button" hidden aria-label="Pause sounds" title="Pause sounds"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="jb-mini-lbl"></span></button>
         <button class="btn ghost small inst" id="install-app" type="button" hidden>Install app</button>
+        <button class="acct-btn set-btn" id="set-open" type="button" aria-label="Settings" title="Settings"><span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></button>
         <button class="acct-btn" id="acct-open" type="button" aria-haspopup="dialog" aria-label="Account: not signed in" title="Account"><span class="av" id="acct-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg></span><i class="acct-dot" id="acct-dot" hidden></i></button>
         <button class="cmdk" id="cmdk-open" type="button" aria-label="Search or run a command" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="cmdk-lbl">Search or do anything</span><kbd class="kbd-mac">⌘K</kbd><kbd class="kbd-pc">Ctrl K</kbd></button>
       </div>
@@ -3416,41 +3436,46 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     <!-- THEMES -->
     <section class="view" id="v-themes">
       <h1 data-sub="t-themes">Themes</h1>
-      <p class="sub" data-sub="themes">Colours, backgrounds, fonts and more. Changes apply everywhere instantly.</p>
+      <p class="sub" data-sub="themes">Change how Digital Dash looks. Changes apply right away.</p>
+      <div class="th-top">
       <div class="th-prev" id="th-prev" aria-label="Live preview">
         <div class="th-prev-bar"><span>Live preview</span><button type="button" class="btn ghost small" id="th-prev-x" aria-expanded="true" aria-controls="th-prev-slot">Hide</button></div>
         <div class="th-prev-slot" id="th-prev-slot"></div>
       </div>
-      <h2 class="sec">Describe a theme</h2>
-      <div class="panel vibe" id="vibe">
-        <p class="hint" style="margin:0 0 12px">Type a mood, place or style and get matching colours, fonts and a background. Works offline, nothing is sent anywhere.</p>
+      <div class="th-tabs" id="th-tabs" role="tablist" aria-label="Theme sections"><button type="button" role="tab" id="tht-looks" data-tht="looks" aria-controls="thp-looks" aria-selected="true" tabindex="0">Looks</button><button type="button" role="tab" id="tht-colours" data-tht="colours" aria-controls="thp-colours" aria-selected="false" tabindex="-1">Colours</button><button type="button" role="tab" id="tht-background" data-tht="background" aria-controls="thp-background" aria-selected="false" tabindex="-1">Background</button><button type="button" role="tab" id="tht-fonts" data-tht="fonts" aria-controls="thp-fonts" aria-selected="false" tabindex="-1">Fonts</button><button type="button" role="tab" id="tht-style" data-tht="style" aria-controls="thp-style" aria-selected="false" tabindex="-1">Style</button><button type="button" role="tab" id="tht-motion" data-tht="motion" aria-controls="thp-motion" aria-selected="false" tabindex="-1">Motion</button></div>
+      </div>
+      <div class="th-pane" id="thp-looks" role="tabpanel" aria-labelledby="tht-looks">
+<h2 class="sec th-h">Describe a theme</h2>
+<p class="hint th-hint">Type a mood, place or style. You get matching colours, fonts and a background.</p>
+<div class="panel vibe" id="vibe">
+        
         <form class="vibe-form" id="vibe-form" autocomplete="off"><input type="text" id="vibe-q" maxlength="80" placeholder="e.g. cozy autumn café at night" aria-label="Describe a theme"><button class="btn" type="submit">Generate</button><button class="btn ghost" type="button" id="vibe-rand">Surprise me</button></form>
         <div class="chips vibe-ex" id="vibe-ex" role="group" aria-label="Ideas"></div>
         <div class="vibe-out" id="vibe-out" aria-live="polite"></div>
       </div>
-      <h2 class="sec">Featured looks</h2>
-      <p class="hint" style="margin:0 0 12px">Ready-made designs: colours, fonts, clock style and background together. Tap one to try it; Undo puts your look back.</p>
-      <div class="presets feat" id="feat"></div>
-      <h2 class="sec">Style</h2>
-      <p class="hint" style="margin:0 0 12px">Change the shape of everything: borders, shadows, corners and buttons. Works with any colour theme. Picking one turns liquid glass off.</p>
-      <div class="styles" id="styles" role="group" aria-label="Style"></div>
-      <h2 class="sec">Presets</h2>
-      <p class="hint" style="margin:0 0 12px">Save the whole look under a name: colour scheme, fonts, background, clock and glass. Apply it any time.</p>
-      <div class="presets" id="presets"></div>
-      <form class="panel pr-form" id="pr-form" autocomplete="off"><input type="text" id="pr-name" placeholder="Name this look, e.g. Late night" aria-label="Preset name" maxlength="40"><button class="btn" type="submit">Save current look</button><button class="btn ghost" type="button" id="look-share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share this look</button></form>
-
-      <h2 class="sec">Colour scheme</h2>
-      <p class="hint" id="match-note" hidden style="margin:0 0 12px"></p>
+<h2 class="sec th-h">Featured looks</h2>
+<p class="hint th-hint">Tap one to try it. Undo puts your old look back.</p>
+<div class="presets feat" id="feat"></div>
+<h2 class="sec th-h">Your saved looks</h2>
+<p class="hint th-hint">Save how everything looks now under a name, and switch back to it any time.</p>
+<div class="presets" id="presets"></div>
+<form class="panel pr-form" id="pr-form" autocomplete="off"><input type="text" id="pr-name" placeholder="Name this look, e.g. Late night" aria-label="Preset name" maxlength="40"><button class="btn" type="submit">Save current look</button><button class="btn ghost" type="button" id="look-share"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Share this look</button></form>
+      </div>
+      <div class="th-pane" id="thp-colours" role="tabpanel" aria-labelledby="tht-colours" hidden>
+<h2 class="sec th-h">Colour scheme</h2>
+<p class="hint" id="match-note" hidden style="margin:0 0 12px"></p>
       <div class="skins" id="skins"></div>
-      <div class="panel" id="scheme-ed" style="margin-top:14px">
+      <div class="panel th-acc"><div class="field" style="border:0;padding:0"><span>Accent colour<small class="muted" style="display:block;font-size:12.5px">Buttons, highlights and progress bars</small></span><span class="row"><input type="color" id="accent"><button class="btn ghost small" id="accent-reset">Reset</button></span></div></div>
+<div class="panel" id="scheme-ed" style="margin-top:14px">
         <h3 id="sc-head" style="margin:0">Make your own colour scheme</h3>
         <p class="muted" style="margin:4px 0 0;font-size:14px">Pick colours and watch the app change live. Save it to keep it in your list.</p>
         <div class="cgrid" id="cgrid"></div>
         <div class="row"><input type="text" id="sc-name" placeholder="Scheme name" aria-label="Scheme name" style="flex:1;min-width:140px"><button class="btn" id="sc-save">Save scheme</button><button class="btn ghost" id="sc-load">Start from current</button><button class="btn ghost" id="sc-cancel">Cancel</button></div>
       </div>
-
-      <h2 class="sec">Background</h2>
-      <div class="panel">
+      </div>
+      <div class="th-pane" id="thp-background" role="tabpanel" aria-labelledby="tht-background" hidden>
+<h2 class="sec th-h">Page background</h2>
+<div class="panel">
         <div class="seg" id="bg-type" role="group" aria-label="Background type"><button data-t="none">None</button><button data-t="color">Colour</button><button data-t="gradient">Gradient</button><button data-t="live">Live</button><button data-t="image">Photo</button></div>
         <div class="bgopt" data-for="any"><div class="field"><span>Match colours to background<small class="muted" style="display:block;font-size:12.5px">Panels, text, accent and clock colours adapt to your background</small></span><input type="checkbox" id="bg-match"></div></div>
         <div class="bgopt" data-for="color"><div class="field"><span>Background colour</span><input type="color" id="bg-color"></div></div>
@@ -3474,8 +3499,8 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
           <div class="field"><span>Film grain<small class="muted" style="display:block;font-size:12.5px">A fine texture that softens banding in gradients</small></span><input type="checkbox" id="bg-grain"></div>
         </div>
       </div>
-
-      <h2 class="sec" id="stage-sec">Clock background</h2>
+<h2 class="sec th-h" id="stage-sec">Clock background</h2>
+<p class="hint th-hint">Behind the big clock</p>
       <div class="panel">
         <div class="seg" id="st-type" role="group" aria-label="Clock background type"><button data-t="theme">Theme</button><button data-t="color">Colour</button><button data-t="gradient">Gradient</button><button data-t="image">Photo</button><button data-t="glass">Glass</button></div>
         <div class="stopt" data-for="color"><div class="field"><span>Clock background colour</span><input type="color" id="st-color"></div></div>
@@ -3486,18 +3511,32 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
         <div class="field" style="margin-top:12px"><span>Clock digit colour</span><span class="row"><input type="color" id="st-ink"><button class="btn ghost small" id="st-ink-reset">Reset</button></span></div>
         <p class="stage-contrast" id="st-contrast" hidden>This colour was too close to the clock background, so it's been lightened or darkened to stay readable.</p>
       </div>
-
-      <h2 class="sec">Fonts</h2>
-      <div class="panel">
+      </div>
+      <div class="th-pane" id="thp-fonts" role="tabpanel" aria-labelledby="tht-fonts" hidden>
+<h2 class="sec th-h">Fonts</h2>
+<div class="panel">
         <h3 style="margin:0">Text font</h3>
         <div class="fonts" id="ui-fonts"></div>
         <h3 style="margin:0">Clock and heading font</h3>
         <div class="fonts" id="clock-fonts"></div>
       </div>
-
-      <div class="subs-all"><div><b>Titles and subtitles</b><span>Tap any page title or subtitle to write your own. Reset brings back the originals, including the greeting that changes through the day.</span></div><button type="button" class="btn ghost small" id="subs-reset">Reset all titles and subtitles</button></div>
-      <h2 class="sec">Hover animations</h2>
-      <div class="panel hv-panel" id="hv-panel">
+<div class="subs-all"><div><b>Titles and subtitles</b><span>Tap any page title or subtitle to write your own. Reset brings back the originals, including the greeting that changes through the day.</span></div><button type="button" class="btn ghost small" id="subs-reset">Reset all titles and subtitles</button></div>
+      </div>
+      <div class="th-pane" id="thp-style" role="tabpanel" aria-labelledby="tht-style" hidden>
+<h2 class="sec th-h">Style</h2>
+<p class="hint th-hint">The shape of cards and buttons: borders, shadows and corners. Works with any colours.</p>
+<div class="styles" id="styles" role="group" aria-label="Style"></div>
+<h2 class="sec th-h">Shape and size</h2>
+<div class="panel">
+<div class="field"><span>Surfaces<small class="muted" style="display:block;font-size:12.5px">Liquid glass makes cards see-through</small></span><div class="seg" id="surface" role="group" aria-label="Surface style"><button data-s="solid" aria-pressed="false">Solid</button><button data-s="glass" aria-pressed="false">Liquid glass</button></div></div>
+<div class="field" id="refract-f" hidden><span>Bend light at glass edges<small class="muted" style="display:block;font-size:12.5px">Chrome and Edge only. Turn off if scrolling feels heavy.</small></span><input type="checkbox" id="refract"></div>
+<div class="field"><span>Corner roundness</span><input type="range" id="radius" min="0" max="28"></div>
+<div class="field"><span>Clock size</span><input type="range" id="csize" min="60" max="140"></div>
+</div>
+      </div>
+      <div class="th-pane" id="thp-motion" role="tabpanel" aria-labelledby="tht-motion" hidden>
+<h2 class="sec th-h">Hover animations</h2>
+<div class="panel hv-panel" id="hv-panel">
         <p class="hint" style="margin:0 0 12px">How cards and buttons react when your mouse moves over them. Pick a preset or tune your own, then save it.</p>
         <div class="chips hv-presets" id="hv-presets" role="group" aria-label="Hover presets"></div>
         <div class="hv-grid">
@@ -3517,9 +3556,22 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
         <form class="hv-save" id="hv-save" autocomplete="off"><input type="text" id="hv-name" maxlength="24" placeholder="Name this preset, e.g. Bouncy" aria-label="Preset name"><button class="btn ghost small" type="submit">Save as preset</button></form>
         <p class="hint" id="hv-note" style="margin:8px 0 0"></p>
       </div>
-
-      <h2 class="sec">Sound effects</h2>
-      <div class="panel sfx-panel" id="sfx-panel">
+      </div>
+    </section>
+    <!-- SETTINGS -->
+    <section class="view" id="v-settings">
+      <h1>Settings</h1>
+      <p class="sub">Language, sounds, reminders, your account and backups.</p>
+      <div class="set-col">
+        <div class="panel">
+          <h3>General</h3>
+          <div class="field"><span>Language</span><select id="lang-sel" aria-label="Language"></select></div>
+          <div class="field"><span>Default clock</span><select id="def-clock"></select></div>
+          <div class="field"><span>Currency</span><select id="currency"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>LKR</option><option>AUD</option></select></div>
+          <div class="field"><span>Hide amounts, show growth only<small class="muted" style="display:block;font-size:12.5px">Same as the eye button on Net</small></span><input type="checkbox" id="hide-nw"></div>
+        </div>
+        <div class="panel sfx-panel" id="sfx-panel">
+          <h3>Sound effects</h3>
         <p class="hint" style="margin:0 0 4px">Soft, satisfying sounds as you type, tap buttons and tick off tasks.</p>
         <div class="field"><span>Sound effects</span><input type="checkbox" id="sfx-on"></div>
         <div class="field sfx-dep"><span>Typing sound</span><div class="chips" id="sfx-kind" role="group" aria-label="Typing sound"></div></div>
@@ -3528,24 +3580,6 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
         <div class="field sfx-dep"><span>Volume</span><input type="range" id="sfx-vol" min="5" max="100" step="5" aria-label="Sound effects volume"></div>
         <input type="text" id="sfx-try" class="sfx-try sfx-dep" placeholder="Type here to hear it" aria-label="Try the typing sound" autocomplete="off">
       </div>
-
-      <h2 class="sec">More settings</h2>
-      <div class="settings" style="margin-top:0">
-        <div class="panel">
-          <h3>Look</h3>
-          <div class="field"><span>Language</span><select id="lang-sel" aria-label="Language"></select></div>
-          <div class="field"><span>Accent colour</span><span class="row"><input type="color" id="accent"><button class="btn ghost small" id="accent-reset">Reset</button></span></div>
-          <div class="field"><span>Corner roundness</span><input type="range" id="radius" min="0" max="28"></div>
-          <div class="field"><span>Clock size</span><input type="range" id="csize" min="60" max="140"></div>
-          <div class="field" id="refract-f" hidden><span>Real refraction<small class="muted" style="display:block;font-size:12.5px">Glass bends the background at its edges. Chrome and Edge only. Turn off if scrolling feels heavy.</small></span><input type="checkbox" id="refract"></div>
-          <div class="field"><span>Surfaces</span><div class="seg" id="surface" role="group" aria-label="Surface style"><button data-s="solid" aria-pressed="false">Solid</button><button data-s="glass" aria-pressed="false">Liquid glass</button></div></div>
-          <div class="field"><span>Default clock</span><select id="def-clock"></select></div>
-        </div>
-        <div class="panel">
-          <h3>Funds</h3>
-          <div class="field"><span>Currency</span><select id="currency"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>LKR</option><option>AUD</option></select></div>
-          <div class="field"><span>Hide amounts, show growth only<small class="muted" style="display:block;font-size:12.5px">Same as the eye button on Net</small></span><input type="checkbox" id="hide-nw"></div>
-        </div>
         <div class="panel rem" id="rem-panel">
           <h3>Reminders</h3>
           <p class="hint" style="margin:0 0 10px">Choose what you hear about and how: a notification on your phone or computer, or an email.</p>
@@ -3553,12 +3587,15 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
           <div id="ct-body"></div>
         </div>
         <div class="panel">
-          <h3>Your data</h3>
+          <h3>Account and data</h3>
           <p class="hint" style="margin:0 0 10px">Sign in to keep everything in your account and use it on any device. <button class="btn ghost small" type="button" id="acct-open2">Account</button></p>
-          <div class="row" style="margin-bottom:10px"><button class="btn ghost small" id="export">Show backup</button><button class="btn ghost small" id="import">Restore from backup</button><button class="btn ghost small" id="wipe">Erase everything</button><button class="btn ghost small" id="demo-rm" hidden>Remove example data</button><button class="btn ghost small" id="tour-again">Show the tour</button></div>
-          <p class="hint" id="install-hint" style="margin:0 0 10px"></p>
-          <p class="hint" style="margin:0 0 10px"><button class="btn ghost small" type="button" id="news-open">What's new</button></p>
-          <textarea id="backup" placeholder="Your backup JSON appears here. Paste one in and press Restore to load it." aria-label="Backup data"></textarea>
+          <div class="row" style="margin-bottom:10px"><button class="btn ghost small" id="export">Show backup</button><button class="btn ghost small" id="import">Restore from backup</button><button class="btn ghost small" id="wipe">Erase everything</button><button class="btn ghost small" id="demo-rm" hidden>Remove example data</button></div>
+                              <textarea id="backup" placeholder="Your backup JSON appears here. Paste one in and press Restore to load it." aria-label="Backup data"></textarea>
+        </div>
+        <div class="panel">
+          <h3>Help</h3>
+          <div class="row set-help"><button class="btn ghost small" type="button" id="news-open">What's new</button><button class="btn ghost small" id="tour-again">Show the tour</button></div>
+          <p class="hint" id="install-hint" style="margin:10px 0 0"></p>
         </div>
       </div>
     </section>
@@ -4587,7 +4624,9 @@ function show(v){
   $$(".view").forEach(s=>{const on=s.id==="v-"+v;if(!(same&&on))s.classList.toggle("on",on);});
   $$(".nav").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));
   moveInd();
-  if(v==="themes")ensureThemes();
+  if(v==="themes"||v==="settings")ensureThemes();
+  {const g=$("#set-open");if(g)g.setAttribute("aria-current",v==="settings"?"page":"false");}
+  if(railInd)railInd.classList.toggle("gone",v==="settings");
   if(v==="themes"){loadFonts(UIF.map(f=>f[4]).concat(CLF.map(f=>f[4])));fitFontPreviews();}
   thPreview(v==="themes");
   if(v==="calendar"){renderCal();renderWeek();renderMonthRev();} if(v==="money"){renderMoney();if(!same)drawChart();} if(v==="tasks")renderTasks();if(v==="health")renderHealth();
@@ -4598,7 +4637,26 @@ function show(v){
    only does what's on screen. Calling the draw function directly still works any time. */
 function whenNear(sel,fn){const el=$(sel);if(!el)return;if(!("IntersectionObserver" in window)){fn();return;}
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn();}},{root:$("main"),rootMargin:"150px 0px"});io.observe(el);}
-const VIEWS=["focus","tasks","calendar","money","health","themes"];
+const VIEWS=["focus","tasks","calendar","money","health","themes","settings"];
+/* Themes is split into tabs (Looks, Colours, Background, Fonts, Style, Motion) under the pinned preview.
+   thTab(k) switches; thGo(sel) opens whichever tab or page holds an element and scrolls to it. */
+const TH_TABS=["looks","colours","background","fonts","style","motion"];let thCur="looks";
+function thTab(k,focus){if(!TH_TABS.includes(k))k="looks";thCur=k;
+  $$("#th-tabs [data-tht]").forEach(b=>{const on=b.dataset.tht===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&focus)b.focus();});
+  $$("#v-themes .th-pane").forEach(p=>{p.hidden=p.id!=="thp-"+k;});
+  if(k==="fonts")fitFontPreviews();
+  {const tb=$("#th-tabs"),b=tb&&tb.querySelector(`[data-tht="${k}"]`);if(b){const l=b.offsetLeft-tb.clientWidth/2+b.offsetWidth/2;tb.scrollTo({left:Math.max(0,l),behavior:reduced?"auto":"smooth"});}}
+  const top=$(".th-top"),m=$("main");if(top&&m&&curView==="themes"){const y=top.offsetTop-8;if(m.scrollTop>y)m.scrollTop=y;}}
+function thGo(sel){const el=$(sel);if(!el)return;
+  if(el.closest("#v-settings"))show("settings");else{show("themes");const p=el.closest(".th-pane");if(p)thTab(p.id.slice(4));}
+  try{history.pushState(null,"","#"+curView);}catch(e){}
+  setTimeout(()=>el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}),60);}
+$("#th-tabs").addEventListener("scroll",e=>{const t=e.currentTarget;t.classList.toggle("end",t.scrollLeft+t.clientWidth>=t.scrollWidth-4);},{passive:true});
+$("#th-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tht]");if(b)thTab(b.dataset.tht);});
+$("#th-tabs").addEventListener("keydown",e=>{const i=TH_TABS.indexOf(thCur);let n=-1;
+  if(e.key==="ArrowRight")n=(i+1)%TH_TABS.length;else if(e.key==="ArrowLeft")n=(i+TH_TABS.length-1)%TH_TABS.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=TH_TABS.length-1;
+  if(n>=0){e.preventDefault();thTab(TH_TABS[n],true);}});
+$("#set-open").addEventListener("click",()=>{const v=curView==="settings"?"focus":"settings";show(v);try{history.pushState(null,"","#"+v);}catch(e){}});
 /* Live preview in Themes: move the real #stage (clock, date, Up next, clock background) into the pinned slot
    while Themes is open, and back to its place on Focus otherwise. Moving keeps every listener and timer. */
 function thPreview(on){const st=$("#stage"),slot=$("#th-prev-slot");if(!st||!slot)return;
@@ -6472,14 +6530,14 @@ function cmdResults(q){
   const R=[],raw=q.trim(),lq=raw.toLowerCase();
   const go=(v,label,fn)=>R.push({ic:"go",label,hint:"Go",run:fn||(()=>{if(VIEWS.includes(v)){show(v);try{history.pushState(null,"","#"+v);}catch(e){}}})});
   if(!raw){
-    go("focus","Focus");go("tasks","Tasks");R.push({ic:"go",label:"Week plan",hint:"Go",run:()=>shortcutLink("plan")});go("calendar","Calendar");R.push({ic:"go",label:"Week review",hint:"Go",run:()=>{show("calendar");setCalMode("week");}});go("money","Net");R.push({ic:"go",label:"Gym",hint:"Go",run:()=>shortcutLink("gym")});R.push({ic:"go",label:"Gym progress",hint:"Go",run:()=>shortcutLink("gym-progress")});R.push({ic:"go",label:"BMI and calories",hint:"Go",run:()=>shortcutLink("bmi")});go("themes","Themes");
+    go("focus","Focus");go("tasks","Tasks");R.push({ic:"go",label:"Week plan",hint:"Go",run:()=>shortcutLink("plan")});go("calendar","Calendar");R.push({ic:"go",label:"Week review",hint:"Go",run:()=>{show("calendar");setCalMode("week");}});go("money","Net");R.push({ic:"go",label:"Gym",hint:"Go",run:()=>shortcutLink("gym")});R.push({ic:"go",label:"Gym progress",hint:"Go",run:()=>shortcutLink("gym-progress")});R.push({ic:"go",label:"BMI and calories",hint:"Go",run:()=>shortcutLink("bmi")});go("themes","Themes");go("settings","Settings");
     R.push({ic:"sound",label:JB.playing?"Pause sounds":"Play sounds",hint:"Sounds",run:()=>JB.playing?jbPause():jbPlay()});
     R.push({ic:"misc",label:"Try: gym tomorrow 5pm high · timer 40 · play rain · theme midnight",hint:"",run:()=>{}});
     return R;
   }
   let m;
   // navigation
-  const NAV={focus:"focus",clock:"focus",tasks:"tasks",todo:"tasks",calendar:"calendar",cal:"calendar",net:"money",health:"health","net worth":"money",money:"money",networth:"money",themes:"themes",theme:"themes",settings:"themes"};
+  const NAV={focus:"focus",clock:"focus",tasks:"tasks",todo:"tasks",calendar:"calendar",cal:"calendar",net:"money",health:"health","net worth":"money",money:"money",networth:"money",themes:"themes",theme:"themes",settings:"settings",preferences:"settings",language:"settings",currency:"settings",backup:"settings",reminders:"settings"};
   if(/^(?:go(?: to)?|open|show|start)?\s*(?:the )?(?:gym|workout|lift(?:ing)?|gym tracker)$/.test(lq))R.push({ic:"go",label:"Gym",hint:"Go",run:()=>shortcutLink("gym")});
   if(/^(?:go(?: to)?|open|show)?\s*(?:my )?(?:bmi|calories|calorie calc(?:ulator)?|tdee|bmr|maintenance|cut|bulk|cut or bulk|body)$/.test(lq))R.push({ic:"go",label:"BMI and calories",hint:"Go",run:()=>shortcutLink("bmi")});
   if(/^(?:go(?: to)?|open|show)?\s*(?:gym |lift |my )?(?:progress|prs?|personal records?|plates?|plate calc(?:ulator)?|bodyweight)$/.test(lq))R.push({ic:"go",label:/plate/.test(lq)?"Plate calculator":"Gym progress",hint:"Go",run:()=>shortcutLink(/plate/.test(lq)?"gym":"gym-progress")});
@@ -7008,7 +7066,7 @@ $("#clock-seg").innerHTML=CLOCKS.map(([v,n])=>`<button data-c="${v}" aria-presse
 $("#clock-seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setClock(b.dataset.c);});
 $("#opt-24").addEventListener("change",e=>{S.settings.h24=e.target.checked;save();buildClock(clockKind);});
 $("#opt-secs").addEventListener("change",e=>{S.settings.secs=e.target.checked;save();buildClock(clockKind);});
-$("#stage-style").addEventListener("click",()=>{document.body.classList.remove("zen");show("themes");setTimeout(()=>$("#stage-sec").scrollIntoView({behavior:reduced?"auto":"smooth"}),30);});
+$("#stage-style").addEventListener("click",()=>{document.body.classList.remove("zen");thGo("#stage-sec");});
 $("#zen").addEventListener("click",()=>vt(()=>{document.body.classList.toggle("zen");if(document.body.classList.contains("zen"))show("focus");}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("zen"))vt(()=>{document.body.classList.remove("zen");moveInd(true);});});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(clockKind==="analog")syncAnalog();tick(true);loop();}});
@@ -9873,7 +9931,7 @@ $("#trd").addEventListener("click",async e=>{
   const b=e.target.closest("[data-tr]");if(!b)return;const a=b.dataset.tr,t=trTask;
   if(a==="close"){trClose();return;}
   if(a==="signin"){trClose();acOpen();return;}
-  if(a==="setup"){trClose();show("themes");setTimeout(()=>{const p=$("#rem-panel");if(p)p.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});},80);return;}
+  if(a==="setup"){trClose();thGo("#rem-panel");return;}
   if(a==="email-on"){await ctCall({action:"email",on:true},"Email reminders on");if(CT.data&&CT.data.email_on&&!trDraft.ch.includes("email"))trDraft.ch.push("email");trRender();return;}
   if(!t)return;
   if(a==="remove"){const old=t.remind;delete t.remind;save();renderTasks("plain");trClose();toast("Reminder removed",{run(){t.remind=old;save();renderTasks("plain");}});return;}
@@ -10393,8 +10451,8 @@ function newsGo(go){
   try{$("#news").close();}catch(e){}
   const at=(v,sel)=>{show(v);try{history.pushState(null,"","#"+v);}catch(e){}if(sel)setTimeout(()=>{const el=$(sel);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},120);};
   if(go==="tasks"){at("tasks");if(typeof setTaskMode==="function")setTaskMode("tasks");setTimeout(()=>{const b=$("[data-pjadd]");if(b)b.scrollIntoView({block:"center"});},120);}
-  else if(go==="themes")at("themes","#vibe");
-  else if(go==="sfx")at("themes","#sfx-panel");
+  else if(go==="themes")thGo("#vibe");
+  else if(go==="sfx")thGo("#sfx-panel");
   else if(go==="spotify")at("focus","#spx");
   else if(go==="shopping"){shortcutLink("shopping");try{history.pushState(null,"","#shopping");}catch(e){}}
   else if(go==="timer"){at("focus");if(clockKind!=="timer")setClock("timer");setTimeout(()=>{const b=$("#tm-editbtn");if(b&&$("#tm-edit").hidden)b.click();},200);}

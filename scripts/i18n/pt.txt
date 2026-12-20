@@ -2005,3 +2005,23 @@
 2042|Selecionar tudo
 2043|Foto adicionada
 2044|Escolha amigos para enviar
+2045|Conta e dados
+2046|Atrás do relógio grande
+2047|Curvar a luz nas bordas do vidro
+2048|Botões, destaques e barras de progresso
+2049|Mude a aparência do Digital Dash. As mudanças valem na hora.
+2050|Só no Chrome e no Edge. Desative se a rolagem ficar pesada.
+2051|Geral
+2052|Ajuda
+2053|Idioma, sons, lembretes, sua conta e backups.
+2054|O vidro líquido deixa os cartões translúcidos
+2055|Visuais
+2056|Movimento
+2057|Fundo da página
+2058|Salve a aparência atual com um nome e volte a ela quando quiser.
+2059|Forma e tamanho
+2060|Toque em um para experimentar. Desfazer traz seu visual antigo de volta.
+2061|A forma de cartões e botões: bordas, sombras e cantos. Funciona com qualquer cor.
+2062|Seções do tema
+2063|Digite um clima, lugar ou estilo. Você recebe cores, fontes e um fundo combinando.
+2064|Seus visuais salvos

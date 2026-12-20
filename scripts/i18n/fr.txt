@@ -2005,3 +2005,23 @@
 2042|Tout sélectionner
 2043|Photo ajoutée
 2044|Choisis des amis à qui l’envoyer
+2045|Compte et données
+2046|Derrière la grande horloge
+2047|Courber la lumière aux bords du verre
+2048|Boutons, surlignages et barres de progression
+2049|Change l'apparence de Digital Dash. Les changements s'appliquent tout de suite.
+2050|Chrome et Edge uniquement. Désactive-le si le défilement est lent.
+2051|Général
+2052|Aide
+2053|Langue, sons, rappels, ton compte et tes sauvegardes.
+2054|Le verre liquide rend les cartes translucides
+2055|Looks
+2056|Animation
+2057|Fond de page
+2058|Enregistre l'apparence actuelle sous un nom et reviens-y quand tu veux.
+2059|Forme et taille
+2060|Touche-en un pour l'essayer. Annuler remet ton ancien look.
+2061|La forme des cartes et des boutons : bordures, ombres et coins. Fonctionne avec toutes les couleurs.
+2062|Sections du thème
+2063|Décris une ambiance, un lieu ou un style. Tu obtiens des couleurs, des polices et un fond assortis.
+2064|Tes looks enregistrés

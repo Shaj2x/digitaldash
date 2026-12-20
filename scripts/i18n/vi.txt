@@ -2005,3 +2005,23 @@
 2042|Chọn tất cả
 2043|Đã thêm ảnh
 2044|Chọn bạn bè để gửi
+2045|Tài khoản và dữ liệu
+2046|Phía sau đồng hồ lớn
+2047|Bẻ cong ánh sáng ở mép kính
+2048|Nút, phần nổi bật và thanh tiến độ
+2049|Thay đổi giao diện Digital Dash. Thay đổi áp dụng ngay.
+2050|Chỉ Chrome và Edge. Tắt nếu cuộn bị chậm.
+2051|Chung
+2052|Trợ giúp
+2053|Ngôn ngữ, âm thanh, lời nhắc, tài khoản và bản sao lưu.
+2054|Kính lỏng làm thẻ trong suốt
+2055|Giao diện
+2056|Chuyển động
+2057|Nền trang
+2058|Lưu giao diện hiện tại với một cái tên và quay lại bất cứ lúc nào.
+2059|Hình dạng và kích thước
+2060|Chạm vào một mẫu để thử. Hoàn tác sẽ trả lại giao diện cũ.
+2061|Hình dạng thẻ và nút: viền, bóng và góc. Hợp với mọi màu.
+2062|Các mục giao diện
+2063|Nhập một tâm trạng, địa điểm hoặc phong cách. Bạn sẽ có màu, phông chữ và nền phù hợp.
+2064|Giao diện đã lưu

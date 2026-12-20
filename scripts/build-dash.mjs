@@ -208,7 +208,7 @@ const cssPath = emit("app", "css", css);
 // has loaded, and the inline copy is removed then). So it's the rules for the static markup of the
 // first screen, plus classes the theme snapshot can put on <html>.
 const bodyA = html.indexOf("<body>"), markup = html.slice(bodyA, sOpen);
-const DEFER_VIEWS = ["v-tasks", "v-calendar", "v-money", "v-health", "v-themes"];
+const DEFER_VIEWS = ["v-tasks", "v-calendar", "v-money", "v-health", "v-themes", "v-settings"];
 function ranges(re, tag) {
   const out = [];
   for (const m of markup.matchAll(re)) {

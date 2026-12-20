@@ -2005,3 +2005,23 @@
 2042|Alle auswählen
 2043|Foto hinzugefügt
 2044|Wähle Freunde zum Senden
+2045|Konto und Daten
+2046|Hinter der großen Uhr
+2047|Licht an Glaskanten brechen
+2048|Schaltflächen, Hervorhebungen und Fortschrittsbalken
+2049|Ändere, wie Digital Dash aussieht. Änderungen gelten sofort.
+2050|Nur Chrome und Edge. Schalte es aus, wenn das Scrollen hakt.
+2051|Allgemein
+2052|Hilfe
+2053|Sprache, Töne, Erinnerungen, dein Konto und Sicherungen.
+2054|Flüssigglas macht Karten durchscheinend
+2055|Looks
+2056|Bewegung
+2057|Seitenhintergrund
+2058|Speichere das aktuelle Aussehen unter einem Namen und wechsle jederzeit zurück.
+2059|Form und Größe
+2060|Tippe eins an, um es auszuprobieren. Rückgängig bringt deinen alten Look zurück.
+2061|Die Form von Karten und Schaltflächen: Ränder, Schatten und Ecken. Passt zu allen Farben.
+2062|Themenbereiche
+2063|Beschreibe eine Stimmung, einen Ort oder einen Stil. Du bekommst passende Farben, Schriften und einen Hintergrund.
+2064|Deine gespeicherten Looks

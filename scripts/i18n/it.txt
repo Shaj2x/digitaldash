@@ -2005,3 +2005,23 @@
 2042|Seleziona tutto
 2043|Foto aggiunta
 2044|Scegli gli amici a cui inviarlo
+2045|Account e dati
+2046|Dietro l'orologio grande
+2047|Piega la luce sui bordi del vetro
+2048|Pulsanti, evidenziazioni e barre di avanzamento
+2049|Cambia l'aspetto di Digital Dash. Le modifiche si applicano subito.
+2050|Solo Chrome ed Edge. Disattivalo se lo scorrimento è pesante.
+2051|Generale
+2052|Aiuto
+2053|Lingua, suoni, promemoria, il tuo account e i backup.
+2054|Il vetro liquido rende le schede trasparenti
+2055|Look
+2056|Movimento
+2057|Sfondo della pagina
+2058|Salva l'aspetto attuale con un nome e tornaci quando vuoi.
+2059|Forma e dimensioni
+2060|Toccane uno per provarlo. Annulla rimette il look precedente.
+2061|La forma di schede e pulsanti: bordi, ombre e angoli. Funziona con qualsiasi colore.
+2062|Sezioni del tema
+2063|Scrivi un'atmosfera, un luogo o uno stile. Ottieni colori, font e uno sfondo abbinati.
+2064|I tuoi look salvati

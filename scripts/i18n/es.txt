@@ -2005,3 +2005,23 @@
 2042|Seleccionar todo
 2043|Foto añadida
 2044|Elige amigos para enviar
+2045|Cuenta y datos
+2046|Detrás del reloj grande
+2047|Curvar la luz en los bordes del cristal
+2048|Botones, resaltados y barras de progreso
+2049|Cambia el aspecto de Digital Dash. Los cambios se aplican al instante.
+2050|Solo en Chrome y Edge. Desactívalo si el desplazamiento va lento.
+2051|General
+2052|Ayuda
+2053|Idioma, sonidos, recordatorios, tu cuenta y copias de seguridad.
+2054|El cristal líquido hace que las tarjetas sean translúcidas
+2055|Estilos
+2056|Movimiento
+2057|Fondo de la página
+2058|Guarda cómo se ve todo ahora con un nombre y vuelve a él cuando quieras.
+2059|Forma y tamaño
+2060|Toca uno para probarlo. Deshacer recupera tu estilo anterior.
+2061|La forma de tarjetas y botones: bordes, sombras y esquinas. Funciona con cualquier color.
+2062|Secciones del tema
+2063|Escribe un ambiente, un lugar o un estilo. Obtendrás colores, fuentes y un fondo a juego.
+2064|Tus estilos guardados
