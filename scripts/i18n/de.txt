@@ -2025,3 +2025,21 @@
 2062|Themenbereiche
 2063|Beschreibe eine Stimmung, einen Ort oder einen Stil. Du bekommst passende Farben, Schriften und einen Hintergrund.
 2064|Deine gespeicherten Looks
+2065|Alles löschen?
+2066|Das löscht alle Aufgaben, Termine, Geldkonten, Widgets, Notizen und Einstellungen
+2067|auf diesem Gerät und in deinem Konto
+2068|. Das lässt sich nicht rückgängig machen.
+2069|Zuerst eine Sicherungsdatei speichern
+2070|Zum Bestätigen tippe
+2071|LÖSCHEN
+2072|Sicherung gespeichert
+2073|Datei konnte nicht gespeichert werden. Nutze Sicherung anzeigen und kopiere sie
+2074|Gemeinsam lernen, Dashes senden und Serien halten.
+2075|Mit Freunden lernen
+2076|Lernräume, Freunde und Dashes brauchen den Kontodienst, der auf dieser Seite noch nicht verbunden ist.
+2077|Ausgaben und Vermögen
+2078|Training, Fortschritt und Kalorien
+2079|Farben, Schriften und Hintergründe
+2080|Sprache, Töne und Sicherungen
+2081|Freunde, 1 neuer Dash
+2082|Freunde, {n} neue Dashes

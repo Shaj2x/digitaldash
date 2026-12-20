@@ -2025,3 +2025,21 @@
 2062|Sections du thème
 2063|Décris une ambiance, un lieu ou un style. Tu obtiens des couleurs, des polices et un fond assortis.
 2064|Tes looks enregistrés
+2065|Tout effacer ?
+2066|Cela supprime toutes tes tâches, événements, comptes, widgets, notes et réglages
+2067|sur cet appareil et dans ton compte
+2068|. C'est irréversible.
+2069|Enregistrer d'abord une sauvegarde
+2070|Pour confirmer, tape
+2071|EFFACER
+2072|Sauvegarde enregistrée
+2073|Impossible d'enregistrer le fichier. Utilise Afficher la sauvegarde et copie-la
+2074|Étudie à plusieurs, envoie des Dashes et garde tes séries.
+2075|Étudier avec des amis
+2076|Les salles d'étude, les amis et les Dashes ont besoin du service de comptes, qui n'est pas encore connecté sur ce site.
+2077|Dépenses et patrimoine
+2078|Entraînements, progrès et calories
+2079|Couleurs, polices et fonds
+2080|Langue, sons et sauvegardes
+2081|Amis, 1 nouveau Dash
+2082|Amis, {n} nouveaux Dashes

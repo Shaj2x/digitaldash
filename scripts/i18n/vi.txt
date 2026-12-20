@@ -2025,3 +2025,21 @@
 2062|Các mục giao diện
 2063|Nhập một tâm trạng, địa điểm hoặc phong cách. Bạn sẽ có màu, phông chữ và nền phù hợp.
 2064|Giao diện đã lưu
+2065|Xóa tất cả?
+2066|Thao tác này xóa mọi việc, sự kiện, tài khoản tiền, tiện ích, ghi chú và cài đặt
+2067|trên thiết bị này và trong tài khoản của bạn
+2068|. Không thể hoàn tác.
+2069|Lưu tệp sao lưu trước
+2070|Để xác nhận, hãy gõ
+2071|XÓA
+2072|Đã lưu bản sao lưu
+2073|Không lưu được tệp. Hãy dùng Hiện bản sao lưu và sao chép
+2074|Học cùng nhau, gửi Dash và giữ chuỗi ngày.
+2075|Học cùng bạn bè
+2076|Phòng học, bạn bè và Dash cần dịch vụ tài khoản, hiện chưa được kết nối trên trang này.
+2077|Chi tiêu và tài sản ròng
+2078|Tập luyện, tiến bộ và calo
+2079|Màu sắc, phông chữ và hình nền
+2080|Ngôn ngữ, âm thanh và sao lưu
+2081|Bạn bè, 1 Dash mới
+2082|Bạn bè, {n} Dash mới

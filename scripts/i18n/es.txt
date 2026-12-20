@@ -2025,3 +2025,21 @@
 2062|Secciones del tema
 2063|Escribe un ambiente, un lugar o un estilo. Obtendrás colores, fuentes y un fondo a juego.
 2064|Tus estilos guardados
+2065|¿Borrar todo?
+2066|Esto borra todas tus tareas, eventos, cuentas de dinero, widgets, notas y ajustes
+2067|en este dispositivo y en tu cuenta
+2068|. No se puede deshacer.
+2069|Guardar antes un archivo de copia
+2070|Para confirmar, escribe
+2071|BORRAR
+2072|Copia guardada
+2073|No se pudo guardar el archivo. Usa Mostrar copia y cópiala
+2074|Estudia en compañía, envía Dashes y mantén tus rachas.
+2075|Estudia con amigos
+2076|Las salas de estudio, los amigos y los Dashes necesitan el servicio de cuentas, que aún no está conectado en este sitio.
+2077|Gastos y patrimonio
+2078|Entrenos, progreso y calorías
+2079|Colores, fuentes y fondos
+2080|Idioma, sonidos y copias de seguridad
+2081|Amigos, 1 Dash nuevo
+2082|Amigos, {n} Dashes nuevos

@@ -2025,3 +2025,21 @@
 2062|Seções do tema
 2063|Digite um clima, lugar ou estilo. Você recebe cores, fontes e um fundo combinando.
 2064|Seus visuais salvos
+2065|Apagar tudo?
+2066|Isso apaga todas as suas tarefas, eventos, contas, widgets, notas e configurações
+2067|neste dispositivo e na sua conta
+2068|. Não dá para desfazer.
+2069|Salvar um arquivo de backup antes
+2070|Para confirmar, digite
+2071|APAGAR
+2072|Backup salvo
+2073|Não foi possível salvar o arquivo. Use Mostrar backup e copie
+2074|Estude junto, envie Dashes e mantenha suas sequências.
+2075|Estudar com amigos
+2076|Salas de estudo, amigos e Dashes precisam do serviço de contas, que ainda não está conectado neste site.
+2077|Gastos e patrimônio
+2078|Treinos, progresso e calorias
+2079|Cores, fontes e fundos
+2080|Idioma, sons e backups
+2081|Amigos, 1 Dash novo
+2082|Amigos, {n} Dashes novos

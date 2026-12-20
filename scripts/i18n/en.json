@@ -2067,6 +2067,24 @@
 "The shape of cards and buttons: borders, shadows and corners. Works with any colours.",
 "Theme sections",
 "Type a mood, place or style. You get matching colours, fonts and a background.",
-"Your saved looks"
+"Your saved looks",
+"Erase everything?",
+"This deletes all your tasks, events, money accounts, widgets, notes and settings",
+"on this device and in your account",
+". It can't be undone.",
+"Save a backup file first",
+"To confirm, type",
+"ERASE",
+"Backup file saved",
+"Couldn't save the file. Use Show backup and copy it instead",
+"Study together, send Dashes and keep your streaks going.",
+"Study with friends",
+"Study rooms, friends and Dashes need the account service, which isn't connected on this site yet.",
+"Spending and net worth",
+"Workouts, progress and calories",
+"Colours, fonts and backgrounds",
+"Language, sounds and backups",
+"Friends, 1 new Dash",
+"Friends, {n} new Dashes"
 ]
 }

@@ -2025,3 +2025,21 @@
 2062|Sezioni del tema
 2063|Scrivi un'atmosfera, un luogo o uno stile. Ottieni colori, font e uno sfondo abbinati.
 2064|I tuoi look salvati
+2065|Cancellare tutto?
+2066|Elimina tutte le attività, gli eventi, i conti, i widget, le note e le impostazioni
+2067|su questo dispositivo e nel tuo account
+2068|. Non si può annullare.
+2069|Salva prima un file di backup
+2070|Per confermare, scrivi
+2071|CANCELLA
+2072|Backup salvato
+2073|Impossibile salvare il file. Usa Mostra backup e copialo
+2074|Studia insieme, invia Dash e mantieni le serie.
+2075|Studia con gli amici
+2076|Stanze di studio, amici e Dash richiedono il servizio account, che non è ancora collegato su questo sito.
+2077|Spese e patrimonio
+2078|Allenamenti, progressi e calorie
+2079|Colori, font e sfondi
+2080|Lingua, suoni e backup
+2081|Amici, 1 nuovo Dash
+2082|Amici, {n} nuovi Dash

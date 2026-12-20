@@ -779,6 +779,54 @@ h1{font-family:var(--clock);font-weight:800;font-size:clamp(34px,5vw,52px);line-
 /* Zen mode: the clock stage morphs to full screen via a view transition */
 .stage{view-transition-name:stage}
 /* Themes: the real clock stage is borrowed into a pinned preview so clock, font, colour and background changes show as you make them */
+.nav-ic{position:relative;display:inline-grid;place-items:center}
+.nav-badge{position:absolute;top:-6px;right:-9px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ff8a3d;color:#1a0d05;font:800 10.5px/17px var(--ui);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--panel)}
+.mtab{position:relative;display:inline-grid;width:18px;height:18px;flex:none}
+.rail .nav .mtab svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .2s ease}
+.mtab svg+svg{opacity:0;transform:rotate(-90deg) scale(.5)}
+.nav-more.open .mtab svg:first-child{opacity:0;transform:rotate(90deg) scale(.5)}
+.nav-more.open .mtab svg+svg{opacity:1;transform:none}
+.nav-more.open{color:var(--ink)}
+.mscrim{position:fixed;inset:0;z-index:29;background:radial-gradient(140% 95% at 70% 100%,rgba(3,6,16,.78) 0%,rgba(3,6,16,.5) 45%,rgba(3,6,16,.3) 100%);opacity:0;transition:opacity .25s ease;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.mscrim.on{opacity:1}
+.mstack{position:fixed;inset:0;z-index:31;pointer-events:none}
+.mstack.on{pointer-events:none}
+.msi{position:fixed;right:var(--rx);top:var(--ty);height:54px;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:12px;padding:0 7px 0 16px;border-radius:999px;cursor:pointer;color:var(--ink);text-align:right;pointer-events:none;
+  background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 16px 32px -16px rgba(0,0,0,.8),inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent);
+  transform-origin:calc(100% - 27px) 50%;transform:translateY(var(--from)) scale(.3);opacity:0;transition:transform .2s cubic-bezier(.4,0,1,1),opacity .14s ease}
+.mstack.on .msi{pointer-events:auto;transform:none;opacity:1;transition:transform var(--spring-d,.5s) var(--spring,cubic-bezier(.34,1.56,.64,1)) calc(var(--i)*45ms),opacity .18s ease calc(var(--i)*45ms)}
+.msi i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent)}
+.msi i svg{width:20px;height:20px}
+.msi span{display:grid;gap:1px;min-width:0}.msi b{font-size:14.5px;line-height:1.15}.msi small{font-size:11.5px;line-height:1.2;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msi:hover{background:color-mix(in srgb,var(--panel2) 94%,transparent)}
+.msi:active{transform:scale(.97)!important}
+.msi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.lg .msi{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+@media (prefers-reduced-motion:reduce){.msi,.mstack.on .msi{transform:none!important;transition:opacity .18s ease!important}.rail .nav .mtab svg{transition:opacity .15s ease}}
+.fr-none h3{margin:0 0 6px}.fr-none p{margin:0}
+#v-friends>.room,#v-friends>.fr{margin-top:0}
+#v-friends>.room+.fr{margin-top:18px}
+.tk-row{display:flex;align-items:flex-start;gap:10px;margin:0 0 10px}
+.tk-row .proj-bar{flex:1;min-width:0;margin:0}
+.tk-fbtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 13.5px/1 var(--ui);cursor:pointer;white-space:nowrap}
+.tk-fbtn svg{width:16px;height:16px}
+.tk-fbtn.on,.tk-fbtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.tk-fbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#tk-filters{margin:0 0 12px}
+.seg.vtabs:not(.mtabs){display:flex}
+.seg.vtabs{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px;gap:4px;border-radius:calc(var(--r,14px) + 2px);background:var(--panel);border:1px solid var(--line)}
+.seg.vtabs::-webkit-scrollbar{display:none}
+.seg.vtabs>button{flex:1 0 auto;min-height:42px;padding:0 16px;border-radius:calc(var(--r,14px) - 3px);font:600 14px/1 var(--ui);white-space:nowrap;color:var(--muted)}
+.seg.vtabs>button[aria-pressed=true]{color:var(--accent-ink)}
+.seg.vtabs>.thumb{background:var(--accent)!important;border-radius:calc(var(--r,14px) - 3px)!important;box-shadow:none!important}
+.seg.vtabs:not(.has-thumb)>button[aria-pressed=true]{background:var(--accent)}
+@media (max-width:640px){.seg.vtabs>button{padding:0 13px;font-size:13.5px}}
+@media (max-width:1100px){.seg.mtabs.vtabs{display:flex}}
+@media (max-width:560px){.seg.task-mode.vtabs{display:flex;grid-template-columns:none}}
+#tk-filters[hidden]{display:none!important}
+@media (max-width:640px){.seg.vtabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.seg.vtabs.end{-webkit-mask-image:none;mask-image:none}}
+#tk-filters{margin:4px 0 12px}
 .th-top{position:sticky;top:0;z-index:6;margin:0 -6px 8px;padding:8px 6px 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:0 0 calc(var(--r,14px) + 8px) calc(var(--r,14px) + 8px)}
 .th-prev{margin:0}
 .th-tabs{display:flex;gap:4px;margin-top:10px;padding:4px;border-radius:calc(var(--r,14px) + 2px);background:var(--panel);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
@@ -1635,6 +1683,10 @@ html.lg .cal-list li{background:var(--glass-tint)}
 .ac-danger{font-size:13.5px;display:grid;gap:10px}
 .linkish{background:none;border:0;padding:0;color:var(--bad);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;justify-self:start}
 .btn.danger{background:var(--bad);color:#fff}
+.btn.danger:disabled{opacity:.4;cursor:not-allowed}
+.wipe-d .acd-body{gap:12px}.wipe-warn{margin:0;line-height:1.5}.wipe-d [data-wipe=backup]{justify-self:start}
+.wipe-lab{font-size:14px;color:var(--muted);margin-top:4px}.wipe-lab b{color:var(--ink);letter-spacing:.04em}
+#wipe-in{width:100%;min-height:44px;font-size:16px;letter-spacing:.04em}.wipe-act{justify-content:flex-end;gap:8px;margin-top:4px}
 .acp-opt{display:grid;gap:3px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);transition:border-color var(--t-fast) ease,transform var(--t-press) var(--ease-out)}
 .acp-opt:hover{border-color:var(--accent)}
 .acp-opt:active{transform:scale(.98)}
@@ -3161,10 +3213,12 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     <button class="nav" data-view="focus" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="lbl">Focus</span></button>
     <button class="nav" data-view="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg><span class="lbl">Tasks</span></button>
     <button class="nav" data-view="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lbl">Calendar</span></button>
-    <button class="nav" data-view="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="lbl">Net</span></button>
-    <button class="nav" data-view="health"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span class="lbl">Health</span></button>
-    <button class="nav" data-view="themes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="16" cy="10" r="1.3" fill="currentColor"/><path d="M12 21c-1.5 0-2-1.5-1-2.5s.5-2.5-1-2.5"/></svg><span class="lbl">Themes</span></button>
+    <button class="nav" data-view="friends"><span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M22 21a6 6 0 0 0-5-5.9"/></svg><i class="nav-badge" id="fr-badge" hidden></i></span><span class="lbl">Friends</span></button>
+    <button class="nav nav-more" id="more-open" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mstack"><span class="mtab" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="lbl">More</span></button>
   </nav>
+  <div class="mscrim" id="mscrim" hidden></div>
+  <div class="mstack" id="mstack" role="menu" aria-label="More" hidden><button type="button" class="msi" role="menuitem" data-mgo="money" style="--c:#3ddc97"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 10 12l4 4 6-8"/><path d="M15 8h5v5"/></svg></i><span><b>Net</b><small>Spending and net worth</small></span></button><button type="button" class="msi" role="menuitem" data-mgo="health" style="--c:#ff6b8a"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></i><span><b>Health</b><small>Workouts, progress and calories</small></span></button><button type="button" class="msi" role="menuitem" data-mgo="themes" style="--c:#b39dff"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3 3h-2a2 2 0 0 0-1 3.7A2 2 0 0 1 12 21z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/></svg></i><span><b>Themes</b><small>Colours, fonts and backgrounds</small></span></button><button type="button" class="msi" role="menuitem" data-mgo="settings" style="--c:#ffc066"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></i><span><b>Settings</b><small>Language, sounds and backups</small></span></button></div>
+
 
   <main id="main-content" tabindex="-1">
     <div class="vibe-bar" id="vibe-bar" role="status" hidden><span id="vibe-bar-t"></span><button type="button" class="btn small" id="vibe-keep">Keep it</button><button type="button" class="btn ghost small" id="vibe-cancel">Cancel</button></div>
@@ -3185,12 +3239,6 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
       <h1 id="greet" data-sub="t-focus">Let's get to work</h1>
       <p class="sub" id="greet-sub" data-sub="focus">Pick a clock, put your phone down, go.</p>
       <div class="dd-sk-stage" aria-hidden="true"></div><!-- loading placeholder for the clock, shown only by the fast-start build -->
-      <section class="panel getapp" id="getapp" aria-labelledby="getapp-h" hidden>
-        <div class="ga-row"><span class="ga-ic" aria-hidden="true"></span><div class="ga-t"><b id="getapp-h">Get the Digital Dash app</b><span>Add it to your home screen. It opens full screen and works offline.</span></div>
-          <button type="button" class="icon-btn ga-x" id="getapp-x" aria-label="Not now" title="Not now"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div class="ga-acts"><button type="button" class="btn" id="getapp-go">Install</button></div>
-        <ol class="ga-steps" id="getapp-steps" hidden></ol>
-      </section>
       <div class="stage" id="stage">
         <div class="stage-top">
           <span class="stage-date" id="stage-date"></span>
@@ -3208,15 +3256,13 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
           <label><input type="checkbox" id="opt-24"> 24-hour</label>
           <label><input type="checkbox" id="opt-secs"> Seconds</label>
         </div>
+      <section class="panel getapp" id="getapp" aria-labelledby="getapp-h" hidden>
+        <div class="ga-row"><span class="ga-ic" aria-hidden="true"></span><div class="ga-t"><b id="getapp-h">Get the Digital Dash app</b><span>Add it to your home screen. It opens full screen and works offline.</span></div>
+          <button type="button" class="icon-btn ga-x" id="getapp-x" aria-label="Not now" title="Not now"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="ga-acts"><button type="button" class="btn" id="getapp-go">Install</button></div>
+        <ol class="ga-steps" id="getapp-steps" hidden></ol>
+      </section>
       </div>
-      <section class="panel room" id="room" aria-labelledby="rm-h" hidden>
-        <div class="rm-head"><div><h3 id="rm-h" aria-level="2">Study room</h3><p class="muted" id="rm-sub">Focus alongside friends. See who's working and start timers together.</p></div><div class="rm-hact" id="rm-hact"></div></div>
-        <div id="rm-body"></div>
-      </section>
-      <section class="panel room fr" id="friends" aria-labelledby="fr-h" hidden>
-        <div class="rm-head"><div><h3 id="fr-h" aria-level="2">Friends</h3><p class="muted" id="fr-sub">Add friends and see who focused most this week.</p></div><div class="rm-hact" id="fr-hact"></div></div>
-        <div id="fr-body"></div>
-      </section>
       <section class="panel jukebox" id="jukebox" aria-labelledby="jb-h">
         <div class="jb-head">
           <div><h3 id="jb-h" aria-level="2">Sounds</h3><p class="muted">Mix study music and background sounds. Made live in your browser, so it never repeats and nothing downloads.</p></div>
@@ -3236,10 +3282,24 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     </section>
 
     <!-- TASKS -->
+    <!-- FRIENDS -->
+    <section class="view" id="v-friends">
+      <h1 data-sub="t-friends">Friends</h1>
+      <p class="sub" data-sub="friends">Study together, send Dashes and keep your streaks going.</p>
+      <section class="panel room" id="room" aria-labelledby="rm-h" hidden>
+        <div class="rm-head"><div><h3 id="rm-h" aria-level="2">Study room</h3><p class="muted" id="rm-sub">Focus alongside friends. See who's working and start timers together.</p></div><div class="rm-hact" id="rm-hact"></div></div>
+        <div id="rm-body"></div>
+      </section>
+      <section class="panel room fr" id="friends" aria-labelledby="fr-h" hidden>
+        <div class="rm-head"><div><h3 id="fr-h" aria-level="2">Friends</h3><p class="muted" id="fr-sub">Add friends and see who focused most this week.</p></div><div class="rm-hact" id="fr-hact"></div></div>
+        <div id="fr-body"></div>
+      </section>
+      <section class="panel fr-none" id="fr-none" hidden><h3>Study with friends</h3><p class="muted">Study rooms, friends and Dashes need the account service, which isn't connected on this site yet.</p></section>
+    </section>
     <section class="view" id="v-tasks">
       <h1 data-sub="t-tasks">Tasks</h1>
       <p class="sub" data-sub="tasks">Sorted by urgency, then due date. The top one shows up on your clock.</p>
-      <div class="seg task-mode" id="task-mode" role="group" aria-label="Tasks, quick pad, week plan, courses or shopping"><button type="button" data-m="tasks" aria-pressed="true">Tasks</button><button type="button" data-m="pad" aria-pressed="false">Quick pad</button><button type="button" data-m="plan" aria-pressed="false">Week plan</button><button type="button" data-m="courses" aria-pressed="false">Courses and grades</button><button type="button" data-m="shop" aria-pressed="false">Shopping</button></div>
+      <div class="seg task-mode vtabs" id="task-mode" role="group" aria-label="Tasks, quick pad, week plan, courses or shopping"><button type="button" data-m="tasks" aria-pressed="true">Tasks</button><button type="button" data-m="pad" aria-pressed="false">Quick pad</button><button type="button" data-m="plan" aria-pressed="false">Week plan</button><button type="button" data-m="courses" aria-pressed="false">Courses and grades</button><button type="button" data-m="shop" aria-pressed="false">Shopping</button></div>
       <div class="pad" id="pad-pane" hidden>
         <form class="panel pad-cap" id="pad-form" autocomplete="off">
           <textarea id="pad-in" rows="2" maxlength="2000" placeholder="Jot something down. Paste or drop an image or link." aria-label="New note"></textarea>
@@ -3285,9 +3345,9 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
         </div>
       </form>
       <datalist id="courses"></datalist>
-      <div class="proj-bar" id="proj-bar" role="group" aria-label="Projects"></div>
+      <div class="tk-row"><div class="proj-bar" id="proj-bar" role="group" aria-label="Projects"></div><button type="button" class="tk-fbtn" id="tk-fbtn" aria-expanded="false" aria-controls="tk-filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="tk-flab">Filter</span></button></div>
       <div class="proj-head" id="proj-head" hidden></div>
-      <div class="filters">
+      <div class="filters" id="tk-filters" hidden>
         <div class="seg" id="task-filter" role="group" aria-label="Filter">
           <button data-f="open" aria-pressed="true">Open</button><button data-f="today" aria-pressed="false">Today</button><button data-f="done" aria-pressed="false">Done</button><button data-f="all" aria-pressed="false">All</button>
         </div>
@@ -3306,7 +3366,7 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     <section class="view" id="v-calendar">
       <h1 data-sub="t-calendar">Calendar</h1>
       <p class="sub" data-sub="calendar">Events you add plus any task with a due date.</p>
-      <div class="seg cal-mode" id="cal-mode" role="group" aria-label="Calendar view"><button type="button" data-m="month" aria-pressed="true">Month</button><button type="button" data-m="week" aria-pressed="false">Week review</button><button type="button" data-m="mrev" aria-pressed="false">Month review</button></div>
+      <div class="seg cal-mode vtabs" id="cal-mode" role="group" aria-label="Calendar view"><button type="button" data-m="month" aria-pressed="true">Month</button><button type="button" data-m="week" aria-pressed="false">Week review</button><button type="button" data-m="mrev" aria-pressed="false">Month review</button></div>
       <div class="week" id="week" hidden></div>
       <div class="week" id="mrev" hidden></div>
       <div class="cal" id="cal-month">
@@ -3351,7 +3411,7 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     <section class="view" id="v-money">
       <h1 data-sub="t-money">Net</h1>
       <p class="sub" data-sub="money">Track what you spend each week and where it goes, next to your net worth.</p>
-      <div class="seg mtabs" id="m-tabs" role="group" aria-label="Show"><button type="button" data-mt="spend" aria-pressed="true">Spending</button><button type="button" data-mt="nw" aria-pressed="false">Net worth</button></div>
+      <div class="seg mtabs vtabs" id="m-tabs" role="group" aria-label="Show"><button type="button" data-mt="spend" aria-pressed="true">Spending</button><button type="button" data-mt="nw" aria-pressed="false">Net worth</button></div>
       <div class="msplit" id="msplit" data-tab="spend">
       <div class="mcol mcol-sp">
       <div class="sp-head"><h2 class="sec">Spending</h2>
@@ -3427,7 +3487,7 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     <section class="view" id="v-health">
       <h1 data-sub="t-health">Health</h1>
       <p class="sub" data-sub="health">Log your workouts, see what to lift next and track your progress. Everything saves as you go.</p>
-      <div class="seg hl-mode" id="hl-mode" role="group" aria-label="Gym"><button type="button" data-hm="log" aria-pressed="true">Workout</button><button type="button" data-hm="progress" aria-pressed="false">Progress</button><button type="button" data-hm="body" aria-pressed="false">Body and calories</button></div>
+      <div class="seg hl-mode vtabs" id="hl-mode" role="group" aria-label="Gym"><button type="button" data-hm="log" aria-pressed="true">Workout</button><button type="button" data-hm="progress" aria-pressed="false">Progress</button><button type="button" data-hm="body" aria-pressed="false">Body and calories</button></div>
       <div id="gym-body"></div>
       <div id="meal-body" hidden></div>
       <datalist id="gym-ex-list"></datalist><datalist id="food-list"></datalist>
@@ -3647,6 +3707,16 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
     <div class="acd-top"><h2 id="arch-h">Archive</h2><button class="icon-btn" type="button" data-ar="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="acd-body" id="arch-body"></div>
   </div>
+</dialog>
+<dialog class="acd acd-sm wipe-d" id="wipe-d" aria-labelledby="wipe-h">
+  <div class="acd-in"><div class="acd-top"><h2 id="wipe-h">Erase everything?</h2><button class="icon-btn" type="button" data-wipe="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form class="acd-body" id="wipe-f" autocomplete="off">
+    <p class="wipe-warn">This deletes all your tasks, events, money accounts, widgets, notes and settings<span id="wipe-acct" hidden> on this device and in your account</span>. It can't be undone.</p>
+    <button type="button" class="btn ghost" data-wipe="backup">Save a backup file first</button>
+    <label class="wipe-lab" for="wipe-in">To confirm, type <b id="wipe-word">ERASE</b></label>
+    <input type="text" id="wipe-in" autocapitalize="characters" spellcheck="false" enterkeyhint="done" aria-describedby="wipe-h">
+    <div class="ac-row wipe-act"><button type="button" class="btn ghost" data-wipe="close">Cancel</button><button type="submit" class="btn danger" id="wipe-go" disabled>Erase everything</button></div>
+  </form></div>
 </dialog>
 <dialog class="acd acd-sm" id="news" aria-labelledby="news-h">
   <div class="acd-in"><div class="acd-top"><h2 id="news-h">What's new</h2><button class="icon-btn" type="button" data-news="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -4469,7 +4539,6 @@ function buildThemes(){
   $("#hide-nw").addEventListener("change",e=>{setPrivacy(e.target.checked);});
   $("#export").addEventListener("click",()=>{$("#backup").value=JSON.stringify(S,null,1);$("#backup").select();toast("Backup ready to copy");});
   $("#import").addEventListener("click",()=>{try{const d=JSON.parse($("#backup").value);if(!d||typeof d!=="object")throw 0;merge(d);save();buildSkins();renderAll();toast("Backup restored");}catch(e){toast("That backup isn't valid JSON");}});
-  $("#wipe").addEventListener("click",()=>{if(confirm("Erase all tasks, events, accounts, widgets and settings? This can't be undone.")){S=structuredClone(DEFAULT);bgData="";try{localStorage.removeItem(BGK);}catch(e){}save();buildSkins();renderAll();renderPresets();toast("Everything erased");}});
   $("#refract").addEventListener("change",e=>{S.settings.refract=e.target.checked;save();lgRefractAll();});
   // presets
   $("#pr-form").addEventListener("submit",e=>{e.preventDefault();savePreset($("#pr-name").value);$("#pr-name").value="";});
@@ -4619,14 +4688,15 @@ window.addEventListener("resize",()=>{clearTimeout(window.__rz);window.__rz=setT
 /* ---------- navigation ---------- */
 let curView="focus";
 function show(v){
-  if(v!=="focus"&&document.documentElement.classList.contains("rm-zoomed"))rmZoomOff(); /* the zoomed room lives on Focus: leaving it ends zoom, or the dock and scrolling stay off */
+  if(v!=="friends"&&document.documentElement.classList.contains("rm-zoomed"))rmZoomOff(); /* the zoomed room lives on Friends: leaving it ends zoom, or the dock and scrolling stay off */
   const same=v===curView;curView=v;
   $$(".view").forEach(s=>{const on=s.id==="v-"+v;if(!(same&&on))s.classList.toggle("on",on);});
-  $$(".nav").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v));
+  moreClose(true);
+  $$(".nav").forEach(b=>b.setAttribute("aria-current",b.dataset.view?b.dataset.view===v:MORE_VIEWS.includes(v)));
+  if(v==="friends")frNoneCheck();
   moveInd();
   if(v==="themes"||v==="settings")ensureThemes();
   {const g=$("#set-open");if(g)g.setAttribute("aria-current",v==="settings"?"page":"false");}
-  if(railInd)railInd.classList.toggle("gone",v==="settings");
   if(v==="themes"){loadFonts(UIF.map(f=>f[4]).concat(CLF.map(f=>f[4])));fitFontPreviews();}
   thPreview(v==="themes");
   if(v==="calendar"){renderCal();renderWeek();renderMonthRev();} if(v==="money"){renderMoney();if(!same)drawChart();} if(v==="tasks")renderTasks();if(v==="health")renderHealth();
@@ -4637,7 +4707,7 @@ function show(v){
    only does what's on screen. Calling the draw function directly still works any time. */
 function whenNear(sel,fn){const el=$(sel);if(!el)return;if(!("IntersectionObserver" in window)){fn();return;}
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fn();}},{root:$("main"),rootMargin:"150px 0px"});io.observe(el);}
-const VIEWS=["focus","tasks","calendar","money","health","themes","settings"];
+const VIEWS=["focus","friends","tasks","calendar","money","health","themes","settings"];const MORE_VIEWS=["money","health","themes","settings"];
 /* Themes is split into tabs (Looks, Colours, Background, Fonts, Style, Motion) under the pinned preview.
    thTab(k) switches; thGo(sel) opens whichever tab or page holds an element and scrolls to it. */
 const TH_TABS=["looks","colours","background","fonts","style","motion"];let thCur="looks";
@@ -4656,6 +4726,39 @@ $("#th-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tht]"
 $("#th-tabs").addEventListener("keydown",e=>{const i=TH_TABS.indexOf(thCur);let n=-1;
   if(e.key==="ArrowRight")n=(i+1)%TH_TABS.length;else if(e.key==="ArrowLeft")n=(i+TH_TABS.length-1)%TH_TABS.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=TH_TABS.length-1;
   if(n>=0){e.preventDefault();thTab(TH_TABS[n],true);}});
+/* More (dock): Net, Health, Themes and Settings rise out of the button as a stack of pills. Springs open,
+   snaps shut, closes on Escape, a tap outside, choosing something or tapping More again. */
+let moreOn=false;
+{const sp=(z,resp)=>{const w=2*Math.PI/resp,wd=w*Math.sqrt(1-z*z),T=Math.min(1.2,4/(z*w)),n=40,pts=[];for(let k=0;k<=n;k++){const t=T*k/n;pts.push(+(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+(z*w/wd)*Math.sin(wd*t))).toFixed(4));}pts[n]=1;return [`linear(${pts.join(",")})`,T];};
+  const [e,T]=sp(.7,.46);try{if(CSS.supports("transition-timing-function",e)){document.documentElement.style.setProperty("--spring",e);document.documentElement.style.setProperty("--spring-d",T.toFixed(2)+"s");}}catch(err){}}
+function moreOpen(){const m=$("#mstack"),b=$("#more-open");if(!m||!b)return;moreOn=true;
+  const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,W=document.documentElement.clientWidth,pw=Math.min(252,W-24);
+  const right=Math.max(12,Math.min(W-cx-pw/2-0,W-pw-12)),rx=Math.max(12,W-cx-30);
+  [...m.children].forEach((el,i,a)=>{const k=a.length-1-i,y=cy-(r.height/2+38+k*64);el.style.setProperty("--rx",Math.min(rx,W-pw-12)+"px");el.style.setProperty("--ty",(y-27)+"px");el.style.setProperty("--from",(cy-y)+"px");el.style.setProperty("--i",k);el.style.width=pw+"px";});
+  m.hidden=false;$("#mscrim").hidden=false;void m.offsetWidth;m.classList.add("on");$("#mscrim").classList.add("on");document.documentElement.classList.add("more-open");
+  b.setAttribute("aria-expanded","true");b.classList.add("open");setTimeout(()=>{if(moreOn){const f=m.querySelector(".msi:last-child");if(f)f.focus({preventScroll:true});}},90);}
+function moreClose(quiet){if(!moreOn)return;moreOn=false;const m=$("#mstack"),b=$("#more-open");m.classList.remove("on");$("#mscrim").classList.remove("on");document.documentElement.classList.remove("more-open");
+  b.setAttribute("aria-expanded","false");b.classList.remove("open");if(!quiet&&m.contains(document.activeElement))b.focus({preventScroll:true});
+  clearTimeout(moreClose.t);moreClose.t=setTimeout(()=>{if(!moreOn){m.hidden=true;$("#mscrim").hidden=true;}},320);}
+$("#more-open").addEventListener("click",()=>moreOn?moreClose():moreOpen());
+$("#mscrim").addEventListener("click",()=>moreClose());
+$("#mstack").addEventListener("click",e=>{const b=e.target.closest("[data-mgo]");if(!b)return;const v=b.dataset.mgo;show(v);try{history.pushState(null,"","#"+v);}catch(err){}});
+$("#mstack").addEventListener("keydown",e=>{const it=[...$("#mstack").children],i=it.indexOf(document.activeElement);
+  if(e.key==="Escape"){e.preventDefault();moreClose();}else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();const n=(i+(e.key==="ArrowDown"?1:-1)+it.length)%it.length;it[n].focus();}
+  else if(e.key==="Tab"){moreClose(true);}});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&moreOn)moreClose();});
+addEventListener("resize",()=>{if(moreOn)moreClose(true);});
+/* section tabs (Tasks, Calendar, Net, Health): the chosen tab slides into view on narrow screens */
+$$(".seg.vtabs").forEach(t=>{const end=()=>{if(t.clientWidth)t.classList.toggle("end",t.scrollLeft+t.clientWidth>=t.scrollWidth-4);};t.addEventListener("scroll",end,{passive:true});if("ResizeObserver" in window){const vro=new ResizeObserver(end);vro.observe(t);}
+  t.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||t.scrollWidth<=t.clientWidth)return;t.scrollTo({left:Math.max(0,b.offsetLeft-t.clientWidth/2+b.offsetWidth/2),behavior:reduced?"auto":"smooth"});});requestAnimationFrame(end);});
+/* Friends page: a note when the account service isn't there, so the page is never blank */
+function frNoneCheck(){const n=$("#fr-none");if(n)n.hidden=!($("#room").hidden&&$("#friends").hidden);}
+{const mo=new MutationObserver(frNoneCheck);["#room","#friends"].forEach(q=>{const el=$(q);if(el)mo.observe(el,{attributes:true,attributeFilter:["hidden"]});});}
+/* Tasks: Open/Today/Done/All and the sort order live behind one Filter button, which says what's on */
+function tkFLabel(){const f=$("#task-filter [aria-pressed=true]"),so=$("#task-sort [aria-pressed=true]"),l=$("#tk-flab"),b=$("#tk-fbtn");if(!l||!b)return;
+  if(!l.dataset.def)l.dataset.def=l.textContent;const on=(f&&f.dataset.f!=="open")||(so&&so.dataset.s!=="auto");l.textContent=on?[f&&f.dataset.f!=="open"?f.textContent:"",so&&so.dataset.s!=="auto"?so.textContent:""].filter(Boolean).join(" · "):(l.dataset.def||"Filter");b.classList.toggle("on",!!on);}
+$("#tk-fbtn").addEventListener("click",()=>{const p=$("#tk-filters"),b=$("#tk-fbtn"),o=p.hidden;p.hidden=!o;b.setAttribute("aria-expanded",o);});
+["#task-filter","#task-sort"].forEach(q=>$(q).addEventListener("click",()=>setTimeout(tkFLabel,0)));
 $("#set-open").addEventListener("click",()=>{const v=curView==="settings"?"focus":"settings";show(v);try{history.pushState(null,"","#"+v);}catch(e){}});
 /* Live preview in Themes: move the real #stage (clock, date, Up next, clock background) into the pinned slot
    while Themes is open, and back to its place on Focus otherwise. Moving keeps every listener and timer. */
@@ -4671,7 +4774,7 @@ $("#th-prev-x").addEventListener("click",()=>{S.settings.thPrev=S.settings.thPre
 if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||""))document.documentElement.classList.add("pc"); // shortcut hint: Ctrl K vs ⌘K
 // Tabs live in the URL hash (#tasks): refresh keeps your place, Back returns to the previous tab, links can point at a tab
 // The URL update is best effort: sandboxed previews (srcdoc iframes) refuse pushState, and that must never block switching tabs
-$$(".nav").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.view;show(v);if(location.hash.slice(1)!==v){try{history.pushState(null,"","#"+v);}catch(e){}}}));
+$$(".nav[data-view]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.view;show(v);if(location.hash.slice(1)!==v){try{history.pushState(null,"","#"+v);}catch(e){}}}));
 window.addEventListener("popstate",()=>{const v=location.hash.slice(1);if(shortcutLink(v))return;if(v==="week"||v==="month-review"){show("calendar");setCalMode(v==="week"?"week":"mrev",true);return;}show(VIEWS.includes(v)?v:"focus");});
 /* Home screen shortcuts (long-press the app icon): #new-task, #start-focus, #today */
 function shortcutLink(v){
@@ -6530,14 +6633,14 @@ function cmdResults(q){
   const R=[],raw=q.trim(),lq=raw.toLowerCase();
   const go=(v,label,fn)=>R.push({ic:"go",label,hint:"Go",run:fn||(()=>{if(VIEWS.includes(v)){show(v);try{history.pushState(null,"","#"+v);}catch(e){}}})});
   if(!raw){
-    go("focus","Focus");go("tasks","Tasks");R.push({ic:"go",label:"Week plan",hint:"Go",run:()=>shortcutLink("plan")});go("calendar","Calendar");R.push({ic:"go",label:"Week review",hint:"Go",run:()=>{show("calendar");setCalMode("week");}});go("money","Net");R.push({ic:"go",label:"Gym",hint:"Go",run:()=>shortcutLink("gym")});R.push({ic:"go",label:"Gym progress",hint:"Go",run:()=>shortcutLink("gym-progress")});R.push({ic:"go",label:"BMI and calories",hint:"Go",run:()=>shortcutLink("bmi")});go("themes","Themes");go("settings","Settings");
+    go("focus","Focus");go("tasks","Tasks");R.push({ic:"go",label:"Week plan",hint:"Go",run:()=>shortcutLink("plan")});go("calendar","Calendar");R.push({ic:"go",label:"Week review",hint:"Go",run:()=>{show("calendar");setCalMode("week");}});go("money","Net");R.push({ic:"go",label:"Gym",hint:"Go",run:()=>shortcutLink("gym")});R.push({ic:"go",label:"Gym progress",hint:"Go",run:()=>shortcutLink("gym-progress")});R.push({ic:"go",label:"BMI and calories",hint:"Go",run:()=>shortcutLink("bmi")});go("friends","Friends");go("themes","Themes");go("settings","Settings");
     R.push({ic:"sound",label:JB.playing?"Pause sounds":"Play sounds",hint:"Sounds",run:()=>JB.playing?jbPause():jbPlay()});
     R.push({ic:"misc",label:"Try: gym tomorrow 5pm high · timer 40 · play rain · theme midnight",hint:"",run:()=>{}});
     return R;
   }
   let m;
   // navigation
-  const NAV={focus:"focus",clock:"focus",tasks:"tasks",todo:"tasks",calendar:"calendar",cal:"calendar",net:"money",health:"health","net worth":"money",money:"money",networth:"money",themes:"themes",theme:"themes",settings:"settings",preferences:"settings",language:"settings",currency:"settings",backup:"settings",reminders:"settings"};
+  const NAV={focus:"focus",clock:"focus",tasks:"tasks",todo:"tasks",calendar:"calendar",cal:"calendar",net:"money",health:"health","net worth":"money",money:"money",networth:"money",themes:"themes",theme:"themes",friends:"friends",friend:"friends",room:"friends",rooms:"friends",dashes:"friends",settings:"settings",preferences:"settings",language:"settings",currency:"settings",backup:"settings",reminders:"settings"};
   if(/^(?:go(?: to)?|open|show|start)?\s*(?:the )?(?:gym|workout|lift(?:ing)?|gym tracker)$/.test(lq))R.push({ic:"go",label:"Gym",hint:"Go",run:()=>shortcutLink("gym")});
   if(/^(?:go(?: to)?|open|show)?\s*(?:my )?(?:bmi|calories|calorie calc(?:ulator)?|tdee|bmr|maintenance|cut|bulk|cut or bulk|body)$/.test(lq))R.push({ic:"go",label:"BMI and calories",hint:"Go",run:()=>shortcutLink("bmi")});
   if(/^(?:go(?: to)?|open|show)?\s*(?:gym |lift |my )?(?:progress|prs?|personal records?|plates?|plate calc(?:ulator)?|bodyweight)$/.test(lq))R.push({ic:"go",label:/plate/.test(lq)?"Plate calculator":"Gym progress",hint:"Go",run:()=>shortcutLink(/plate/.test(lq)?"gym":"gym-progress")});
@@ -6551,7 +6654,7 @@ function cmdResults(q){
   }
   if((m=raw.match(/^(?:note|jot|memo|sticky)\s+(.+)/i))){const txt=m[1].trim();R.push({ic:"note",label:`Add to Quick pad: ${txt}`,hint:"Note",run:()=>padNew(txt)});}
   if(/^(?:quick ?pad|notes?|sticky notes?|pad)$/.test(lq))R.push({ic:"go",label:"Quick pad",hint:"Go",run:()=>{show("tasks");setTaskMode("pad");}});
-  if(/^(room|study room|study with|create room|join room)/.test(lq)){const c=rmClean(lq.replace(/^(join )?(study )?room/,""));R.push({ic:"go",label:c.length===6?`Join room ${rmFmt(c)}`:"Study room",hint:"Go",run:()=>{show("focus");if(c.length===6)rmJoin(c);setTimeout(()=>$("#room").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}),60);}});}
+  if(/^(room|study room|study with|create room|join room)/.test(lq)){const c=rmClean(lq.replace(/^(join )?(study )?room/,""));R.push({ic:"go",label:c.length===6?`Join room ${rmFmt(c)}`:"Study room",hint:"Go",run:()=>{show("friends");if(c.length===6)rmJoin(c);setTimeout(()=>$("#room").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}),60);}});}
   if(/^(?:send (?:a )?)?dash(?: streaks?)?$|^streaks?$|^dash (?:a )?friend$/.test(lq))R.push({ic:"go",label:"Send a Dash",hint:"Open",run:()=>{rmDashOpen();}});
   if(/^(grades?|courses?|marks?|gpa)$/.test(lq))R.push({ic:"go",label:"Courses and grades",hint:"Go",run:()=>{show("tasks");setTaskMode("courses");}});
   if(/^(goals?|savings?)$/.test(lq))R.push({ic:"go",label:"Money goals",hint:"Go",run:()=>{show("money");setTimeout(()=>$("#goals").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"}),60);}});
@@ -8292,7 +8395,7 @@ function rmRender(note){
 }
 function rmTick(){
   {const z=document.documentElement.classList.contains("rm-zoomed"),sec=$("#room");
-    if(z&&(!RM.ch||!RM.zoom||curView!=="focus"||!sec||sec.hidden||!sec.classList.contains("zoom"))&&!(sec&&sec._za))rmZoomOff();}
+    if(z&&(!RM.ch||!RM.zoom||curView!=="friends"||!sec||sec.hidden||!sec.classList.contains("zoom"))&&!(sec&&sec._za))rmZoomOff();}
   if(!RM.ch)return;
   if(T.running&&RM.peers.length<2)RM.aloneX=RM.code; /* you've started studying at your own table: no more "just you" card here */
   const met=typeof dayMet==="function"&&dayMet(dkey(new Date()));if(met&&RM.met===false)RM.gd=Date.now();RM.met=!!met;
@@ -8578,7 +8681,7 @@ function rmDemo(){
     ()=>Object.assign(P("d5"),{a:"away"}),
     ()=>Object.assign(P("d4"),{aw:null,v:"plan"})];
   RM.demoT=setInterval(()=>{if(document.hidden)return;script[step++%script.length]();rmRender();},6500);
-  const sec=$("#room");rmRender();if(sec){sec.hidden=false;setTimeout(()=>sec.scrollIntoView({block:"center"}),400);}
+  const sec=$("#room");show("friends");rmRender();if(sec){sec.hidden=false;setTimeout(()=>sec.scrollIntoView({block:"center"}),400);}
 }
 
 /* ---------- study room chat ----------
@@ -8908,7 +9011,7 @@ function rmGotInvite(p){
   const f=RM.demo?(RM.demoFr||[]).find(x=>x.user_id===from):(FR.list||[]).find(x=>x.user_id===from&&x.state==="friend");
   if(!f||code.length!==6||Math.abs(Date.now()-at)>3e5||RM.code===code)return;
   if(p.ok===true&&RM.asked[from]&&Date.now()-RM.asked[from]<3e5){delete RM.asked[from];toast(`${f.name||"A friend"} let you in`);
-    if(RM.demo){rmMini();return;}if(!rmOkJoin(f.name))return;rmJoin(code);const r=$("#room");if(r)r.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});return;}
+    if(RM.demo){rmMini();return;}if(!rmOkJoin(f.name))return;rmJoin(code);if(curView!=="friends")show("friends");const r=$("#room");if(r)r.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});return;}
   RM.inv=[{from,name:f.name||"A friend",avatar:f.avatar||"",code,at:Date.now()}].concat(RM.inv.filter(x=>x.from!==from)).slice(0,3);
   const msg=`${f.name||"A friend"} invited you to study`;toast(msg,{label:"Join",run:()=>rmAccept(from)});
   if(document.hidden&&typeof Notification!=="undefined"&&Notification.permission==="granted")try{new Notification("Digital Dash",{body:T_(msg),icon:"/digital-dash-icon-192.png",tag:"dd-invite-"+from});}catch(e){}
@@ -8918,7 +9021,7 @@ function rmAccept(from){
   const i=RM.inv.find(x=>x.from===from);if(!i)return;RM.inv=RM.inv.filter(x=>x!==i);
   if(RM.demo){toast("This is a demo invite. In a real one you'd join their room now.");rmRender();return;}
   if(!rmOkJoin(i.name)){RM.inv.unshift(i);rmRender();return;}
-  rmJoin(i.code);const s=$("#room");if(s)s.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});
+  rmJoin(i.code);if(curView!=="friends")show("friends");const s=$("#room");if(s)s.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});
 }
 function rmInvCards(){ /* invites waiting for you, at the top of the study room */
   const sec=$("#room");if(!sec)return;let box=$("#rm-invites");
@@ -9096,7 +9199,7 @@ function rmDashClick(e){
   if(a==="close")d.close();
   else if(a==="photo-x")rmDashPhotoClear();
   else if(a==="signin"){d.close();acOpen();}
-  else if(a==="friends"){d.close();show("focus");if(RM.zoom)rmZoomOff();const f=$("#friends");if(f)f.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});}
+  else if(a==="friends"){d.close();show("friends");if(RM.zoom)rmZoomOff();const f=$("#friends");if(f)f.scrollIntoView({block:"start",behavior:rmq.matches?"auto":"smooth"});}
   else if(a==="mood"){const on=RM.dash.mood!==b.dataset.v;RM.dash.mood=on?b.dataset.v:"";$$('#dash-d [data-dd="mood"]').forEach(x=>x.setAttribute("aria-pressed",on&&x===b));const c=$("#dash-chip");if(c)c.textContent=rmDashChipTxt();}
   else if(a==="all"){const all=$$('#dash-d [data-dd="to"]').slice(0,20),every=all.every(x=>x.checked);all.forEach(x=>{x.checked=!every;every?RM.dash.to.delete(x.value):RM.dash.to.add(x.value);});rmDashGo();}
 }
@@ -9142,7 +9245,7 @@ function rmGotDash(p){ /* a friend says they sent you a Dash: fetch it (at most 
     if(fresh.length===1)toast(fresh[0].has_photo?T_(`${fresh[0].name||"A friend"} sent you a photo Dash`):T_(`${fresh[0].name||"A friend"} sent you a Dash`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});
     else if(fresh.length>1)toast(T_(`${fresh.length} new Dashes`),{label:T_("View"),run:()=>rmDashView(fresh[0].id)});},wait);
 }
-function rmDashView(id){show("focus");if(RM.zoom)rmZoomOff();RM.dash.exp=id;rmDashSeen(id);rmDashPaint();const el=$(`#fr-dash [data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
+function rmDashView(id){show("friends");if(RM.zoom)rmZoomOff();RM.dash.exp=id;rmDashSeen(id);rmDashPaint();const el=$(`#fr-dash [data-id="${CSS.escape(id)}"]`);if(el)el.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
 function rmDashSeen(id){const d=RM.dash.inbox.find(x=>x.id===id);if(!d||d.opened_at)return;d.opened_at=new Date().toISOString();rmDashRpc("dash_dash_open",{p_id:id}).catch(()=>{});}
 function rmDashCard(d){
   const f={user_id:d.sender,name:d.name},mood=RM_MOODS.find(m=>m[0]===d.mood),exp=RM.dash.exp===d.id;
@@ -9162,6 +9265,7 @@ function rmDashTray(){ /* the Dashes tray in the Friends panel: what friends sen
     ${inb.length?`<ol class="dash-list">${inb.slice(0,20).map(rmDashCard).join("")}</ol>`:`<p class="dash-empty">Tell a friend what you're working on. When you both send one every day, your streak grows.</p>`}</section>`;
 }
 function rmDashPaint(){
+  {const nb=$("#fr-badge");if(nb){const n=(RM.dash.inbox||[]).filter(d=>!d.opened_at).length;nb.hidden=!n;nb.textContent=n>9?"9+":String(n);const fb=nb.closest(".nav");if(fb)fb.setAttribute("aria-label",n?T_(n===1?"Friends, 1 new Dash":`Friends, ${n} new Dashes`):T_("Friends"));}}
   const w=$("#fr-dashw");if(w){const h=rmDashTray();if(w._html!==h){const f=document.activeElement,k=f&&w.contains(f)?f.dataset.fr+"|"+(f.dataset.id||""):"";w._html=h;w.innerHTML=h;
     if(k){const [a,i]=k.split("|"),n=w.querySelector(`[data-fr="${a}"]${i?`[data-id="${CSS.escape(i)}"]`:""}`);if(n)n.focus({preventScroll:true});}}}
   $$("#friends [data-fl]").forEach(s=>{const h=rmFlame(s.dataset.fl);if(s._h!==h){s._h=h;s.innerHTML=h;}});
@@ -9518,7 +9622,7 @@ async function frAdd(code,fromLink){
   else if(c.replace(/[^A-Za-z0-9_]/g,"").length<3){toast("Type their username or friend code");return;}
   try{const r=await frRpc("dash_friend_add",{p_code:c.slice(0,24)});
     const msg={sent:"Request sent. You'll both see each other once they accept",accepted:"You're now friends",already:"You're already friends",pending:"Your request is still waiting",self:FR.old?"That's your own code":"That's you",not_found:FR.old?"No one has that code. Check it and try again":"No one has that username or code. Check it and try again",too_many:"You have a lot of requests waiting. Cancel some first",no_profile:"Set your name first"}[r]||"Done";
-    toast(msg);if(fromLink&&r!=="self")show("focus");
+    toast(msg);if(fromLink&&r!=="self")show("friends");
     [FR.list,FR.board]=await Promise.all([frRpc("dash_friends_list"),frRpc("dash_leaderboard",{p_week:frWeek(FR.wk)})]);FR.state="ok";
   }catch(e){toast(FR.missing?"Friends isn't switched on for this site yet":"Couldn't send that. Check your connection.");}
   frRender();
@@ -9601,7 +9705,7 @@ function rmInit(){
   if(inv&&fc.length===8)RM.invF=fc; /* who invited you, so you can choose to add them as a friend */
   rmRender();
   const code=inv||st.code;if(!code)return;
-  if(inv)RM.viaLink=inv;
+  if(inv){RM.viaLink=inv;show("friends");try{history.replaceState(null,"",location.pathname+location.search+"#friends");}catch(e){}}
   if(rmMe().name){if(!inv||rmOkJoin())rmJoin(code);}
   else{RM.pend=code;rmRender();if(inv){const r=$("#room");if(r)setTimeout(()=>{r.scrollIntoView({block:"center"});const n=$("#rm-name");if(n)n.focus({preventScroll:true});},300);}}
 }
@@ -9645,7 +9749,7 @@ $("#room").addEventListener("click",e=>{
   else if(a==="recapx"){RM.rcAsk=false;rmInvCards();}
   else if(a==="addf"){const c=RM.invF;RM.invFx=true;rmInvCards();
     if(!AC.user){FR.code=c;toast("Sign in to add friends");acOpen();}
-    else if(!FR.prof){FR.code=c;frRender();const f=$("#friends");if(f)f.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
+    else if(!FR.prof){FR.code=c;frRender();if(curView!=="friends")show("friends");const f=$("#friends");if(f)f.scrollIntoView({block:"center",behavior:rmq.matches?"auto":"smooth"});}
     else frAdd(c,true);}
   else if(a==="addfx"){RM.invFx=true;rmInvCards();}
   else if(a==="emptyx"){RM.empty=false;rmInvCards();}
@@ -10459,6 +10563,19 @@ function newsGo(go){
   else if(go==="install"){at("focus");if(typeof gaPhone==="function"&&gaPhone()){lsSet("dd.getapp",null);gaRender();setTimeout(()=>{const c=$("#getapp");if(c)c.scrollIntoView({block:"center"});},120);}
     else if(installEvt){$("#install-app").click();}else toast("On your phone, open digitaldashdaily.com and tap Get the app. On a computer, use your browser's Install button in the address bar.");}
 }
+/* Erase everything: a dialog that offers a backup file and only erases once you type the word shown (ERASE, or its translation) */
+function wipeOpen(){const d=$("#wipe-d"),i=$("#wipe-in");i.value="";$("#wipe-go").disabled=true;$("#wipe-acct").hidden=!(typeof AC!=="undefined"&&AC&&AC.user);
+  try{d.showModal();}catch(e){d.setAttribute("open","");}setTimeout(()=>i.focus(),50);}
+function wipeOk(){const w=($("#wipe-word").textContent||"ERASE").trim().toLowerCase(),v=$("#wipe-in").value.trim().toLowerCase();return !!v&&(v===w||v==="erase");}
+function wipeBackup(){try{const t=new Date(),n=`digital-dash-backup-${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}.json`;
+  const u=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Backup file saved");}
+  catch(e){toast("Couldn't save the file. Use Show backup and copy it instead");}}
+$("#wipe").addEventListener("click",wipeOpen);
+$("#wipe-in").addEventListener("input",()=>{$("#wipe-go").disabled=!wipeOk();});
+$("#wipe-d").addEventListener("click",e=>{const b=e.target.closest("[data-wipe]");if(!b){if(e.target===e.currentTarget)e.currentTarget.close();return;}
+  if(b.dataset.wipe==="close")$("#wipe-d").close();else if(b.dataset.wipe==="backup")wipeBackup();});
+$("#wipe-f").addEventListener("submit",e=>{e.preventDefault();if(!wipeOk())return;$("#wipe-d").close();
+  S=structuredClone(DEFAULT);bgData="";try{localStorage.removeItem(BGK);}catch(err){}save();buildSkins();renderAll();renderPresets();toast("Everything erased");});
 $("#news").addEventListener("click",e=>{const g=e.target.closest("[data-newsgo]");if(g){newsGo(g.dataset.newsgo);return;}if(e.target.closest("[data-news=close]"))try{$("#news").close();}catch(err){}});
 $("#news-open").addEventListener("click",()=>newsOpen(true));
 /* ---------- projects ----------
