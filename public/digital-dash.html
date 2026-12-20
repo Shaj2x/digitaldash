@@ -348,9 +348,18 @@ html.lg .addbar .addmore input[type=text]{background:var(--glass-tint);border-co
 .news-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .news-l li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--panel2)}
 .news-l .ni{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-size:17px}
-.news-l b{display:block;font-size:15px}
+.news-l b{display:block;font-size:15px;color:var(--ink)}
 .news-l span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
-.news-when{margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.news-when{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.news-day{border-top:1px solid var(--line)}.news-day:first-child{border-top:0}
+.news-day summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 2px;cursor:pointer;list-style:none}
+.news-day summary::-webkit-details-marker{display:none}
+.news-day summary::after{content:"";width:8px;height:8px;margin-left:auto;margin-right:4px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s var(--ease-out,ease)}
+.news-day[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.news-day summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.news-day[open] .news-when{color:var(--ink)}
+.news-n{font-size:12.5px;color:var(--muted);padding:2px 8px;border-radius:999px;background:var(--panel2)}
+.news-day .news-l{padding:2px 0 14px}
 .proj-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 0}
 .proj-head h2{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
 .proj-head h2 .pdot{width:12px;height:12px}
@@ -10537,7 +10546,26 @@ whenNear("#spx",()=>{lfSeen=true;lfRender();});if(lfKey()&&spS().lfm)lfFetch();
    NEWS lists releases, newest first. Each update, add an entry at the top with a new id (a date works). People who
    used the app before see the new entries once in a dialog (the last one seen is S.settings.news, so it syncs across
    devices); new people get the welcome tour instead and start caught up. Also in the command bar and Themes. */
-var NEWS=[{id:"2026-10-24",when:"October 2026",items:[
+var NEWS=[
+ {id:"2026-12-20",when:"December 20",items:[
+  ["👥","A Friends tab","Study rooms, your friends and Dashes have their own tab, with a badge when someone sends you a Dash.","friends"],
+  ["🧭","Easier to get around","Net, Health, Themes and Settings are under More, and every page uses the same tabs.","more"],
+  ["🎨","Themes in tabs","Looks, Colours, Background, Fonts, Style and Motion, with the live preview always on screen.","themes"],
+  ["⚙️","A Settings page","Language, sounds, reminders and backups have their own page. Tap the gear at the top.","settings"]]},
+ {id:"2026-12-19",when:"December 19",items:[
+  ["🔥","Dash Streaks","Tell a friend what you're working on. Send each other a Dash every day to grow a streak.","dash"],
+  ["📷","Photo Dashes","Add a photo to a Dash. Each friend can open it once, then it's gone.","dash"],
+  ["📝","Notes and table themes","Pass notes at your study table, pick a theme and invite people with a link or QR code.","friends"]]},
+ {id:"2026-12-15",when:"December 15",items:[
+  ["📚","Study rooms","Sit at a live study table with friends, chat, and ask to join when friends are studying.","friends"]]},
+ {id:"2026-11-29",when:"November 29",items:[
+  ["🎯","Daily focus goal","Set how much you want to focus each day, keep a streak with a weekly freeze, and see 26 weeks of history.","goal"],
+  ["🖼️","Shareable week cards","Share your week as a card in Clean, Clock or Sticky note style, on your own background.","share"]]},
+ {id:"2026-11-26",when:"November 26",items:[
+  ["🌊","Silk background","A flowing live background with its own styles and colours.","silk"]]},
+ {id:"2026-11-24",when:"November 24",items:[
+  ["✅","Quick pad checklists","Give a note a title and a checklist. Start a line with a dash to make a checkbox.","pad"]]},
+ {id:"2026-10-24",when:"October 24",items:[
   ["📁","Project folders","Group tasks into projects and switch between them above your list.","tasks"],
   ["🎨","Describe a theme","Type a vibe like \"rainy Tokyo neon\", preview three looks and keep the one you like.","themes"],
   ["🎧","Live Spotify and Dash Island","See what you're playing on any device, and pin it to the top of the screen.","spotify"],
@@ -10546,8 +10574,9 @@ var NEWS=[{id:"2026-10-24",when:"October 2026",items:[
   ["⏱️","Hours on timers","Custom timers now take hours, minutes and seconds.","timer"],
   ["📱","Get the app","Add Digital Dash to your phone's home screen. It opens full screen and works offline.","install"]]}];
 function newsOpen(all){
-  const seen=S.settings.news||"",rel=all||!seen?NEWS.slice(0,1):NEWS.filter(r=>r.id>seen);if(!rel.length)return;
-  $("#news-body").innerHTML=rel.map(r=>`<p class="news-when">${esc(r.when)}</p><ul class="news-l">${r.items.map(([ic,t,d,go])=>`<li><span class="ni" aria-hidden="true">${ic}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span><button type="button" class="btn ghost small" data-newsgo="${go}">Show me</button></li>`).join("")}</ul>`).join("")+
+  const seen=S.settings.news||"",rel=all||!seen?NEWS:NEWS.filter(r=>r.id>seen);if(!rel.length)return;
+  const li=r=>`<ul class="news-l">${r.items.map(([ic,t,d,go])=>`<li><span class="ni" aria-hidden="true">${ic}</span><span><b>${esc(t)}</b><span>${esc(d)}</span></span><button type="button" class="btn ghost small" data-newsgo="${go}">Show me</button></li>`).join("")}</ul>`;
+  $("#news-body").innerHTML=rel.map((r,i)=>`<details class="news-day"${i===0?" open":""}><summary><span class="news-when">${esc(r.when)}</span><span class="news-n">${r.items.length===1?"1 update":`${r.items.length} updates`}</span></summary>${li(r)}</details>`).join("")+
     `<div class="ac-row" style="margin-top:14px"><button type="button" class="btn" data-news="close">Got it</button></div>`;
   S.settings.news=NEWS[0].id;save();const d=$("#news");try{d.showModal();}catch(e){d.setAttribute("open","");}
 }
@@ -10556,6 +10585,14 @@ function newsGo(go){
   const at=(v,sel)=>{show(v);try{history.pushState(null,"","#"+v);}catch(e){}if(sel)setTimeout(()=>{const el=$(sel);if(el)el.scrollIntoView({behavior:"smooth",block:"center"});},120);};
   if(go==="tasks"){at("tasks");if(typeof setTaskMode==="function")setTaskMode("tasks");setTimeout(()=>{const b=$("[data-pjadd]");if(b)b.scrollIntoView({block:"center"});},120);}
   else if(go==="themes")thGo("#vibe");
+  else if(go==="friends"){show("friends");try{history.pushState(null,"","#friends");}catch(e){}}
+  else if(go==="dash"){show("friends");try{history.pushState(null,"","#friends");}catch(e){}if(typeof rmDashOk==="function")setTimeout(()=>{const t=$("#fr-dash");if(t)t.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});},150);}
+  else if(go==="more"){setTimeout(()=>moreOpen(),250);}
+  else if(go==="settings"){show("settings");try{history.pushState(null,"","#settings");}catch(e){}}
+  else if(go==="goal"){at("focus");setTimeout(()=>{const g=$("#goal-chip");if(g)g.click();},200);}
+  else if(go==="share"){at("calendar");setTimeout(()=>recapOpen("week"),200);}
+  else if(go==="silk"){thGo("#bg-type");setTimeout(()=>{const b=$('#bg-type [data-t="live"]');if(b)b.click();},250);}
+  else if(go==="pad"){at("tasks");if(typeof setTaskMode==="function")setTaskMode("pad");}
   else if(go==="sfx")thGo("#sfx-panel");
   else if(go==="spotify")at("focus","#spx");
   else if(go==="shopping"){shortcutLink("shopping");try{history.pushState(null,"","#shopping");}catch(e){}}

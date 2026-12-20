@@ -2043,3 +2043,35 @@
 2080|Sprache, Töne und Sicherungen
 2081|Freunde, 1 neuer Dash
 2082|Freunde, {n} neue Dashes
+2083|20. Dezember
+2084|19. Dezember
+2085|15. Dezember
+2086|29. November
+2087|26. November
+2088|24. November
+2089|24. Oktober
+2090|1 Neuerung
+2091|{n} Neuerungen
+2092|Ein Freunde-Tab
+2093|Lernräume, deine Freunde und Dashes haben einen eigenen Tab, mit einem Hinweis, wenn dir jemand einen Dash schickt.
+2094|Leichter zurechtfinden
+2095|Netto, Gesundheit, Themes und Einstellungen liegen unter Mehr, und jede Seite nutzt dieselben Tabs.
+2096|Themes in Tabs
+2097|Looks, Farben, Hintergrund, Schriften, Stil und Bewegung, mit der Vorschau immer im Blick.
+2098|Eine Einstellungsseite
+2099|Sprache, Töne, Erinnerungen und Sicherungen haben eine eigene Seite. Tippe oben auf das Zahnrad.
+2100|Dash-Serien
+2101|Sag einem Freund, woran du arbeitest. Schickt euch jeden Tag einen Dash, damit die Serie wächst.
+2102|Foto-Dashes
+2103|Füge einem Dash ein Foto hinzu. Jeder Freund kann es einmal öffnen, dann ist es weg.
+2104|Notizen und Tisch-Themes
+2105|Gib an deinem Lerntisch Notizen weiter, wähle ein Theme und lade per Link oder QR-Code ein.
+2106|Lernräume
+2107|Setz dich mit Freunden an einen Live-Lerntisch, chatte und frag, ob du dazukommen darfst, wenn sie lernen.
+2108|Leg fest, wie lange du dich täglich konzentrieren willst, halte deine Serie mit einem Joker pro Woche und sieh 26 Wochen Verlauf.
+2109|Teilbare Wochenkarten
+2110|Teile deine Woche als Karte im Stil Schlicht, Uhr oder Haftnotiz, auf deinem eigenen Hintergrund.
+2111|Seidenhintergrund
+2112|Ein fließender Live-Hintergrund mit eigenen Stilen und Farben.
+2113|Checklisten im Schnellblock
+2114|Gib einer Notiz einen Titel und eine Checkliste. Beginne eine Zeile mit einem Strich für ein Kästchen.

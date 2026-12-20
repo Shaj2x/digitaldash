@@ -2043,3 +2043,35 @@
 2080|Idioma, sons e backups
 2081|Amigos, 1 Dash novo
 2082|Amigos, {n} Dashes novos
+2083|20 de dezembro
+2084|19 de dezembro
+2085|15 de dezembro
+2086|29 de novembro
+2087|26 de novembro
+2088|24 de novembro
+2089|24 de outubro
+2090|1 novidade
+2091|{n} novidades
+2092|Uma aba Amigos
+2093|Salas de estudo, seus amigos e Dashes têm a própria aba, com um aviso quando alguém te envia um Dash.
+2094|Mais fácil de navegar
+2095|Net, Saúde, Temas e Configurações ficam em Mais, e todas as páginas usam as mesmas abas.
+2096|Temas em abas
+2097|Visuais, Cores, Fundo, Fontes, Estilo e Movimento, com a prévia sempre na tela.
+2098|Uma página de Configurações
+2099|Idioma, sons, lembretes e backups têm a própria página. Toque na engrenagem no topo.
+2100|Sequências de Dash
+2101|Conte a um amigo no que você está trabalhando. Mandem um Dash por dia para a sequência crescer.
+2102|Dashes com foto
+2103|Adicione uma foto a um Dash. Cada amigo pode abrir uma vez e depois ela some.
+2104|Notas e temas da mesa
+2105|Passe notas na sua mesa de estudo, escolha um tema e convide com link ou QR code.
+2106|Salas de estudo
+2107|Sente-se a uma mesa de estudo ao vivo com amigos, converse e peça para entrar quando estiverem estudando.
+2108|Defina quanto quer focar por dia, mantenha a sequência com uma pausa semanal e veja 26 semanas de histórico.
+2109|Cartões da semana para compartilhar
+2110|Compartilhe sua semana como cartão nos estilos Limpo, Relógio ou Post-it, no seu próprio fundo.
+2111|Fundo de seda
+2112|Um fundo animado e fluido com estilos e cores próprios.
+2113|Listas no bloco rápido
+2114|Dê um título e uma lista a uma nota. Comece uma linha com um traço para criar uma caixa.

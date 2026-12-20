@@ -2043,3 +2043,35 @@
 2080|Idioma, sonidos y copias de seguridad
 2081|Amigos, 1 Dash nuevo
 2082|Amigos, {n} Dashes nuevos
+2083|20 de diciembre
+2084|19 de diciembre
+2085|15 de diciembre
+2086|29 de noviembre
+2087|26 de noviembre
+2088|24 de noviembre
+2089|24 de octubre
+2090|1 novedad
+2091|{n} novedades
+2092|Una pestaña de Amigos
+2093|Las salas de estudio, tus amigos y los Dashes tienen su propia pestaña, con un aviso cuando alguien te envía un Dash.
+2094|Más fácil de usar
+2095|Neto, Salud, Temas y Ajustes están en Más, y todas las páginas usan las mismas pestañas.
+2096|Temas en pestañas
+2097|Estilos, Colores, Fondo, Fuentes, Estilo y Movimiento, con la vista previa siempre a la vista.
+2098|Una página de Ajustes
+2099|Idioma, sonidos, recordatorios y copias de seguridad tienen su propia página. Toca el engranaje de arriba.
+2100|Rachas de Dash
+2101|Cuéntale a un amigo en qué trabajas. Envíense un Dash cada día para hacer crecer la racha.
+2102|Dashes con foto
+2103|Añade una foto a un Dash. Cada amigo puede abrirla una vez y luego desaparece.
+2104|Notas y temas de mesa
+2105|Pasa notas en tu mesa de estudio, elige un tema e invita con un enlace o un código QR.
+2106|Salas de estudio
+2107|Siéntate en una mesa de estudio en vivo con amigos, chatea y pide unirte cuando estén estudiando.
+2108|Define cuánto quieres concentrarte cada día, mantén una racha con un descanso semanal y mira 26 semanas de historial.
+2109|Tarjetas semanales para compartir
+2110|Comparte tu semana como tarjeta en estilo Limpio, Reloj o Nota adhesiva, sobre tu propio fondo.
+2111|Fondo de seda
+2112|Un fondo animado y fluido con sus propios estilos y colores.
+2113|Listas en la libreta rápida
+2114|Dale a una nota un título y una lista. Empieza una línea con un guion para crear una casilla.

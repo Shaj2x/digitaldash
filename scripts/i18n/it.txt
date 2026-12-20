@@ -2043,3 +2043,35 @@
 2080|Lingua, suoni e backup
 2081|Amici, 1 nuovo Dash
 2082|Amici, {n} nuovi Dash
+2083|20 dicembre
+2084|19 dicembre
+2085|15 dicembre
+2086|29 novembre
+2087|26 novembre
+2088|24 novembre
+2089|24 ottobre
+2090|1 novità
+2091|{n} novità
+2092|Una scheda Amici
+2093|Stanze di studio, amici e Dash hanno una scheda tutta loro, con un avviso quando qualcuno ti manda un Dash.
+2094|Più facile orientarsi
+2095|Netto, Salute, Temi e Impostazioni sono in Altro, e ogni pagina usa le stesse schede.
+2096|Temi a schede
+2097|Look, Colori, Sfondo, Font, Stile e Movimento, con l'anteprima sempre visibile.
+2098|Una pagina Impostazioni
+2099|Lingua, suoni, promemoria e backup hanno una pagina tutta loro. Tocca l'ingranaggio in alto.
+2100|Serie di Dash
+2101|Di' a un amico su cosa stai lavorando. Mandatevi un Dash ogni giorno per far crescere la serie.
+2102|Dash con foto
+2103|Aggiungi una foto a un Dash. Ogni amico può aprirla una volta, poi sparisce.
+2104|Note e temi del tavolo
+2105|Passa note al tuo tavolo di studio, scegli un tema e invita con un link o un codice QR.
+2106|Stanze di studio
+2107|Siediti a un tavolo di studio dal vivo con gli amici, chatta e chiedi di unirti quando studiano.
+2108|Scegli quanto concentrarti ogni giorno, mantieni la serie con un jolly settimanale e guarda 26 settimane di storico.
+2109|Schede settimanali da condividere
+2110|Condividi la tua settimana come scheda in stile Pulito, Orologio o Post-it, sul tuo sfondo.
+2111|Sfondo seta
+2112|Uno sfondo animato e fluido con stili e colori propri.
+2113|Liste nel blocco rapido
+2114|Dai a una nota un titolo e una lista. Inizia una riga con un trattino per creare una casella.

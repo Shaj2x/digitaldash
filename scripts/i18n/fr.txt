@@ -2043,3 +2043,35 @@
 2080|Langue, sons et sauvegardes
 2081|Amis, 1 nouveau Dash
 2082|Amis, {n} nouveaux Dashes
+2083|20 décembre
+2084|19 décembre
+2085|15 décembre
+2086|29 novembre
+2087|26 novembre
+2088|24 novembre
+2089|24 octobre
+2090|1 nouveauté
+2091|{n} nouveautés
+2092|Un onglet Amis
+2093|Les salles d'étude, tes amis et les Dashes ont leur propre onglet, avec une pastille quand quelqu'un t'envoie un Dash.
+2094|Plus simple à parcourir
+2095|Net, Santé, Thèmes et Réglages sont dans Plus, et toutes les pages utilisent les mêmes onglets.
+2096|Thèmes en onglets
+2097|Looks, Couleurs, Fond, Polices, Style et Animation, avec l'aperçu toujours visible.
+2098|Une page Réglages
+2099|Langue, sons, rappels et sauvegardes ont leur propre page. Touche l'engrenage en haut.
+2100|Séries de Dash
+2101|Dis à un ami sur quoi tu travailles. Envoyez-vous un Dash chaque jour pour faire grandir la série.
+2102|Dashes photo
+2103|Ajoute une photo à un Dash. Chaque ami peut l'ouvrir une fois, puis elle disparaît.
+2104|Notes et thèmes de table
+2105|Passe des notes à ta table d'étude, choisis un thème et invite avec un lien ou un QR code.
+2106|Salles d'étude
+2107|Installe-toi à une table d'étude en direct avec des amis, discute et demande à les rejoindre quand ils étudient.
+2108|Choisis combien de temps te concentrer chaque jour, garde une série avec un joker par semaine et vois 26 semaines d'historique.
+2109|Cartes de la semaine à partager
+2110|Partage ta semaine en carte style Épuré, Horloge ou Post-it, sur ton propre fond.
+2111|Fond soie
+2112|Un fond animé et fluide avec ses propres styles et couleurs.
+2113|Listes dans le bloc rapide
+2114|Donne un titre et une liste à une note. Commence une ligne par un tiret pour créer une case.

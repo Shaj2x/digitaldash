@@ -2043,3 +2043,35 @@
 2080|Ngôn ngữ, âm thanh và sao lưu
 2081|Bạn bè, 1 Dash mới
 2082|Bạn bè, {n} Dash mới
+2083|20 tháng 12
+2084|19 tháng 12
+2085|15 tháng 12
+2086|29 tháng 11
+2087|26 tháng 11
+2088|24 tháng 11
+2089|24 tháng 10
+2090|1 cập nhật
+2091|{n} cập nhật
+2092|Tab Bạn bè
+2093|Phòng học, bạn bè và Dash có tab riêng, kèm huy hiệu khi có người gửi Dash cho bạn.
+2094|Dễ di chuyển hơn
+2095|Tài chính, Sức khỏe, Giao diện và Cài đặt nằm trong Thêm, và trang nào cũng dùng cùng kiểu tab.
+2096|Giao diện theo tab
+2097|Giao diện, Màu sắc, Nền, Phông chữ, Kiểu và Chuyển động, với bản xem trước luôn hiển thị.
+2098|Trang Cài đặt
+2099|Ngôn ngữ, âm thanh, lời nhắc và sao lưu có trang riêng. Chạm vào bánh răng ở trên cùng.
+2100|Chuỗi Dash
+2101|Kể cho bạn bè bạn đang làm gì. Gửi nhau một Dash mỗi ngày để chuỗi dài thêm.
+2102|Dash có ảnh
+2103|Thêm ảnh vào Dash. Mỗi người bạn chỉ mở được một lần, sau đó ảnh biến mất.
+2104|Ghi chú và chủ đề bàn học
+2105|Chuyền ghi chú tại bàn học, chọn chủ đề và mời mọi người bằng liên kết hoặc mã QR.
+2106|Phòng học
+2107|Ngồi vào bàn học trực tiếp cùng bạn bè, trò chuyện và xin tham gia khi bạn bè đang học.
+2108|Đặt thời gian muốn tập trung mỗi ngày, giữ chuỗi với một lần nghỉ mỗi tuần và xem lịch sử 26 tuần.
+2109|Thẻ tuần để chia sẻ
+2110|Chia sẻ tuần của bạn thành thẻ kiểu Gọn, Đồng hồ hoặc Giấy note, trên nền của riêng bạn.
+2111|Nền lụa
+2112|Hình nền động mềm mại với kiểu và màu riêng.
+2113|Danh sách trong sổ nhanh
+2114|Đặt tiêu đề và danh sách cho ghi chú. Bắt đầu dòng bằng dấu gạch để tạo ô đánh dấu.
