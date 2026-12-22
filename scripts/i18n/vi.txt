@@ -2075,3 +2075,10 @@
 2112|Hình nền động mềm mại với kiểu và màu riêng.
 2113|Danh sách trong sổ nhanh
 2114|Đặt tiêu đề và danh sách cho ghi chú. Bắt đầu dòng bằng dấu gạch để tạo ô đánh dấu.
+2115|22 tháng 12
+2116|Toàn màn hình thật sự
+2117|Nút toàn màn hình của đồng hồ giờ ẩn các tab và thanh địa chỉ của trình duyệt, như khi xem video. Nhấn Esc để thoát.
+2118|Công tắc
+2119|Các cài đặt bật/tắt giờ là công tắc trượt, như trên điện thoại.
+2120|Mượt hơn trên điện thoại
+2121|Kéo cửa sổ xuống để đóng; nút, tab và nhãn phản hồi ngay khi bạn nhấn.

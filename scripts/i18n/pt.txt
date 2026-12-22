@@ -2075,3 +2075,10 @@
 2112|Um fundo animado e fluido com estilos e cores próprios.
 2113|Listas no bloco rápido
 2114|Dê um título e uma lista a uma nota. Comece uma linha com um traço para criar uma caixa.
+2115|22 de dezembro
+2116|Tela cheia de verdade
+2117|O botão de tela cheia do relógio agora esconde as abas e a barra de endereço do navegador, como um vídeo. Aperte Esc para sair.
+2118|Interruptores
+2119|As opções de ligar e desligar agora são interruptores que deslizam, como no celular.
+2120|Mais suave no celular
+2121|Arraste uma janela para baixo para fechar; botões, abas e etiquetas reagem assim que você toca.

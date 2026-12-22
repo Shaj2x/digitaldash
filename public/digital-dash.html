@@ -2683,6 +2683,37 @@ html.lg .rmini{background:var(--glass-tint)}
 .rm-thr .rt-tog button[disabled]{cursor:default;opacity:.6}
 .rm-thn{margin:-6px 0 0;font-size:12px;color:var(--muted);text-align:right}
 
+
+/* ---- Apple-style polish ---- */
+/* on/off settings are switches, like iOS: a knob that slides, and stretches while you press it */
+.field>input[type=checkbox],.field>span>input[type=checkbox].sw,.sw-row input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:51px;height:31px;margin:0;border-radius:999px;cursor:pointer;
+  background:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);transition:background-color .25s ease}
+.field>input[type=checkbox]::before,.sw-row input[type=checkbox]::before{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:999px;background:#fff;
+  box-shadow:0 3px 8px rgba(0,0,0,.18),0 1px 1px rgba(0,0,0,.16);transition:transform .32s cubic-bezier(.3,1.4,.5,1),width .18s ease}
+.field>input[type=checkbox]:checked,.sw-row input[type=checkbox]:checked{background:var(--accent)}
+.field>input[type=checkbox]:checked::before,.sw-row input[type=checkbox]:checked::before{transform:translateX(20px)}
+.field>input[type=checkbox]:active::before{width:33px}
+.field>input[type=checkbox]:checked:active::before{transform:translateX(14px)}
+.field>input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.field>input[type=checkbox]:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-contrast:more){.field>input[type=checkbox]{box-shadow:inset 0 0 0 1.5px var(--ink)}}
+@media (prefers-reduced-motion:reduce){.field>input[type=checkbox]::before{transition:none}}
+/* everything you can tap answers the moment you press it */
+:is(.chip,.chips>button,.seg>button,.th-tabs>button,.tk-fbtn,.fontopt,.sty,.pj-add,.proj-bar>button,.dash-fb,.news-day summary,.msi,.rail .nav):active{transform:scale(.96);transition:transform .1s ease-out}
+@media (prefers-reduced-motion:reduce){:is(.chip,.chips>button,.seg>button,.th-tabs>button,.tk-fbtn,.fontopt,.sty,.pj-add,.proj-bar>button,.dash-fb,.news-day summary,.msi,.rail .nav):active{transform:none}}
+/* content fades out where it meets the floating dock, instead of running hard into it */
+html:not(.has-bg) .app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom,0px));z-index:29;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 88%,transparent) 70%)}
+body.zen .app::after{display:none}
+/* phone sheets: a grabber, and you can drag them down to close */
+@media (max-width:560px){
+  .acd-in{position:relative}
+  .acd-in::before{content:"";position:absolute;top:7px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:color-mix(in srgb,var(--ink) 22%,transparent);z-index:2}
+  .acd-top{padding-top:20px;touch-action:none;cursor:grab}
+  .acd.sh-drag .acd-in{transition:none!important}
+  .acd.settling .acd-in{transition:transform .34s cubic-bezier(.32,.72,0,1)}
+}
+
 /* ---- Dash Streaks ---- */
 .dd-fl{display:inline-flex;align-items:center;gap:1px;margin-left:6px;padding:1px 6px 1px 4px;border-radius:999px;vertical-align:middle;
   font:800 11.5px/1.4 var(--ui);font-variant-numeric:tabular-nums;color:color-mix(in srgb,#d9541c 70%,var(--ink));background:color-mix(in srgb,#ff8a3d 16%,transparent);white-space:nowrap}
@@ -4761,6 +4792,21 @@ addEventListener("resize",()=>{if(moreOn)moreClose(true);});
 /* section tabs (Tasks, Calendar, Net, Health): the chosen tab slides into view on narrow screens */
 $$(".seg.vtabs").forEach(t=>{const end=()=>{if(t.clientWidth)t.classList.toggle("end",t.scrollLeft+t.clientWidth>=t.scrollWidth-4);};t.addEventListener("scroll",end,{passive:true});if("ResizeObserver" in window){const vro=new ResizeObserver(end);vro.observe(t);}
   t.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||t.scrollWidth<=t.clientWidth)return;t.scrollTo({left:Math.max(0,b.offsetLeft-t.clientWidth/2+b.offsetWidth/2),behavior:reduced?"auto":"smooth"});});requestAnimationFrame(end);});
+
+/* Phone sheets follow your finger when you drag the top bar down, resist when pulled up, and close if you
+   let go far enough down or with a flick (the landing point is projected from the speed, like iOS). */
+{const proj=(v,d=.998)=>(v/1000)*d/(1-d);let g=null;
+  document.addEventListener("pointerdown",e=>{if(!matchMedia("(max-width:560px)").matches||e.button>0)return;const top=e.target.closest(".acd[open] .acd-top");if(!top||e.target.closest("button,a,input,select,textarea"))return;
+    const d=top.closest(".acd"),inn=d.querySelector(".acd-in");g={d,inn,y0:e.clientY,h:inn.offsetHeight,pts:[[e.clientY,performance.now()]],id:e.pointerId,moved:false};try{top.setPointerCapture(e.pointerId);}catch(err){}});
+  document.addEventListener("pointermove",e=>{if(!g||e.pointerId!==g.id)return;let dy=e.clientY-g.y0;if(!g.moved&&Math.abs(dy)<6)return;if(!g.moved){g.moved=true;g.d.classList.remove("settling");g.d.classList.add("sh-drag");}
+    if(dy<0)dy=-(Math.abs(dy)*60*.55)/(60+.55*Math.abs(dy)); /* rubber band past the top */
+    g.inn.style.transform=`translateY(${dy}px)`;g.pts.push([e.clientY,performance.now()]);if(g.pts.length>5)g.pts.shift();});
+  const end=e=>{if(!g||e.pointerId!==g.id)return;const {d,inn,h,pts,moved}=g;g=null;d.classList.remove("sh-drag");if(!moved)return;
+    const cur=parseFloat((inn.style.transform.match(/-?[\d.]+/)||[0])[0])||0,now=performance.now(),rec=pts.filter(q=>now-q[1]<100),v=rec.length?(e.clientY-rec[0][0])/Math.max(16,now-rec[0][1])*1000:0; /* speed over the last 0.1 s: a finger that stopped has no momentum */
+    const land=cur+proj(v);d.classList.add("settling");
+    if(cur>0&&land>h*.4){inn.style.transform=`translateY(${h+40}px)`;setTimeout(()=>{try{d.close();}catch(err){}d.classList.remove("settling");inn.style.transform="";},300);}
+    else{inn.style.transform="translateY(0px)";setTimeout(()=>{d.classList.remove("settling");inn.style.transform="";},360);}};
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);}
 /* Friends page: a note when the account service isn't there, so the page is never blank */
 function frNoneCheck(){const n=$("#fr-none");if(n)n.hidden=!($("#room").hidden&&$("#friends").hidden);}
 {const mo=new MutationObserver(frNoneCheck);["#room","#friends"].forEach(q=>{const el=$(q);if(el)mo.observe(el,{attributes:true,attributeFilter:["hidden"]});});}
@@ -10555,6 +10601,10 @@ whenNear("#spx",()=>{lfSeen=true;lfRender();});if(lfKey()&&spS().lfm)lfFetch();
    used the app before see the new entries once in a dialog (the last one seen is S.settings.news, so it syncs across
    devices); new people get the welcome tour instead and start caught up. Also in the command bar and Themes. */
 var NEWS=[
+ {id:"2026-12-22",when:"December 22",items:[
+  ["🖥️","True full screen","The full-screen button on the clock now hides the browser's tabs and address bar, like a video. Press Esc to leave.","fullscreen"],
+  ["🎚️","Switches","On and off settings are now switches that slide, like on a phone.","settings"],
+  ["👆","Smoother on phones","Drag a pop-up down to close it, and buttons, tabs and chips react the moment you press them.","settings"]]},
  {id:"2026-12-20",when:"December 20",items:[
   ["👥","A Friends tab","Study rooms, your friends and Dashes have their own tab, with a badge when someone sends you a Dash.","friends"],
   ["🧭","Easier to get around","Net, Health, Themes and Settings are under More, and every page uses the same tabs.","more"],
@@ -10596,6 +10646,7 @@ function newsGo(go){
   else if(go==="friends"){show("friends");try{history.pushState(null,"","#friends");}catch(e){}}
   else if(go==="dash"){show("friends");try{history.pushState(null,"","#friends");}catch(e){}if(typeof rmDashOk==="function")setTimeout(()=>{const t=$("#fr-dash");if(t)t.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});},150);}
   else if(go==="more"){setTimeout(()=>moreOpen(),250);}
+  else if(go==="fullscreen"){at("focus");setTimeout(()=>{const z=$("#zen");if(z)z.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});},150);}
   else if(go==="settings"){show("settings");try{history.pushState(null,"","#settings");}catch(e){}}
   else if(go==="goal"){at("focus");setTimeout(()=>{const g=$("#goal-chip");if(g)g.click();},200);}
   else if(go==="share"){at("calendar");setTimeout(()=>recapOpen("week"),200);}

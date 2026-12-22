@@ -2075,3 +2075,10 @@
 2112|Un fond animé et fluide avec ses propres styles et couleurs.
 2113|Listes dans le bloc rapide
 2114|Donne un titre et une liste à une note. Commence une ligne par un tiret pour créer une case.
+2115|22 décembre
+2116|Vrai plein écran
+2117|Le bouton plein écran de l'horloge masque maintenant les onglets et la barre d'adresse du navigateur, comme une vidéo. Appuie sur Échap pour quitter.
+2118|Interrupteurs
+2119|Les réglages activer/désactiver sont maintenant des interrupteurs qui glissent, comme sur un téléphone.
+2120|Plus fluide sur téléphone
+2121|Fais glisser une fenêtre vers le bas pour la fermer ; boutons, onglets et étiquettes réagissent dès que tu appuies.

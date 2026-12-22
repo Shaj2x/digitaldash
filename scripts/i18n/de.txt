@@ -2075,3 +2075,10 @@
 2112|Ein fließender Live-Hintergrund mit eigenen Stilen und Farben.
 2113|Checklisten im Schnellblock
 2114|Gib einer Notiz einen Titel und eine Checkliste. Beginne eine Zeile mit einem Strich für ein Kästchen.
+2115|22. Dezember
+2116|Echter Vollbildmodus
+2117|Die Vollbild-Taste der Uhr blendet jetzt Tabs und Adressleiste des Browsers aus, wie bei einem Video. Mit Esc beendest du ihn.
+2118|Schalter
+2119|Ein-/Aus-Einstellungen sind jetzt Schalter zum Schieben, wie auf dem Handy.
+2120|Flüssiger auf dem Handy
+2121|Zieh ein Fenster nach unten, um es zu schließen; Tasten, Tabs und Chips reagieren sofort beim Drücken.

@@ -2075,3 +2075,10 @@
 2112|Un fondo animado y fluido con sus propios estilos y colores.
 2113|Listas en la libreta rápida
 2114|Dale a una nota un título y una lista. Empieza una línea con un guion para crear una casilla.
+2115|22 de diciembre
+2116|Pantalla completa de verdad
+2117|El botón de pantalla completa del reloj ahora oculta las pestañas y la barra de direcciones del navegador, como un video. Pulsa Esc para salir.
+2118|Interruptores
+2119|Los ajustes de activar y desactivar ahora son interruptores deslizantes, como en el móvil.
+2120|Más fluido en el móvil
+2121|Arrastra una ventana hacia abajo para cerrarla; los botones, pestañas y etiquetas responden en cuanto los pulsas.

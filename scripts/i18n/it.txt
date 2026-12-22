@@ -2075,3 +2075,10 @@
 2112|Uno sfondo animato e fluido con stili e colori propri.
 2113|Liste nel blocco rapido
 2114|Dai a una nota un titolo e una lista. Inizia una riga con un trattino per creare una casella.
+2115|22 dicembre
+2116|Schermo intero vero
+2117|Il pulsante schermo intero dell'orologio ora nasconde schede e barra degli indirizzi del browser, come un video. Premi Esc per uscire.
+2118|Interruttori
+2119|Le impostazioni on/off ora sono interruttori che scorrono, come sul telefono.
+2120|Più fluido sul telefono
+2121|Trascina una finestra verso il basso per chiuderla; pulsanti, schede ed etichette reagiscono appena li premi.
