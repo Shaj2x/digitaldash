@@ -2087,3 +2087,7 @@
 2124|Dash, tavolo di studio e classifica ora stanno in schede pulite e coordinate.
 2125|Digitazione silenziosa
 2126|Scegli Nessuno in Suono di digitazione per scrivere in silenzio. Tocchi e spunte suonano ancora.
+2127|Il tuo stile
+2128|Ecco come appare la tua pagina Focus
+2129|Un'anteprima dal vivo più calma
+2130|In Temi l'anteprima è accanto alle opzioni e mostra stile, colori, caratteri e sfondo.

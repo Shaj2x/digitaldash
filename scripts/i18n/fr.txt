@@ -2087,3 +2087,7 @@
 2124|Les Dashes, la table d'étude et le classement sont maintenant dans des cartes nettes et assorties.
 2125|Frappe silencieuse
 2126|Choisis Aucun dans Son de frappe pour taper en silence. Les touchers et les coches sonnent toujours.
+2127|Ton propre style
+2128|Voici à quoi ressemble ta page Focus
+2129|Un aperçu en direct plus calme
+2130|Dans Thèmes, l'aperçu est à côté de tes options et montre ton style, tes couleurs, polices et fond.

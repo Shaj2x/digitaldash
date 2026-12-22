@@ -2087,3 +2087,7 @@
 2124|Dashes, a mesa de estudo e o ranking agora ficam em cartões limpos e combinando.
 2125|Digitação silenciosa
 2126|Escolha Nenhum em Som de digitação para digitar em silêncio. Toques e marcações continuam com som.
+2127|Seu próprio visual
+2128|É assim que sua página de Foco fica
+2129|Uma prévia ao vivo mais calma
+2130|Em Temas, a prévia fica ao lado das opções e mostra seu visual, cores, fontes e fundo.

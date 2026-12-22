@@ -2087,3 +2087,7 @@
 2124|Dash, bàn học và bảng xếp hạng giờ nằm trong các thẻ gọn gàng, đồng bộ.
 2125|Gõ phím im lặng
 2126|Chọn Không ở Âm gõ phím để gõ yên lặng. Âm chạm và đánh dấu vẫn phát.
+2127|Giao diện của riêng bạn
+2128|Trang Tập trung của bạn trông như thế này
+2129|Bản xem trước trực tiếp nhẹ nhàng hơn
+2130|Trong Giao diện, bản xem trước nằm cạnh các tùy chọn và cho thấy giao diện, màu, phông chữ và nền.

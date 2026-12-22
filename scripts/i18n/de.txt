@@ -2087,3 +2087,7 @@
 2124|Dashes, Lerntisch und Bestenliste stehen jetzt in klaren, einheitlichen Karten.
 2125|Leises Tippen
 2126|Wähle bei Tippgeräusch „Keins“, um leise zu tippen. Tippen und Abhaken klingen weiter.
+2127|Dein eigener Look
+2128|So sieht deine Fokus-Seite aus
+2129|Eine ruhigere Live-Vorschau
+2130|In Designs steht die Vorschau neben deinen Optionen und zeigt Look, Farben, Schriften und Hintergrund.

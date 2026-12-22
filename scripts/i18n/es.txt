@@ -2087,3 +2087,7 @@
 2124|Los Dashes, la mesa de estudio y la clasificación están ahora en tarjetas limpias y a juego.
 2125|Escribir en silencio
 2126|Elige Ninguno en Sonido al escribir para escribir sin ruido. Los toques y las marcas siguen sonando.
+2127|Tu propio estilo
+2128|Así se ve tu página de Enfoque
+2129|Una vista previa más tranquila
+2130|En Temas, la vista previa está junto a tus opciones y muestra tu estilo, colores, fuentes y fondo.
