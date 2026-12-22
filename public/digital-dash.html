@@ -3366,6 +3366,12 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
  .task .check{align-self:center}
  .task .tt{align-self:center;min-width:0}
 }
+/* empty Net: one quiet line instead of rows of zeros */
+#msplit.sp-empty .sp-sum .split,#msplit.sp-empty .sp-days,#msplit.sp-empty .sp-catp,#msplit.sp-empty .sp-listp,#msplit.nw-empty .nwtop .split,#msplit.nw-empty #nw-chart{display:none}
+#msplit.sp-empty .sp-sum .total,#msplit.nw-empty .nwtop .total{opacity:.4}
+#msplit.sp-empty .sp-mid,#msplit.sp-empty .sp-top{grid-template-columns:minmax(0,1fr)}
+/* below 1100px the Spending / Net worth tabs already name the section: no repeated heading or zoom button */
+@media (max-width:1100px){#msplit .mzoom{display:none!important}#msplit .sp-head>.sec,#msplit .mcol-nw>.sp-head{display:none}#msplit .sp-head .sp-nav{margin-left:0;width:100%;justify-content:space-between}#msplit .sp-head{margin-bottom:10px}}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -6992,6 +6998,7 @@ function renderMoney(){
     $("#nw-delta").innerHTML=`<b class="${g.up?"up":"down"}">${lead}</b> since you started tracking on ${niceDate(g.since)}`;
   }
   else $("#nw-delta").textContent=S.accounts.length?"Update a balance on another day to start seeing your trend.":"Add your first account below.";
+  $("#msplit").classList.toggle("nw-empty",!S.accounts.length);
   flipRender($("#asset-list"),()=>{$("#asset-list").innerHTML=acctRows("asset");});
   flipRender($("#debt-list"),()=>{$("#debt-list").innerHTML=acctRows("debt");});
   renderChart();
@@ -7053,6 +7060,7 @@ function renderSpend(){
   const net=W.inc-W.out,ne=$("#sp-net");ne.className=net<0?"down":net>0?"up":"";
   ne.textContent=S.settings.hideNw?(net<0?"Down":net>0?"Up":"Even"):net<0?`Down ${fmt(-net)}`:net>0?`Up ${fmt(net)}`:fmt(0);
   $("#sp-avg").textContent=spMask(W.out/soFar);
+  $("#msplit").classList.toggle("sp-empty",!W.xs.length); /* an empty week shows one line, not a row of zeros */
   /* budget */
   const B=+S.settings.wkBudget||0,bud=$("#sp-bud");
   if(B){const p=W.out/B,left=B-W.out;bud.className="sp-bud"+(p>1?" over":"");
@@ -11234,7 +11242,7 @@ function renderGym(){
   const tab=S.settings.gymTab==="progress"?"progress":"log",goal=g.goal||3,streak=gymStreak();
   const stats=`<div class="hl-stats"><div class="panel"><b>${wk.length} <span class="hl-of">of ${goal}</span></b><small>Workouts this week</small><div class="mbar-t" aria-hidden="true"><i style="transform:scaleX(${Math.min(1,wk.length/goal).toFixed(3)})"></i></div></div><div class="panel"><b>${streak}</b><small>${streak===1?"Week":"Weeks"} in a row hitting your goal</small></div><div class="panel"><b>${wn}</b><small>Sets this week</small></div><div class="panel"><b>${fmtW(wv)}</b><small>Volume this week (${u})</small></div></div>`;
   if(tab==="progress"){el.innerHTML=stats+gymProgressHtml();gymChartWire();restTick();return;}
-  el.innerHTML=stats+`<div class="hl-grid"><div class="hl-col">${cur}
+  el.innerHTML=(done.length?stats:"")+`<div class="hl-grid"><div class="hl-col">${cur}
       <section class="panel" aria-labelledby="gh-h"><h2 id="gh-h">History</h2>${done.length?`<ul class="gh-list">${done.slice(0,gymHistAll?200:6).map(x2=>{const v=gymVol(x2),dur=x2.finished&&x2.started?Math.round((x2.finished-x2.started)/60000):0;
         return `<li data-wid="${x2.id}"><b>${esc(x2.name)}</b><small>${x2.date===today?"Today":niceDate(x2.date)}${dur?` · ${dur} min`:""} · ${x2.ex.length} exercise${x2.ex.length===1?"":"s"} · ${v.n} sets · ${fmtW(v.v)} ${u}</small><small>${esc(x2.ex.map(e=>e.name).join(", "))}</small><span class="acts"><button type="button" class="btn ghost small" data-gy="open" ${w?"disabled":""}>Edit</button><button type="button" class="icon-btn" data-gy="wdel" aria-label="Delete ${esc(x2.name)}">${x}</button></span></li>`;}).join("")}</ul>${done.length>6?`<button type="button" class="btn ghost small" data-gy="histall">${gymHistAll?"Show fewer":`Show all ${done.length}`}</button>`:""}`:`<p class="hl-empty">Finished workouts show up here.</p>`}</section>
     </div><div class="hl-col">${plateHtml()}
