@@ -2092,3 +2092,5 @@
 2129|Un aperçu en direct plus calme
 2130|Dans Thèmes, l'aperçu est à côté de tes options et montre ton style, tes couleurs, polices et fond.
 2131|Gratuit
+2132|Des pages plus nettes
+2133|Des titres plus petits, un calendrier plus léger, des libellés simples et des tâches sur deux lignes sur mobile.

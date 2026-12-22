@@ -2092,3 +2092,5 @@
 2129|Una vista previa más tranquila
 2130|En Temas, la vista previa está junto a tus opciones y muestra tu estilo, colores, fuentes y fondo.
 2131|Gratis
+2132|Páginas más limpias
+2133|Títulos más pequeños, un calendario más ligero, etiquetas simples y tareas en dos líneas en el móvil.

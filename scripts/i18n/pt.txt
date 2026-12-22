@@ -2092,3 +2092,5 @@
 2129|Uma prévia ao vivo mais calma
 2130|Em Temas, a prévia fica ao lado das opções e mostra seu visual, cores, fontes e fundo.
 2131|Grátis
+2132|Páginas mais limpas
+2133|Títulos menores, um calendário mais leve, rótulos simples e tarefas em duas linhas no celular.

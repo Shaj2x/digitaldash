@@ -2092,3 +2092,5 @@
 2129|Un'anteprima dal vivo più calma
 2130|In Temi l'anteprima è accanto alle opzioni e mostra stile, colori, caratteri e sfondo.
 2131|Gratis
+2132|Pagine più pulite
+2133|Titoli più piccoli, un calendario più leggero, etichette semplici e attività su due righe sul telefono.

@@ -2092,3 +2092,5 @@
 2129|Bản xem trước trực tiếp nhẹ nhàng hơn
 2130|Trong Giao diện, bản xem trước nằm cạnh các tùy chọn và cho thấy giao diện, màu, phông chữ và nền.
 2131|Miễn phí
+2132|Trang gọn gàng hơn
+2133|Tiêu đề nhỏ hơn, lịch nhẹ hơn, nhãn đơn giản và việc cần làm hai dòng trên điện thoại.

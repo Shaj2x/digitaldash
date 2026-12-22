@@ -2092,3 +2092,5 @@
 2129|Eine ruhigere Live-Vorschau
 2130|In Designs steht die Vorschau neben deinen Optionen und zeigt Look, Farben, Schriften und Hintergrund.
 2131|Kostenlos
+2132|Aufgeräumtere Seiten
+2133|Kleinere Titel, ein leichterer Kalender, schlichte Beschriftungen und zweizeilige Aufgaben auf dem Handy.

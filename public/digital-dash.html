@@ -3339,6 +3339,35 @@ html[data-style="blueprint"]:not(.lg) .rail:not(.sty-pv *),.sty-pv[data-sp="blue
 .sty-pv .btn{padding:4px 10px;font-size:12px}
 .sty-pv .task{display:block;padding:6px 10px 6px 14px;font-size:12px;--uc:var(--accent)}
 .sty .lb{display:block;padding:6px 12px 9px;font-weight:600;font-size:13px}
+
+/* ---- taste pass: start inside the task, quieter labels, less decoration ---- */
+/* smaller page titles; the one-line description stays on computers, phones go straight to the content */
+h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
+.view>h1{margin-bottom:4px}
+.view>.sub{margin-bottom:18px}
+@media (max-width:640px){.view:not(#v-focus)>.sub{display:none}.view>h1{margin-bottom:12px}}
+/* section labels in sentence case instead of small capitals */
+.jb-sub{text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink);font-weight:600}
+.sec:not(.th-h){font-family:var(--ui);text-transform:none;letter-spacing:-.005em;font-size:19px}
+/* urgency: the coloured ring and edge already say it, so the picker is plain text */
+.task .urg{background:none;color:var(--muted);font-weight:500;padding:4px 8px;border:1px solid transparent}
+.task .urg:hover,.task .urg:focus-visible{border-color:var(--line);color:var(--ink)}
+/* calendar: a light grid of hairlines instead of a box for every day */
+#v-calendar .day,html.lg #v-calendar .day,html.has-bg #v-calendar .day{background:none;border:0;border-top:1px solid var(--line);border-radius:0;min-height:86px}
+#v-calendar .day:hover{background:color-mix(in srgb,var(--panel2) 60%,transparent)}
+#v-calendar .day[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:inset 0 2px 0 var(--accent)}
+/* phones: two lines per task (title and due date, then urgency and buttons) instead of three */
+@media (max-width:640px){
+ .task,#task-list .task{grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"ck tt tt du" ". ur x x";row-gap:0;column-gap:10px;padding-top:10px;padding-bottom:4px}
+ .task .due{justify-self:end;align-self:center;font-size:13px;white-space:nowrap;max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+ .task .due:empty{display:block}
+ .task .urg{justify-self:start;align-self:center;margin-left:-8px;font-size:14px}
+ .task .tact{justify-self:end}
+ .task .check{align-self:center}
+ .task .tt{align-self:center;min-width:0}
+}
+/* no coloured glow under the clock */
+#v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
 </head>
 <body>
@@ -10721,6 +10750,7 @@ whenNear("#spx",()=>{lfSeen=true;lfRender();});if(lfKey()&&spS().lfm)lfFetch();
    devices); new people get the welcome tour instead and start caught up. Also in the command bar and Themes. */
 var NEWS=[
  {id:"2026-12-22",when:"December 22",items:[
+  ["✨","Cleaner pages","Smaller titles, a lighter calendar, plain labels and two-line tasks on phones.","tasks"],
   ["🖼️","A calmer live preview","In Themes, the preview sits beside your options and shows your look, colours, fonts and background.","themes"],
   ["🖥️","True full screen","The full-screen button on the clock now hides the browser's tabs and address bar, like a video. Press Esc to leave.","fullscreen"],
   ["🎚️","Switches","On and off settings are now switches that slide, like on a phone.","settings"],
