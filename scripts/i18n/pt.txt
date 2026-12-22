@@ -2091,3 +2091,4 @@
 2128|É assim que sua página de Foco fica
 2129|Uma prévia ao vivo mais calma
 2130|Em Temas, a prévia fica ao lado das opções e mostra seu visual, cores, fontes e fundo.
+2131|Grátis

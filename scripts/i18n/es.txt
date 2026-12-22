@@ -2091,3 +2091,4 @@
 2128|Así se ve tu página de Enfoque
 2129|Una vista previa más tranquila
 2130|En Temas, la vista previa está junto a tus opciones y muestra tu estilo, colores, fuentes y fondo.
+2131|Gratis

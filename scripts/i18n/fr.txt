@@ -2091,3 +2091,4 @@
 2128|Voici à quoi ressemble ta page Focus
 2129|Un aperçu en direct plus calme
 2130|Dans Thèmes, l'aperçu est à côté de tes options et montre ton style, tes couleurs, polices et fond.
+2131|Gratuit

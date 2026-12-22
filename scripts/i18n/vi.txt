@@ -2091,3 +2091,4 @@
 2128|Trang Tập trung của bạn trông như thế này
 2129|Bản xem trước trực tiếp nhẹ nhàng hơn
 2130|Trong Giao diện, bản xem trước nằm cạnh các tùy chọn và cho thấy giao diện, màu, phông chữ và nền.
+2131|Miễn phí
