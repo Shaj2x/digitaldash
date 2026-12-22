@@ -2082,3 +2082,8 @@
 2119|Los ajustes de activar y desactivar ahora son interruptores deslizantes, como en el móvil.
 2120|Más fluido en el móvil
 2121|Arrastra una ventana hacia abajo para cerrarla; los botones, pestañas y etiquetas responden en cuanto los pulsas.
+2122|Clasificación
+2123|Una página de Amigos más ordenada
+2124|Los Dashes, la mesa de estudio y la clasificación están ahora en tarjetas limpias y a juego.
+2125|Escribir en silencio
+2126|Elige Ninguno en Sonido al escribir para escribir sin ruido. Los toques y las marcas siguen sonando.

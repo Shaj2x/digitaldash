@@ -1164,6 +1164,7 @@ html[data-hv=glow] :is(.widget,.skin,.task,.kpi,.jb-tile,.preset,.fontopt,.ditem
 .hv-save input{flex:1 1 200px;min-width:0}
 @media (max-width:720px){.hv-grid{grid-template-columns:1fr}}
 .sfx-try{width:100%;margin-top:12px}
+#sfx-kind button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .sfx-panel .sfx-dep{transition:opacity .2s}
 .sfx-panel.sfx-off .sfx-dep{opacity:.5}
 html.lg .panel,html.lg .skin{transition:--hov 240ms ease}
@@ -2702,6 +2703,47 @@ html.lg .rmini{background:var(--glass-tint)}
 .rm-thr .rt-tog button[disabled]{cursor:default;opacity:.6}
 .rm-thn{margin:-6px 0 0;font-size:12px;color:var(--muted);text-align:right}
 
+
+
+/* ---- Friends page: one level of cards, quiet section headings, a grouped leaderboard ---- */
+#v-friends #friends.panel{background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#v-friends #friends>.rm-head{align-items:center;margin:0 0 14px}
+#v-friends #fr-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#v-friends #fr-sub{margin:0;font-size:14px}
+#v-friends #fr-body{display:grid;gap:16px}
+#v-friends .rm-hact{display:flex;align-items:center;gap:8px}
+#v-friends .fr-at{padding:8px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13.5px}
+#v-friends .dash-tray,#v-friends .rmini,#v-friends .fr-board,#v-friends #fr-add,#v-friends .fr-man{margin:0;padding:16px;border-radius:calc(var(--r,14px) + 4px);background:var(--panel);border:1px solid var(--line)}
+#v-friends .dash-th b{font-size:15px}
+#v-friends .dash-list{gap:8px}
+#v-friends .dash-c{background:var(--panel2);border-color:transparent}
+#v-friends .dash-c.new{border-color:color-mix(in srgb,#ff8a3d 40%,transparent)}
+/* study table: a smaller scene */
+#v-friends .rmini .cafe-cafe{height:clamp(250px,34vw,330px)}
+#v-friends .rmini-feed{padding-top:2px}
+/* leaderboard: one card, rows split by hairlines, thin bars, no repeated buttons shouting */
+#v-friends .fr-lbh{margin:6px 2px -6px}
+.fr-sh{font-size:15px}
+#v-friends .dash-th .btn,#v-friends .rmini-hd .btn{white-space:nowrap;flex:none}
+.rail .nav-badge{top:-9px;right:-6px;min-width:16px;height:16px;line-height:16px;font-size:10px}
+#v-friends .fr-board{gap:0;padding:4px 16px}
+#v-friends .fr-row{background:none;border-radius:0;padding:12px 2px;grid-template-columns:22px 34px minmax(0,1fr) auto auto;box-shadow:none}
+#v-friends .fr-row+.fr-row{border-top:1px solid var(--line)}
+#v-friends .fr-row.me{background:none;box-shadow:none}
+#v-friends .fr-row.me .fr-nm b{color:var(--accent)}
+#v-friends .fr-bar{height:4px;border-radius:2px}
+#v-friends .fr-bar i{background:color-mix(in srgb,var(--accent) 80%,transparent);border-radius:2px}
+#v-friends .fr-rank{font-size:13.5px}
+#v-friends .fr-inv{min-height:34px;padding:0 10px;border-radius:999px;background:none;border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){#v-friends .fr-inv:hover{color:var(--ink);border-color:var(--accent)}}
+@media (max-width:560px){#v-friends .fr-invl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#v-friends .fr-inv{width:34px;padding:0;justify-content:center}}
+/* add a friend and settings: plain cards */
+#v-friends #fr-add{display:flex;align-items:flex-end;gap:10px}
+#v-friends #fr-add .rm-f{flex:1}
+#v-friends .fr-man summary{list-style:none;display:flex;align-items:center;justify-content:space-between;color:var(--ink);font-size:14.5px;font-weight:600}
+#v-friends .fr-man summary::-webkit-details-marker{display:none}
+#v-friends .fr-man summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .2s var(--ease-out,ease)}
+#v-friends .fr-man[open] summary::after{transform:rotate(-135deg)}
 
 /* ---- Apple-style polish ---- */
 /* on/off settings are switches, like iOS: a knob that slides, and stretches while you press it */
@@ -7583,7 +7625,7 @@ rmq.addEventListener&&rmq.addEventListener("change",()=>{if(themesBuilt)renderHo
    S.settings.sfx = {on, kind, tap, tick, vol}; off until turned on in Themes. Typing sounds follow input events,
    so phone keyboards work too (never password fields), taps play on pointerdown for instant feedback, and ticking
    off a task chimes. Everything is synthesized on the shared actx, so nothing downloads. */
-const SFX_DEF={on:false,kind:"soft",tap:true,tick:true,vol:60},SFX_KINDS=[["soft","Soft"],["creamy","Creamy"],["mech","Mechanical"],["type","Typewriter"],["bubble","Bubble"]];
+const SFX_DEF={on:false,kind:"soft",tap:true,tick:true,vol:60},SFX_KINDS=[["none","None"],["soft","Soft"],["creamy","Creamy"],["mech","Mechanical"],["type","Typewriter"],["bubble","Bubble"]];
 function sfxGet(){const s=S.settings.sfx;return Object.assign({},SFX_DEF,(s&&typeof s==="object")?s:{});}
 let sfxBus=null,sfxLast=0,sfxNoise=null;
 function sfxOut(){ensureAudio();if(!actx)return null;if(!sfxBus||sfxBus.context!==actx){sfxBus=actx.createGain();sfxBus.connect(actx.destination);sfxNoise=null;}sfxBus.gain.value=Math.pow(sfxGet().vol/100,1.6)*.9;return sfxBus;}
@@ -7603,6 +7645,7 @@ function sfxCreamy(c,out,t,{v=1,ps=1,up=false,big=false,noise}){
 }
 function sfxPlay(what,key){
   const o=sfxGet();if(!o.on||(what==="tap"&&!o.tap)||(what==="tick"&&!o.tick))return;
+  if(what==="key"&&o.kind==="none")return; /* typing sound off; taps and ticks can still play */
   const now=performance.now();if(what!=="tick"&&now-sfxLast<28)return;sfxLast=now;
   const out=sfxOut();if(!out)return;
   const t=actx.currentTime+.005,r=1+(Math.random()-.5)*.16,low=key==="Enter"||key===" "?.72:key==="Backspace"?.86:1;
@@ -7620,7 +7663,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&sfxT
 document.addEventListener("pointerdown",e=>{if(e.button)return;const b=e.target.closest&&e.target.closest("button,a[href],[role=button],[role=tab],summary,select,input[type=checkbox],input[type=radio]");if(b&&!b.disabled)sfxPlay("tap");},true);
 function renderSfx(){const o=sfxGet();$("#sfx-on").checked=o.on;$("#sfx-tap").checked=o.tap;$("#sfx-tick").checked=o.tick;$("#sfx-vol").value=o.vol;
   $("#sfx-kind").innerHTML=SFX_KINDS.map(([v,n])=>`<button type="button" data-sfk="${v}" aria-pressed="${o.kind===v}">${n}</button>`).join("");
-  $("#sfx-panel").classList.toggle("sfx-off",!o.on);}
+  $("#sfx-panel").classList.toggle("sfx-off",!o.on);{const tr=$("#sfx-try");if(tr)tr.hidden=o.kind==="none";}}
 function sfxSet(p){S.settings.sfx=Object.assign(sfxGet(),p);save();renderSfx();}
 function sfxDemo(){["a","b","c"].forEach((k,i)=>setTimeout(()=>sfxPlay("key",k),60+i*95));}
 $("#sfx-on").addEventListener("change",e=>{sfxSet({on:e.target.checked});if(e.target.checked)sfxDemo();});
@@ -9346,7 +9389,7 @@ function rmDashCard(d){
 function rmDashTray(){ /* the Dashes tray in the Friends panel: what friends sent you in the last day, newest first */
   if(!rmDashOk()||!rmDashFr().length)return "";const inb=RM.dash.inbox||[],unseen=inb.filter(d=>!d.opened_at).length;
   const st=Object.values(RM.dash.st).filter(s=>s.count>0).length;
-  return `<section class="dash-tray" id="fr-dash" aria-labelledby="dash-th"><div class="dash-th"><div><b id="dash-th"><span aria-hidden="true">🔥</span> Dashes${unseen?` <span class="dash-badge">${unseen}</span>`:""}</b><span>${st?T_(st===1?"1 streak going":`${st} streaks going`):T_("Swap a Dash every day to build a streak")}</span></div><button type="button" class="btn small" data-fr="dash">Send a Dash</button></div>
+  return `<section class="dash-tray" id="fr-dash" aria-labelledby="dash-th"><div class="dash-th"><div><b id="dash-th">Dashes${unseen?` <span class="dash-badge">${unseen}</span>`:""}</b><span>${st?T_(st===1?"1 streak going":`${st} streaks going`):T_("Swap a Dash every day to build a streak")}</span></div><button type="button" class="btn small" data-fr="dash">Send a Dash</button></div>
     ${inb.length?`<ol class="dash-list">${inb.slice(0,20).map(rmDashCard).join("")}</ol>`:`<p class="dash-empty">Tell a friend what you're working on. When you both send one every day, your streak grows.</p>`}</section>`;
 }
 function rmDashPaint(){
@@ -9733,7 +9776,7 @@ function frRender(){
     ${!FR.old&&!P.username?`<div class="fr-req fr-nudge"><span>Pick a username so friends can add you by name.</span><button type="button" class="btn small" data-fr="profile">Choose a username</button></div>`:""}
     ${inc.map(x=>`<div class="fr-req">${frAv(x)}<span><b>${esc(x.name)}</b>${x.username?` <span class="fr-un">@${esc(x.username)}</span>`:""} wants to be friends</span><button type="button" class="btn small" data-fr="accept" data-id="${x.user_id}">Accept</button><button type="button" class="btn ghost small" data-fr="decline" data-id="${x.user_id}">Decline</button></div>`).join("")}
     ${fr.length?`<div id="fr-dashw"></div><div id="fr-mini" class="rmini"></div>`:""}
-    <div class="fr-tools"><div class="seg" id="fr-wk" role="group" aria-label="Leaderboard week"><button type="button" data-w="0" aria-pressed="${!FR.wk}">This week</button><button type="button" data-w="1" aria-pressed="${!!FR.wk}">Last week</button></div></div>
+    <div class="fr-tools fr-lbh"><b class="fr-sh">Leaderboard</b><div class="seg" id="fr-wk" role="group" aria-label="Leaderboard week"><button type="button" data-w="0" aria-pressed="${!FR.wk}">This week</button><button type="button" data-w="1" aria-pressed="${!!FR.wk}">Last week</button></div></div>
     ${FR.board.length>1||fr.length?`<ol class="fr-board" aria-label="Focus time leaderboard">${FR.board.map((x,i)=>`<li class="fr-row${x.is_me?" me":""}" data-uid="${esc(x.user_id||"")}"><span class="fr-rank" aria-label="Rank ${i+1}">${i+1}</span>${frAv(x)}<span class="fr-nm"><b>${esc(x.name)}${x.is_me?" (you)":""}${x.is_me?"":`<i class="fr-on" role="img" title="Online" aria-label="Online"></i><span class="fr-flw" data-fl="${esc(x.user_id||"")}"></span>`}</b><span class="fr-bar" aria-hidden="true"><i style="transform:scaleX(${(x.minutes/max).toFixed(4)})"></i></span></span><span class="fr-val">${fmtMins(x.minutes)}<small>${x.sessions} session${x.sessions===1?"":"s"}</small></span>${x.is_me?"":rmRowInv(x)}</li>`).join("")}</ol>`
       :`<p class="muted" style="margin:0">${FR.old?"No friends yet. Send someone your invite link, or add their code below.":"No friends yet. Send someone your invite link, or add their username below."}</p>`}
     <form class="rm-join" id="fr-add" autocomplete="off">${FR.old?`<label class="rm-f"><span>Add a friend by code</span><input type="text" id="fr-code" maxlength="9" placeholder="ABCD-2345" autocapitalize="characters" spellcheck="false"></label>`:`<label class="rm-f"><span>Add a friend by username or code</span><input type="text" id="fr-code" maxlength="24" placeholder="@username or ABCD-2345" autocapitalize="none" autocorrect="off" spellcheck="false"></label>`}<div class="rm-btns"><button class="btn ghost" type="submit">Add</button></div></form>
@@ -10626,6 +10669,8 @@ var NEWS=[
  {id:"2026-12-22",when:"December 22",items:[
   ["🖥️","True full screen","The full-screen button on the clock now hides the browser's tabs and address bar, like a video. Press Esc to leave.","fullscreen"],
   ["🎚️","Switches","On and off settings are now switches that slide, like on a phone.","settings"],
+  ["👥","A tidier Friends page","Dashes, the study table and the leaderboard now sit in clean, matching cards.","friends"],
+  ["🔇","Silent typing","Pick None under Typing sound to type quietly. Taps and ticks still play.","settings"],
   ["👆","Smoother on phones","Drag a pop-up down to close it, and buttons, tabs and chips react the moment you press them.","settings"]]},
  {id:"2026-12-20",when:"December 20",items:[
   ["👥","A Friends tab","Study rooms, your friends and Dashes have their own tab, with a badge when someone sends you a Dash.","friends"],

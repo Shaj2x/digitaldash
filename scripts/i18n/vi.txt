@@ -2082,3 +2082,8 @@
 2119|Các cài đặt bật/tắt giờ là công tắc trượt, như trên điện thoại.
 2120|Mượt hơn trên điện thoại
 2121|Kéo cửa sổ xuống để đóng; nút, tab và nhãn phản hồi ngay khi bạn nhấn.
+2122|Bảng xếp hạng
+2123|Trang Bạn bè gọn gàng hơn
+2124|Dash, bàn học và bảng xếp hạng giờ nằm trong các thẻ gọn gàng, đồng bộ.
+2125|Gõ phím im lặng
+2126|Chọn Không ở Âm gõ phím để gõ yên lặng. Âm chạm và đánh dấu vẫn phát.

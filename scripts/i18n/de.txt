@@ -2082,3 +2082,8 @@
 2119|Ein-/Aus-Einstellungen sind jetzt Schalter zum Schieben, wie auf dem Handy.
 2120|Flüssiger auf dem Handy
 2121|Zieh ein Fenster nach unten, um es zu schließen; Tasten, Tabs und Chips reagieren sofort beim Drücken.
+2122|Bestenliste
+2123|Aufgeräumte Freunde-Seite
+2124|Dashes, Lerntisch und Bestenliste stehen jetzt in klaren, einheitlichen Karten.
+2125|Leises Tippen
+2126|Wähle bei Tippgeräusch „Keins“, um leise zu tippen. Tippen und Abhaken klingen weiter.

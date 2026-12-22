@@ -2082,3 +2082,8 @@
 2119|Les réglages activer/désactiver sont maintenant des interrupteurs qui glissent, comme sur un téléphone.
 2120|Plus fluide sur téléphone
 2121|Fais glisser une fenêtre vers le bas pour la fermer ; boutons, onglets et étiquettes réagissent dès que tu appuies.
+2122|Classement
+2123|Une page Amis plus nette
+2124|Les Dashes, la table d'étude et le classement sont maintenant dans des cartes nettes et assorties.
+2125|Frappe silencieuse
+2126|Choisis Aucun dans Son de frappe pour taper en silence. Les touchers et les coches sonnent toujours.

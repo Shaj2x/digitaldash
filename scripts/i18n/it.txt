@@ -2082,3 +2082,8 @@
 2119|Le impostazioni on/off ora sono interruttori che scorrono, come sul telefono.
 2120|Più fluido sul telefono
 2121|Trascina una finestra verso il basso per chiuderla; pulsanti, schede ed etichette reagiscono appena li premi.
+2122|Classifica
+2123|Una pagina Amici più ordinata
+2124|Dash, tavolo di studio e classifica ora stanno in schede pulite e coordinate.
+2125|Digitazione silenziosa
+2126|Scegli Nessuno in Suono di digitazione per scrivere in silenzio. Tocchi e spunte suonano ancora.

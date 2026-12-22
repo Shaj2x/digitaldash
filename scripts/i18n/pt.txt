@@ -2082,3 +2082,8 @@
 2119|As opções de ligar e desligar agora são interruptores que deslizam, como no celular.
 2120|Mais suave no celular
 2121|Arraste uma janela para baixo para fechar; botões, abas e etiquetas reagem assim que você toca.
+2122|Classificação
+2123|Uma página de Amigos mais arrumada
+2124|Dashes, a mesa de estudo e o ranking agora ficam em cartões limpos e combinando.
+2125|Digitação silenciosa
+2126|Escolha Nenhum em Som de digitação para digitar em silêncio. Toques e marcações continuam com som.
