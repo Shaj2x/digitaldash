@@ -7180,7 +7180,14 @@ $("#clock-seg").addEventListener("click",e=>{const b=e.target.closest("button");
 $("#opt-24").addEventListener("change",e=>{S.settings.h24=e.target.checked;save();buildClock(clockKind);});
 $("#opt-secs").addEventListener("change",e=>{S.settings.secs=e.target.checked;save();buildClock(clockKind);});
 $("#stage-style").addEventListener("click",()=>{document.body.classList.remove("zen");thGo("#stage-sec");});
-$("#zen").addEventListener("click",()=>vt(()=>{document.body.classList.toggle("zen");if(document.body.classList.contains("zen"))show("focus");}));
+$("#zen").addEventListener("click",()=>{const on=!document.body.classList.contains("zen");zenFS(on);vt(()=>{document.body.classList.toggle("zen",on);if(on)show("focus");});});
+/* Zen also goes truly full screen, like a video: the browser's tabs and address bar go away. Leaving full screen
+   (Esc, or the browser's own control) leaves zen too. Where a browser can't (iPhone Safari), zen still fills the window. */
+function zenFS(on){const d=document,el=d.documentElement,cur=d.fullscreenElement||d.webkitFullscreenElement;
+  try{if(on&&!cur){const r=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):el.webkitRequestFullscreen&&el.webkitRequestFullscreen();zenFS.mine=true;if(r&&r.catch)r.catch(()=>{zenFS.mine=false;});}
+    else if(!on&&cur&&zenFS.mine){zenFS.mine=false;const r=d.exitFullscreen?d.exitFullscreen():d.webkitExitFullscreen&&d.webkitExitFullscreen();if(r&&r.catch)r.catch(()=>{});}}catch(e){}}
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&zenFS.mine){zenFS.mine=false;if(document.body.classList.contains("zen"))vt(()=>{document.body.classList.remove("zen");moveInd(true);});}}));
+new MutationObserver(()=>{if(!document.body.classList.contains("zen"))zenFS(false);}).observe(document.body,{attributes:true,attributeFilter:["class"]});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("zen"))vt(()=>{document.body.classList.remove("zen");moveInd(true);});});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(clockKind==="analog")syncAnalog();tick(true);loop();}});
 
