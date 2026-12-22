@@ -838,7 +838,18 @@ html.lg .msi{background:color-mix(in srgb,var(--panel) 72%,transparent)}
 #tk-filters[hidden]{display:none!important}
 @media (max-width:640px){.seg.vtabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.seg.vtabs.end{-webkit-mask-image:none;mask-image:none}}
 #tk-filters{margin:4px 0 12px}
-.th-top{position:sticky;top:0;z-index:6;margin:0 -6px 8px;padding:8px 6px 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:0 0 calc(var(--r,14px) + 8px) calc(var(--r,14px) + 8px)}
+.th-top{position:sticky;top:0;z-index:6;margin:0 -6px 8px;padding:8px 6px 10px;background:var(--bg);border-radius:0 0 calc(var(--r,14px) + 8px) calc(var(--r,14px) + 8px);box-shadow:0 14px 18px -16px rgba(0,0,0,.5)}
+/* calm preview: shorter, no seconds, no Up next, so nothing ticks while you browse; solid header, no per-frame blur */
+.th-prev .stage{height:clamp(130px,17vh,170px)!important;padding:30px 14px 12px!important}
+.th-prev .flip .grp.s,.th-prev .flip .colon.s,.th-prev .digital .sec,.th-prev #an-s,.th-prev .now-task,.th-prev .stage-top{display:none!important}
+@media (max-width:640px){.th-prev .stage{height:128px!important;padding-top:44px!important}}
+/* preview + tabs are one floating card instead of a dark box behind them */
+.th-top{top:8px;margin:0 0 14px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r,14px) + 6px);overflow:hidden;box-shadow:0 18px 36px -22px rgba(0,0,0,.6)}
+.th-top .th-prev .stage{border:0;border-radius:0;box-shadow:none;margin:0}
+.th-top .th-tabs,html.lg .th-top .th-tabs{margin:0;padding:6px;border:0;border-top:1px solid color-mix(in srgb,var(--card-ink) 10%,transparent);border-radius:0;background:var(--panel);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.th-top .th-prev.off{padding:8px 8px 0;background:var(--panel)}
+@media (max-width:640px){.th-top{top:6px;margin:0 -2px 12px}.th-top .th-tabs{margin:0}}
+.th-prev-bar{top:8px!important}
 .th-prev{margin:0}
 .th-tabs{display:flex;gap:4px;margin-top:10px;padding:4px;border-radius:calc(var(--r,14px) + 2px);background:var(--panel);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;box-shadow:0 10px 24px -16px rgba(0,0,0,.45)}
 .th-tabs::-webkit-scrollbar{display:none}
@@ -848,7 +859,7 @@ html.lg .msi{background:color-mix(in srgb,var(--panel) 72%,transparent)}
 .th-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 html.lg .th-tabs{background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
 .th-pane{padding-bottom:24px}
-@media (max-width:640px){.th-tabs{margin-top:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.th-tabs.end{mask-image:none;-webkit-mask-image:none}.th-tabs button{padding:0 13px;font-size:13.5px}.th-prev .stage{height:150px!important;padding-top:44px!important}}
+@media (max-width:640px){.th-tabs{margin-top:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}.th-tabs.end{mask-image:none;-webkit-mask-image:none}.th-tabs button{padding:0 13px;font-size:13.5px}.th-prev .stage{height:128px!important;padding-top:44px!important}}
 .th-pane>.sec.th-h:first-child{margin-top:18px}
 .sec.th-h{font-family:var(--ui);font-size:17px;font-weight:700;text-transform:none;letter-spacing:0;margin:30px 0 10px}
 .th-hint{margin:-4px 0 12px}
@@ -4987,7 +4998,7 @@ function fitClock(){
   /* full screen (zen): grow past the normal size to fill about 90% of the width, leaving room
      above and below for the date and "Up next" */
   if(stg.closest(".th-prev")){
-    const ph=innerWidth<=640,pk=Math.min(1,(stg.clientWidth*(ph?.86:.6))/wd,Math.max(40,stg.clientHeight-(ph?58:118))/ht);
+    const ph=innerWidth<=640,pk=Math.min(1,(stg.clientWidth*(ph?.86:.6))/wd,Math.max(40,stg.clientHeight-(ph?74:52))/ht);
     w.style.setProperty("--fk",Math.max(.12,pk).toFixed(3));return;}
   if(document.body.classList.contains("zen")){
     const zk=Math.min(stg.clientWidth*.9/wd,Math.max(80,stg.clientHeight-Math.min(260,stg.clientHeight*.38))/ht,4);
