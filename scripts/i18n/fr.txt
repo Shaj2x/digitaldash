@@ -2122,3 +2122,16 @@
 2159|Choisis sur quoi tu travailles
 2160|Choisis une tâche ou un cours sur le minuteur et ton temps se répartit par cours.
 2161|Aller aux tâches
+2162|23 décembre
+2163|Un calendrier plus net
+2164|Des jours compacts sur mobile, l'heure au-dessus de chaque événement et une carte d'accueil dans le bilan de la semaine en attendant ta première semaine.
+2165|Amis et Réglages sur deux colonnes
+2166|Sur ordinateur, Amis et Réglages utilisent tout l'écran, avec des lignes nettes et une seule pastille d'invitation.
+2167|Un formulaire de tâche plus simple
+2168|Cours, projet et répétition sont sous Plus d'options, qui affiche ce qui est choisi une fois fermé.
+2169|Une page Focus plus courte
+2170|Les 13 curseurs de sons s'ouvrent depuis Crée ton mix, et Sons et Spotify partagent une ligne.
+2171|Essayer avec des exemples
+2172|Nouveau ici ? Charge quelques tâches d'exemple, puis retire-les en un geste depuis la barre en haut.
+2173|Un défilement plus fluide
+2174|Défiler sur les fonds animés et le verre liquide saute beaucoup moins d'images.

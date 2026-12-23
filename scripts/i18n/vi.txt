@@ -2122,3 +2122,16 @@
 2159|Chọn việc bạn đang làm
 2160|Chọn một việc hoặc môn học trên đồng hồ và thời gian sẽ chia theo môn.
 2161|Đến việc cần làm
+2162|23 tháng 12
+2163|Lịch gọn gàng hơn
+2164|Ngày gọn trên điện thoại, giờ nằm trên mỗi sự kiện, và một thẻ chào mừng trong Tổng kết tuần cho đến khi bạn có một tuần để xem lại.
+2165|Bạn bè và Cài đặt chia hai cột
+2166|Trên máy tính, Bạn bè và Cài đặt dùng cả màn hình, với các hàng gọn gàng và một nút mời duy nhất.
+2167|Biểu mẫu việc cần làm đơn giản hơn
+2168|Môn học, dự án và lặp lại nằm trong Tùy chọn khác, khi đóng vẫn cho thấy những gì đã chọn.
+2169|Trang Tập trung ngắn hơn
+2170|13 thanh trượt âm thanh mở từ Tự phối, và Âm thanh cùng Spotify nằm chung một hàng.
+2171|Dùng thử với ví dụ
+2172|Mới dùng? Tải vài việc mẫu, rồi xóa chúng bằng một chạm từ thanh ở trên cùng.
+2173|Cuộn mượt hơn
+2174|Cuộn trên nền động và kính lỏng bị giật khung hình ít hơn nhiều.

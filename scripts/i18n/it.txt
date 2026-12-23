@@ -2122,3 +2122,16 @@
 2159|Scegli su cosa stai lavorando
 2160|Scegli un'attività o un corso sul timer e il tuo tempo si divide per corso.
 2161|Vai alle attività
+2162|23 dicembre
+2163|Un calendario più ordinato
+2164|Giorni compatti sul telefono, l'orario sopra ogni evento e una scheda di benvenuto nel riepilogo settimanale finché non hai una settimana da rivedere.
+2165|Amici e Impostazioni su due colonne
+2166|Sul computer, Amici e Impostazioni usano tutto lo schermo, con righe ordinate e un'unica pillola d'invito.
+2167|Un modulo attività più semplice
+2168|Corso, progetto e ripetizione sono in Altre opzioni, che da chiuso mostra cosa è impostato.
+2169|Una pagina Focus più corta
+2170|I 13 cursori dei suoni si aprono da Crea il tuo mix, e Suoni e Spotify condividono una riga.
+2171|Prova con esempi
+2172|Sei nuovo? Carica qualche attività di esempio e rimuovila con un tocco dalla barra in alto.
+2173|Scorrimento più fluido
+2174|Scorrere su sfondi animati e vetro liquido perde molti meno fotogrammi.

@@ -2122,3 +2122,16 @@
 2159|Escolha no que está trabalhando
 2160|Escolha uma tarefa ou curso no timer e seu tempo se divide por curso.
 2161|Ir para tarefas
+2162|23 de dezembro
+2163|Um calendário mais arrumado
+2164|Dias compactos no celular, o horário acima de cada evento e um cartão de boas-vindas no resumo da semana até você ter uma semana para rever.
+2165|Amigos e Ajustes em duas colunas
+2166|No computador, Amigos e Ajustes usam a tela inteira, com linhas organizadas e uma única pílula de convite.
+2167|Um formulário de tarefa mais simples
+2168|Curso, projeto e repetição ficam em Mais opções, que mostra o que está definido quando fechado.
+2169|Uma página de Foco mais curta
+2170|Os 13 controles de som abrem em Faça seu mix, e Sons e Spotify dividem uma linha.
+2171|Testar com exemplos
+2172|Novo por aqui? Carregue algumas tarefas de exemplo e remova com um toque pela barra no topo.
+2173|Rolagem mais suave
+2174|Rolar sobre fundos animados e vidro líquido perde muito menos quadros.

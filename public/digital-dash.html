@@ -10867,6 +10867,13 @@ whenNear("#spx",()=>{lfSeen=true;lfRender();});if(lfKey()&&spS().lfm)lfFetch();
    used the app before see the new entries once in a dialog (the last one seen is S.settings.news, so it syncs across
    devices); new people get the welcome tour instead and start caught up. Also in the command bar and Themes. */
 var NEWS=[
+ {id:"2026-12-23",when:"December 23",items:[
+  ["📅", "A tidier calendar", "Compact days on phones, the time above each event, and a welcome card in Week review until you have a week to look back on.", "calendar"],
+  ["👥", "Friends and Settings in two columns", "On a computer, Friends and Settings use the whole screen, with tidy rows and a single invite pill.", "friends"],
+  ["➕", "A simpler task form", "Course, project and repeat sit under More options, which shows what's set when it's closed.", "taskform"],
+  ["🎧", "A shorter Focus page", "The 13 sound sliders open from Mix your own, and Sounds and Spotify share a row.", "sounds"],
+  ["🧪", "Try it with examples", "New here? Load a few example tasks, then remove them in one tap from the bar at the top.", "tasks"],
+  ["🌌", "Smoother scrolling", "Scrolling over animated backgrounds and liquid glass drops far fewer frames.", "silk"]]},
  {id:"2026-12-22",when:"December 22",items:[
   ["✨","Cleaner pages","Smaller titles, a lighter calendar, plain labels and two-line tasks on phones.","tasks"],
   ["🖼️","A calmer live preview","In Themes, the preview sits beside your options and shows your look, colours, fonts and background.","themes"],
@@ -10918,6 +10925,9 @@ function newsGo(go){
   else if(go==="more"){setTimeout(()=>moreOpen(),250);}
   else if(go==="fullscreen"){at("focus");setTimeout(()=>{const z=$("#zen");if(z)z.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});},150);}
   else if(go==="settings"){show("settings");try{history.pushState(null,"","#settings");}catch(e){}}
+  else if(go==="calendar")at("calendar");
+  else if(go==="taskform"){at("tasks","#task-form");if(typeof setTaskMode==="function")setTaskMode("tasks");}
+  else if(go==="sounds")at("focus","#jukebox");
   else if(go==="goal"){at("focus");setTimeout(()=>{const g=$("#goal-chip");if(g)g.click();},200);}
   else if(go==="share"){at("calendar");setTimeout(()=>recapOpen("week"),200);}
   else if(go==="silk"){thGo("#bg-type");setTimeout(()=>{const b=$('#bg-type [data-t="live"]');if(b)b.click();},250);}

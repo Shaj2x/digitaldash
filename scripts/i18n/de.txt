@@ -2122,3 +2122,16 @@
 2159|Wähle, woran du arbeitest
 2160|Wähle beim Timer eine Aufgabe oder einen Kurs, dann wird deine Zeit nach Kurs aufgeteilt.
 2161|Zu den Aufgaben
+2162|23. Dezember
+2163|Ein aufgeräumterer Kalender
+2164|Kompakte Tage auf dem Handy, die Uhrzeit über jedem Termin und eine Willkommenskarte im Wochenrückblick, bis es eine Woche zum Zurückblicken gibt.
+2165|Freunde und Einstellungen in zwei Spalten
+2166|Am Computer nutzen Freunde und Einstellungen den ganzen Bildschirm, mit klaren Zeilen und einer einzigen Einladungs-Pille.
+2167|Ein einfacheres Aufgabenformular
+2168|Kurs, Projekt und Wiederholung liegen unter Weitere Optionen, das im geschlossenen Zustand zeigt, was eingestellt ist.
+2169|Eine kürzere Fokus-Seite
+2170|Die 13 Klangregler öffnen sich über Selbst mischen, und Klänge und Spotify teilen sich eine Reihe.
+2171|Mit Beispielen ausprobieren
+2172|Neu hier? Lade ein paar Beispielaufgaben und entferne sie mit einem Tipp über die Leiste oben.
+2173|Flüssigeres Scrollen
+2174|Scrollen über animierte Hintergründe und Flüssigglas lässt viel weniger Bilder aus.

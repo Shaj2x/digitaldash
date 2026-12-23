@@ -2122,3 +2122,16 @@
 2159|Elige en qué estás trabajando
 2160|Elige una tarea o curso en el temporizador y tu tiempo se divide por curso.
 2161|Ir a tareas
+2162|23 de diciembre
+2163|Un calendario más ordenado
+2164|Días compactos en el móvil, la hora sobre cada evento y una tarjeta de bienvenida en el resumen semanal hasta que tengas una semana que revisar.
+2165|Amigos y Ajustes en dos columnas
+2166|En el ordenador, Amigos y Ajustes usan toda la pantalla, con filas ordenadas y una sola píldora de invitación.
+2167|Un formulario de tareas más simple
+2168|Curso, proyecto y repetición están en Más opciones, que muestra lo elegido cuando está cerrado.
+2169|Una página de Enfoque más corta
+2170|Los 13 controles de sonido se abren desde Haz tu mezcla, y Sonidos y Spotify comparten fila.
+2171|Probar con ejemplos
+2172|¿Eres nuevo? Carga unas tareas de ejemplo y quítalas con un toque desde la barra de arriba.
+2173|Desplazamiento más fluido
+2174|Desplazarte sobre fondos animados y cristal líquido pierde muchos menos fotogramas.
