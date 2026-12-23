@@ -2105,3 +2105,11 @@
 2142|Hake eine Aufgabe ab, dann erscheint sie hier.
 2143|Weitere Optionen
 2144|Selbst mischen
+2145|Du probierst Digital Dash mit Beispieldaten aus.
+2146|Du siehst Beispieldaten
+2147|Beispiele entfernen
+2148|Deine Liste ist leer
+2149|Schreib es so, wie du es sagen würdest, etwa „Laborbericht Freitag hoch“, und Datum und Dringlichkeit werden automatisch ausgefüllt. Oder schau dich zuerst mit ein paar Beispielaufgaben um.
+2150|Mit Beispielen ausprobieren
+2151|Leer starten
+2152|Beispieldaten hinzugefügt. Du kannst sie jederzeit über die Leiste oben entfernen.

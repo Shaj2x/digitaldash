@@ -3424,6 +3424,16 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
 .jb-tog-sum{color:var(--accent);font-weight:600}
 @media (prefers-reduced-motion:reduce){.jb-tog svg{transition:none}}
 @media (min-width:1000px){.fx-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}.fx-row>.panel{margin-top:0!important;margin-bottom:0!important}.fx-row{margin-top:18px}}
+/* first visit: a friendly empty list and a bar while example data is loaded */
+.tk-first{display:grid;justify-items:start;gap:8px;margin:6px 0 4px;padding:20px;border:1px dashed var(--line);border-radius:calc(var(--r,14px) + 2px)}
+.tk-first b{font-size:16px}
+.tk-first p{margin:0 0 6px;color:var(--muted);max-width:52ch}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:14px 48px 0;padding:8px 8px 8px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);font-size:14px}
+.demo-bar[hidden]{display:none}
+.demo-bar .db-s{display:none}
+@media (max-width:640px){.demo-bar{margin:12px 16px 0;font-size:13.5px;flex-wrap:nowrap}.demo-bar .db-l{display:none}.demo-bar .db-s{display:inline}}
+.demo-bar .btn{flex:none}
+body.zen .demo-bar{display:none}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -3456,6 +3466,7 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
         <button class="cmdk" id="cmdk-open" type="button" aria-label="Search or run a command" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="cmdk-lbl">Search or do anything</span><kbd class="kbd-mac">⌘K</kbd><kbd class="kbd-pc">Ctrl K</kbd></button>
       </div>
     </header>
+    <div class="demo-bar" id="demo-bar" role="status" hidden><span class="db-l">You're trying Digital Dash with example data.</span><span class="db-s">You're seeing example data</span><button type="button" class="btn ghost small" id="demo-bar-rm">Remove examples</button></div>
     <!-- FOCUS -->
     <section class="view on in" id="v-focus">
       <h1 id="greet" data-sub="t-focus">Let's get to work</h1>
@@ -5483,6 +5494,7 @@ function renderTasks(mode){
   renderProjects();
   const el=$("#task-list");
   flipRender(el,()=>{
+  if(!list.length&&!S.tasks.length&&!projFilter&&taskFilter!=="done"){el.innerHTML=`<div class="tk-first"><b>Your list is empty</b><p>Type it like you'd say it, like “lab report friday high”, and the date and urgency fill themselves in. Or look around with a few example tasks first.</p><button type="button" class="btn" data-demo="load">Try it with examples</button></div>`;return;}
   if(!list.length){el.innerHTML=`<div class="empty">${projFilter&&taskFilter!=="done"&&!S.tasks.some(t=>t.proj===projFilter)?"No tasks in this project yet. Add one above and it goes straight in here.":taskFilter==="done"?"Nothing finished yet. Check one off.":taskFilter==="today"?"Nothing due or planned for today. Nice.":"No open tasks. Add one above."}</div>`;return;}
   el.innerHTML=list.map(t=>{const dl=t.due?dueLabel(t.due,t.dueTime):{t:t.plan?"Planned "+(t.plan===today?"today":t.plan===dkey(addDays(new Date(),1))?"tomorrow":niceDate(t.plan)):"",late:false};return `<div class="task${t.done?" done":" has-grip"}${t.done&&graceDone.has(t.id)?" grace":""}" data-id="${t.id}" style="--uc:var(--u${t.urg})">${t.done?"":`<button type="button" class="tgrip" aria-label="Move ${esc(t.title)}: drag, or use the arrow keys" title="Drag to move or into a project"><svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="3.5" r="1.6"/><circle cx="8.5" cy="3.5" r="1.6"/><circle cx="3.5" cy="9" r="1.6"/><circle cx="8.5" cy="9" r="1.6"/><circle cx="3.5" cy="14.5" r="1.6"/><circle cx="8.5" cy="14.5" r="1.6"/></svg></button>`}
     <button class="check" data-act="toggle" aria-label="${t.done?"Mark as not done":"Mark as done"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path pathLength="1" d="m5 12 5 5 9-10"/></svg></button>
@@ -5518,6 +5530,9 @@ function afterTaskChange(delay){clearTimeout(taskHold);taskHold=setTimeout(()=>{
 function amSync(){const p=[],c=$("#t-course").value.trim(),pj=$("#t-proj"),r=$("#t-rep");if(c)p.push(c);
   if(!$("#t-proj-f").hidden&&pj.value&&pj.selectedIndex>=0)p.push(pj.options[pj.selectedIndex].text);if(r.value)p.push(r.options[r.selectedIndex].text);
   $("#am-sum").textContent=p.length?"· "+p.join(" · "):"";}
+/* example data: a bar on every page while it's loaded, with one tap to remove it */
+function demoBarSync(){const on=S.tasks.some(t=>t.demo)||S.events.some(e=>e.demo);const b=$("#demo-bar");if(b)b.hidden=!on;const r=$("#demo-rm");if(r)r.hidden=!on;}
+$("#task-list").addEventListener("click",e=>{if(e.target.closest("[data-demo=load]"))loadDemo();});
 function dtSync(){$$(".dt-f").forEach(l=>l.classList.toggle("dt-empty",!l.querySelector("input").value));}
 {const f=$("#task-form");
   f.addEventListener("input",dtSync);f.addEventListener("change",dtSync);dtSync();
@@ -10393,7 +10408,7 @@ function tourRender(){
     ${st.more?`<ul class="tour-more"><li>${SKINS.length-1} themes, or build your own colour scheme</li><li>12 clock fonts and 12 text fonts</li><li>Photo, gradient and live animated backgrounds</li><li>Liquid glass, hover animations and corner roundness</li><li>Widgets you pick and arrange</li><li>Save it all as a preset and switch in one tap</li></ul>`:""}
     <div class="tour-dots" aria-hidden="true">${TOUR.map((_,i)=>`<i class="${i===tourStep?"on":""}"></i>`).join("")}</div>
     <p class="sr-only">Step ${tourStep+1} of ${TOUR.length}</p>
-    <div class="tour-act">${last?`${hasDemo?"":`<button type="button" class="btn ghost" data-tour="demo">Load example data</button>`}<button type="button" class="btn" data-tour="done">Start using it</button>`
+    <div class="tour-act">${last?(hasDemo?`<button type="button" class="btn" data-tour="done">Start using it</button>`:`<button type="button" class="btn ghost" data-tour="done">Start empty</button><button type="button" class="btn" data-tour="demo">Try it with examples</button>`)
       :`<button type="button" class="btn ghost" data-tour="skip">Skip</button><button type="button" class="btn" data-tour="next">Next</button>`}</div>`;
   if(!rmq.matches)anim($("#tour-body"),[{opacity:.4,transform:"translateX(8px)"},{opacity:1,transform:"none"}],{duration:220,easing:EASE_OUT});
 }
@@ -10421,8 +10436,8 @@ function loadDemo(){
     S.history=S.history||[];[[-28,3200],[-14,3480],[-1,3750]].forEach(([o,v])=>S.history.push({d:k(o),v,demo:true}));}
   S.courses=S.courses||[];if(!S.courses.length)S.courses.push({id:uid(),name:"CHEM 1301",target:85,demo:true,items:[{id:uid(),name:"Labs",w:25,score:"88"},{id:uid(),name:"Midterm",w:30,score:"41/50"},{id:uid(),name:"Quizzes",w:10,score:"9/10"},{id:uid(),name:"Final exam",w:35,score:""}]});
   S.goals=S.goals||[];if(!S.goals.length)S.goals.push({id:uid(),name:"Emergency fund",target:5000,by:dkey(addDays(new Date(),180)),track:"nw",demo:true});
-  save();renderAll();renderCourses();renderTimerTag();$("#demo-rm").hidden=false;
-  toast("Example data added. Remove it any time in Themes, Your data.");
+  save();renderAll();renderCourses();renderTimerTag();demoBarSync();
+  toast("Example data added. Remove it any time from the bar at the top.");
 }
 function removeDemo(){
   const keep=x=>!x.demo;
@@ -10430,7 +10445,7 @@ function removeDemo(){
   S.courses=(S.courses||[]).filter(keep);S.goals=(S.goals||[]).filter(keep);
   const tags=(S.focusTags||[]).filter(x=>x.demo);S.focusTags=(S.focusTags||[]).filter(keep);
   tags.forEach(x=>{S.sessions[x.d]=Math.max(0,(S.sessions[x.d]||0)-1);S.focusLog[x.d]=Math.max(0,(S.focusLog[x.d]||0)-x.sec);if(!S.sessions[x.d])delete S.sessions[x.d];if(!S.focusLog[x.d])delete S.focusLog[x.d];});
-  save();renderAll();renderCourses();$("#demo-rm").hidden=true;toast("Example data removed");
+  save();renderAll();renderCourses();demoBarSync();toast("Example data removed");
 }
 $("#tour").addEventListener("click",e=>{
   const b=e.target.closest("[data-tour]");if(!b)return;const a=b.dataset.tour;
@@ -12211,7 +12226,7 @@ if(window.DASH_DEMO)window.dashDemo={
   glass(on){S.settings.surface=on?"glass":"solid";applyTheme();},
   style(k){if(STYLES.some(x=>x[0]===k)){S.settings.style=k;applyTheme();}}
 };
-$("#demo-rm").hidden=!S.tasks.some(t=>t.demo);
+demoBarSync();$("#demo-bar-rm").addEventListener("click",removeDemo);
 if(!window.DASH_DEMO){if(firstRun)S.settings.news=NEWS[0].id; /* new here: the tour covers it, start caught up */
   else if((S.settings.news||"")<NEWS[0].id&&!acAuthHash)setTimeout(()=>{if(!document.querySelector("dialog[open]"))newsOpen();},1400);}
 {const want=firstRun&&!S.settings.welcomed&&!imported&&!acAuthHash&&!/[?&]room=/.test(location.href)&&!(lsGet(RMK)||{}).code; /* not over a sign-in or room link */

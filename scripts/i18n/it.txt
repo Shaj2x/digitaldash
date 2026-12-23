@@ -2105,3 +2105,11 @@
 2142|Spunta un'attività e apparirà qui.
 2143|Altre opzioni
 2144|Crea il tuo mix
+2145|Stai provando Digital Dash con dati di esempio.
+2146|Stai vedendo dati di esempio
+2147|Rimuovi esempi
+2148|La tua lista è vuota
+2149|Scrivilo come lo diresti, tipo “relazione di laboratorio venerdì alta”, e data e urgenza si compilano da sole. Oppure dai prima un'occhiata con qualche attività di esempio.
+2150|Prova con esempi
+2151|Inizia vuoto
+2152|Dati di esempio aggiunti. Rimuovili quando vuoi dalla barra in alto.

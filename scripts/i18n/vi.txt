@@ -2105,3 +2105,11 @@
 2142|Đánh dấu xong một việc và nó sẽ hiện ở đây.
 2143|Tùy chọn khác
 2144|Tự phối
+2145|Bạn đang dùng thử Digital Dash với dữ liệu mẫu.
+2146|Bạn đang xem dữ liệu mẫu
+2147|Xóa dữ liệu mẫu
+2148|Danh sách của bạn trống
+2149|Gõ như cách bạn nói, ví dụ “báo cáo thí nghiệm thứ sáu cao”, ngày và mức độ sẽ tự điền. Hoặc xem thử với vài việc mẫu trước.
+2150|Dùng thử với ví dụ
+2151|Bắt đầu trống
+2152|Đã thêm dữ liệu mẫu. Xóa bất cứ lúc nào từ thanh ở trên cùng.

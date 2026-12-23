@@ -2105,3 +2105,11 @@
 2142|Coche une tâche et elle apparaîtra ici.
 2143|Plus d'options
 2144|Crée ton mix
+2145|Tu essaies Digital Dash avec des données d'exemple.
+2146|Tu vois des données d'exemple
+2147|Retirer les exemples
+2148|Ta liste est vide
+2149|Écris-le comme tu le dirais, par exemple « rapport de labo vendredi haute », et la date et l'urgence se remplissent toutes seules. Ou découvre d'abord avec quelques tâches d'exemple.
+2150|Essayer avec des exemples
+2151|Commencer vide
+2152|Données d'exemple ajoutées. Retire-les quand tu veux depuis la barre en haut.
