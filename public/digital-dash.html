@@ -3434,6 +3434,9 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
 @media (max-width:640px){.demo-bar{margin:12px 16px 0;font-size:13.5px;flex-wrap:nowrap}.demo-bar .db-l{display:none}.demo-bar .db-s{display:inline}}
 .demo-bar .btn{flex:none}
 body.zen .demo-bar{display:none}
+/* task rows over a background: a tinted surface instead of a live blur on every row (blur per row cost ~60 dropped frames a scroll) */
+html.has-bg .task{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--panel) 90%,transparent)}
+html.lg .task,html.lgr .task{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--panel) 80%,transparent)}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -4370,8 +4373,12 @@ function liveDraw(dt){
     c.globalAlpha=1;
   }
 }
+/* Animated backgrounds pause while anything scrolls, so the scroll gets the whole frame; they carry on from where they were 160ms after it stops */
+let bgHold=false,bgHoldT=0;
+document.addEventListener("scroll",()=>{bgHold=true;clearTimeout(bgHoldT);bgHoldT=setTimeout(()=>{bgHold=false;},160);},{capture:true,passive:true});
 function liveFrame(now){
   LV.raf=0;if(document.hidden||!LV.scene)return;
+  if(bgHold){LV.last=now;LV.raf=requestAnimationFrame(liveFrame);return;} /* hold still while the page scrolls */
   const fps=document.documentElement.classList.contains("lgr")?15:30; /* refracting glass redraws whenever the background changes; these scenes drift slowly, so 15fps still reads as smooth */
   if(now-LV.last<1000/fps-2){LV.raf=requestAnimationFrame(liveFrame);return;}
   const dt=Math.min(.1,(now-(LV.last||now))/1000)*(S.settings.bg.speed||100)/100;LV.last=now;LV.t+=dt;
@@ -4429,6 +4436,7 @@ function silkDraw(now){
 }
 function silkFrame(now){
   SK.raf=0;if(document.hidden||!SK.on)return;
+  if(bgHold){SK.last=now;SK.raf=requestAnimationFrame(silkFrame);return;}
   const fps=document.documentElement.classList.contains("lgr")?15:30;
   if(now-SK.last<1000/fps-2){SK.raf=requestAnimationFrame(silkFrame);return;}
   const dt=Math.min(.1,(now-(SK.last||now))/1000)*(S.settings.bg.speed||100)/100*.6;SK.last=now;SK.t+=dt;
@@ -7556,7 +7564,7 @@ function lgKick(){if(!lgRAF){lgT=performance.now();lgRAF=requestAnimationFrame(l
    Red, green and blue are displaced by slightly different amounts for the thin colour fringe.
    Only Chromium can use an SVG filter as a backdrop-filter; other browsers keep the frosted blur. */
 const LGR_OK=(()=>{try{return !!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chrom/.test(b.brand)))&&CSS.supports("backdrop-filter","url(#x)");}catch(e){return false;}})();
-const LG_GLASS=".panel,.task,.rail,.picker .seg,.filters .seg,.toast";
+const LG_GLASS=".panel,.rail,.picker .seg,.filters .seg,.toast"; /* task rows: a tinted surface, not per-row refraction (each row was a filter redrawn on every scroll frame) */
 let lgDefs=null;const lgFilters=new Map();
 function lgSdf(px,py,hw,hh,r){const qx=Math.abs(px)-(hw-r),qy=Math.abs(py)-(hh-r);return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r;}
 const lgH=d=>Math.pow(1-Math.pow(1-d,4),.25);
