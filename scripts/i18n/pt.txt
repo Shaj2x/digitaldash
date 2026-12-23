@@ -2101,3 +2101,5 @@
 2138|Tour
 2139|Um passeio rápido pelo app.
 2140|Cole seu backup na caixa e toque em Restaurar de novo
+2141|Termine uma sessão de foco e seus minutos aparecem aqui.
+2142|Marque uma tarefa e ela aparece aqui.

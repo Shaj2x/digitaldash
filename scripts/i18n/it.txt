@@ -2101,3 +2101,5 @@
 2138|Tour
 2139|Un rapido giro dell'app.
 2140|Incolla il backup nella casella, poi premi di nuovo Ripristina
+2141|Completa una sessione di concentrazione e i tuoi minuti appariranno qui.
+2142|Spunta un'attività e apparirà qui.

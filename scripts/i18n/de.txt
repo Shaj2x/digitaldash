@@ -2101,3 +2101,5 @@
 2138|Tour
 2139|Ein kurzer Rundgang durch die App.
 2140|Füge deine Sicherung in das Feld ein und tippe dann erneut auf Wiederherstellen
+2141|Schließe eine Fokus-Sitzung ab, dann erscheinen deine Minuten hier.
+2142|Hake eine Aufgabe ab, dann erscheint sie hier.

@@ -3397,6 +3397,15 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
 #v-settings .set-row>span:first-child{flex:1 1 auto;min-width:0}
 #v-settings #sfx-panel .field>span{white-space:nowrap}
 @media (max-width:640px){#v-settings .set-row:has(.set-btns){flex-wrap:wrap}#v-settings .set-row:has(.set-btns)>span:first-child{flex:1 1 100%}#v-settings .set-btns{justify-content:flex-start}}
+/* calendar: compact phone month, two-line day items, no empty charts, a heatmap that doesn't balloon */
+@media (max-width:640px){#v-calendar .day,html.lg #v-calendar .day,html.has-bg #v-calendar .day{min-height:52px;padding:5px 3px}}
+#day-list .ditem{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tm x" "tt x";align-items:center;row-gap:1px;padding:8px 10px 8px 12px}
+#day-list .ditem .tm{grid-area:tm;min-width:0;font-size:12px}
+#day-list .ditem>span:nth-child(2){grid-area:tt;min-width:0;font-weight:500}
+#day-list .ditem .x{grid-area:x}
+#v-calendar .cals .hint{font-size:12.5px}
+.wk-empty{margin:0;padding:18px 0 6px;color:var(--muted);font-size:14px}
+.hm-scroll svg{max-width:760px!important}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -5884,8 +5893,8 @@ function renderWeek(){
       ${(()=>{const n=streakInfo(isThis?undefined:addDays(wkStart,6)).cur;return `<div class="kpi"><small>Goal streak</small><b>${n} day${n===1?"":"s"}</b><span class="dl same">Days in a row hitting your goal</span></div>`;})()}
     </div>
     <div class="wk-charts">
-      <div class="panel"><h3>Focus minutes</h3>${barChart(cur.perDay,d=>d.min,v=>fmtMins(v),"Focus minutes per day")}</div>
-      <div class="panel"><h3>Tasks finished</h3>${barChart(cur.perDay,d=>d.done,v=>`${v} task${v===1?"":"s"}`,"Tasks finished per day")}</div>
+      <div class="panel"><h3>Focus minutes</h3>${cur.focusMin?barChart(cur.perDay,d=>d.min,v=>fmtMins(v),"Focus minutes per day"):`<p class="wk-empty">Finish a focus session and your minutes show up here.</p>`}</div>
+      <div class="panel"><h3>Tasks finished</h3>${cur.done?barChart(cur.perDay,d=>d.done,v=>`${v} task${v===1?"":"s"}`,"Tasks finished per day"):`<p class="wk-empty">Tick off a task and it shows up here.</p>`}</div>
     </div>
     ${courseBreakdown(cur)}
     ${isThis?focusHeatmap():""}
