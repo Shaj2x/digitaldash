@@ -3372,6 +3372,19 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
 #msplit.sp-empty .sp-mid,#msplit.sp-empty .sp-top{grid-template-columns:minmax(0,1fr)}
 /* below 1100px the Spending / Net worth tabs already name the section: no repeated heading or zoom button */
 @media (max-width:1100px){#msplit .mzoom{display:none!important}#msplit .sp-head>.sec,#msplit .mcol-nw>.sp-head{display:none}#msplit .sp-head .sp-nav{margin-left:0;width:100%;justify-content:space-between}#msplit .sp-head{margin-bottom:10px}}
+/* friends, second pass: two columns on computers, the leaderboard heading inside its card, one invite pill */
+#v-friends .rmini-fh{text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--ink);font-weight:600}
+#v-friends #fr-hact{gap:0;padding:3px 3px 3px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+#v-friends #fr-hact .fr-at{padding:0 10px 0 0;border:0;background:none;color:var(--muted)}
+#v-friends #fr-hact .btn{border-radius:999px;min-height:32px}
+#v-friends .fr-lbh{margin:0;padding:14px 16px 6px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:calc(var(--r,14px) + 4px) calc(var(--r,14px) + 4px) 0 0;align-items:center}
+#v-friends .fr-lbh+.fr-board{margin-top:-16px;border-top:0;border-radius:0 0 calc(var(--r,14px) + 4px) calc(var(--r,14px) + 4px);padding-top:0}
+@media (min-width:1000px){
+ #v-friends #fr-body{grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);column-gap:18px;align-items:start}
+ #v-friends #fr-mini{grid-column:1;grid-row:1/span 6}
+ #v-friends #fr-dashw,#v-friends .fr-lbh,#v-friends .fr-board,#v-friends #fr-add,#v-friends .fr-man{grid-column:2}
+ #v-friends #fr-add{flex-wrap:wrap}
+}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -9860,7 +9873,7 @@ function frRender(){
     body.innerHTML=`<form class="rm-join" id="fr-start" autocomplete="off"><label class="rm-f"><span>Your name</span><input type="text" id="fr-name" maxlength="40" value="${esc(guess)}" placeholder="What friends see" required></label>${FR.old?"":`<label class="rm-f"><span>Username</span><span class="ac-un"><b aria-hidden="true">@</b><input type="text" id="fr-un" maxlength="20" placeholder="your_name" autocapitalize="none" autocorrect="off" spellcheck="false"></span></label>`}<div class="rm-btns"><button class="btn" type="submit">Turn on friends</button></div></form>
       <p class="ac-priv">Friends only see your name${FR.old?"":", username, photo"} and your weekly focus time. You choose who to add, and you can turn sharing off.</p>`;return;}
   const P=FR.prof,inc=FR.list.filter(x=>x.state==="incoming"),out=FR.list.filter(x=>x.state==="outgoing"),fr=FR.list.filter(x=>x.state==="friend");
-  sub.textContent=fr.length?`${fr.length} friend${fr.length===1?"":"s"} · ${FR.wk?"last week":"this week"}`:"Share your code to add your first friend.";
+  sub.textContent=fr.length?`${fr.length} friend${fr.length===1?"":"s"}`:"Share your code to add your first friend.";
   hact.innerHTML=`${P.username?`<span class="rm-code fr-at" title="Your username">@${esc(P.username)}</span>`:`<span class="rm-code" title="Your friend code">${frFmt(P.code)}</span>`}<button type="button" class="btn ghost small" data-fr="invite">Copy invite</button>`;
   const max=Math.max(1,...FR.board.map(x=>x.minutes));
   body.innerHTML=`
