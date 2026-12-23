@@ -2113,3 +2113,12 @@
 2150|Dùng thử với ví dụ
 2151|Bắt đầu trống
 2152|Đã thêm dữ liệu mẫu. Xóa bất cứ lúc nào từ thanh ở trên cùng.
+2153|Tuần của bạn hiện ở đây
+2154|Xem bạn đã tập trung bao lâu, đã xong gì và sắp tới là gì, so với tuần trước.
+2155|Bắt đầu hẹn giờ tập trung
+2156|Hoàn thành một phiên và những phút đầu tiên sẽ hiện ở đây.
+2157|Đánh dấu xong một việc
+2158|Việc đã xong lấp đầy biểu đồ theo từng ngày.
+2159|Chọn việc bạn đang làm
+2160|Chọn một việc hoặc môn học trên đồng hồ và thời gian sẽ chia theo môn.
+2161|Đến việc cần làm

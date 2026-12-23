@@ -2113,3 +2113,12 @@
 2150|Testar com exemplos
 2151|Começar vazio
 2152|Dados de exemplo adicionados. Remova quando quiser pela barra no topo.
+2153|Sua semana aparece aqui
+2154|Veja quanto você focou, o que terminou e o que vem por aí, comparado com a semana anterior.
+2155|Iniciar um timer de foco
+2156|Termine uma sessão e seus primeiros minutos aparecem aqui.
+2157|Marque uma tarefa
+2158|Tarefas concluídas preenchem o gráfico dia a dia.
+2159|Escolha no que está trabalhando
+2160|Escolha uma tarefa ou curso no timer e seu tempo se divide por curso.
+2161|Ir para tarefas

@@ -2113,3 +2113,12 @@
 2150|Prova con esempi
 2151|Inizia vuoto
 2152|Dati di esempio aggiunti. Rimuovili quando vuoi dalla barra in alto.
+2153|Qui compare la tua settimana
+2154|Guarda quanto ti sei concentrato, cosa hai finito e cosa ti aspetta, rispetto alla settimana prima.
+2155|Avvia un timer di concentrazione
+2156|Completa una sessione e i tuoi primi minuti arrivano qui.
+2157|Spunta un'attività
+2158|Le attività finite riempiono il grafico giorno per giorno.
+2159|Scegli su cosa stai lavorando
+2160|Scegli un'attività o un corso sul timer e il tuo tempo si divide per corso.
+2161|Vai alle attività

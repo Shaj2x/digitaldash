@@ -3437,6 +3437,15 @@ body.zen .demo-bar{display:none}
 /* task rows over a background: a tinted surface instead of a live blur on every row (blur per row cost ~60 dropped frames a scroll) */
 html.has-bg .task{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--panel) 90%,transparent)}
 html.lg .task,html.lgr .task{-webkit-backdrop-filter:none;backdrop-filter:none;background:color-mix(in srgb,var(--panel) 80%,transparent)}
+/* week review before there's anything to review */
+.wk-first{display:grid;gap:10px;max-width:760px}
+.wk-first h3{margin:0;font-size:18px}
+.wk-first>p{margin:0;color:var(--muted)}
+.wk-steps{margin:6px 0 4px;padding:0;list-style:none;counter-reset:wk;display:grid;gap:10px}
+.wk-steps li{counter-increment:wk;display:grid;grid-template-columns:28px 1fr;column-gap:10px;align-items:start}
+.wk-steps li::before{content:counter(wk);grid-row:1/3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink)}
+.wk-steps b{font-weight:600}.wk-steps span{color:var(--muted);font-size:14px}
+.wk-first-act{gap:10px;flex-wrap:wrap}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -5914,6 +5923,9 @@ function courseBreakdown(cur){ /* one measure across categories: a sorted bar li
   return `<div class="wk-split"><div class="panel wk-course"><h3>Time by course</h3><ul class="cbars">${rows.map(r=>`<li${r.muted?' class="mut"':""}><span class="cl">${esc(r.k)}</span><span class="cb"><i style="transform:scaleX(${(r.sec/max).toFixed(4)})"></i></span><span class="cv">${fmtMins(r.sec/60)}${r.n?` <small>${r.n} session${r.n===1?"":"s"}</small>`:""}</span></li>`).join("")}</ul></div>
     <div class="panel wk-course"><h3>Most time on</h3>${top.length?`<ul class="wl">${top.map(q=>`<li><i class="pip" style="--c:var(--u${q.t.urg})"></i><span>${esc(q.t.title)}</span><small>${fmtMins(q.sec/60)}</small></li>`).join("")}</ul>`:`<p class="empty">Tag sessions with a task to see it here.</p>`}</div></div>`;
 }
+{const wk=document.getElementById("week");if(wk)wk.addEventListener("click",e=>{const g=e.target.closest("[data-wkgo]");if(!g)return;
+  if(g.dataset.wkgo==="timer"){show("focus");if(clockKind!=="timer")setClock("timer");try{history.pushState(null,"","#focus");}catch(_){}}
+  else{show("tasks");try{history.pushState(null,"","#tasks");}catch(_){}}});}
 function renderWeek(){
   const el=$("#week");if(!el||calMode!=="week")return;
   wkStart=wkStart||weekStart(new Date());
@@ -5928,6 +5940,13 @@ function renderWeek(){
   const slipped=S.tasks.filter(t=>!t.done&&t.due&&t.due>=cur.keys[0]&&t.due<=cur.keys[6]&&dueAt(t)<new Date());
   const nextK=[dkey(addDays(wkStart,7)),dkey(addDays(wkStart,13))],next=S.tasks.filter(t=>!t.done&&t.due&&t.due>=nextK[0]&&t.due<=nextK[1]).sort((a,b)=>a.due<b.due?-1:1);
   const li=(t,extra)=>`<li><i class="pip" style="--c:var(--u${t.urg})"></i><span>${esc(t.title)}</span>${extra?`<small>${extra}</small>`:""}</li>`;
+  /* never focused and never finished a task: one card that says what this page will show, not a wall of zeros */
+  const fresh=isThis&&!Object.keys(S.sessions||{}).some(k=>S.sessions[k]>0)&&!S.tasks.some(t=>t.done);
+  if(fresh){el.innerHTML=`<div class="wk-head"><h2>This week<small>${range}</small></h2></div>
+    <div class="panel wk-first"><h3>Your week shows up here</h3><p>See how long you focused, what you finished and what's next, compared with the week before.</p>
+      <ol class="wk-steps"><li><b>Start a focus timer</b><span>Finish one session and your first minutes land here.</span></li><li><b>Tick off a task</b><span>Finished tasks fill the chart day by day.</span></li><li><b>Pick what you're working on</b><span>Choose a task or course on the timer and your time splits up by course.</span></li></ol>
+      <div class="row wk-first-act"><button type="button" class="btn" data-wkgo="timer">Start a focus timer</button><button type="button" class="btn ghost" data-wkgo="tasks">Go to tasks</button></div></div>
+    ${next.length?`<div class="wk-lists"><div class="panel"><h3>Coming up next week <span class="muted">${next.length}</span></h3><ul class="wl">${next.slice(0,8).map(t=>li(t,niceDate(t.due))).join("")}</ul></div></div>`:""}`;return;}
   el.innerHTML=`
     <div class="wk-head">
       <button class="icon-btn" data-wk="-1" aria-label="Previous week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>

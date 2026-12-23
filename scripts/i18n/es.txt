@@ -2113,3 +2113,12 @@
 2150|Probar con ejemplos
 2151|Empezar vacío
 2152|Datos de ejemplo añadidos. Quítalos cuando quieras desde la barra de arriba.
+2153|Aquí aparece tu semana
+2154|Mira cuánto te enfocaste, qué terminaste y qué viene, comparado con la semana anterior.
+2155|Inicia un temporizador de enfoque
+2156|Termina una sesión y tus primeros minutos aparecerán aquí.
+2157|Marca una tarea
+2158|Las tareas terminadas llenan el gráfico día a día.
+2159|Elige en qué estás trabajando
+2160|Elige una tarea o curso en el temporizador y tu tiempo se divide por curso.
+2161|Ir a tareas

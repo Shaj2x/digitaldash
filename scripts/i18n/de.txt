@@ -2113,3 +2113,12 @@
 2150|Mit Beispielen ausprobieren
 2151|Leer starten
 2152|Beispieldaten hinzugefügt. Du kannst sie jederzeit über die Leiste oben entfernen.
+2153|Hier erscheint deine Woche
+2154|Sieh, wie lange du fokussiert warst, was du erledigt hast und was als Nächstes kommt, im Vergleich zur Vorwoche.
+2155|Starte einen Fokus-Timer
+2156|Schließe eine Sitzung ab, dann landen hier deine ersten Minuten.
+2157|Hake eine Aufgabe ab
+2158|Erledigte Aufgaben füllen das Diagramm Tag für Tag.
+2159|Wähle, woran du arbeitest
+2160|Wähle beim Timer eine Aufgabe oder einen Kurs, dann wird deine Zeit nach Kurs aufgeteilt.
+2161|Zu den Aufgaben

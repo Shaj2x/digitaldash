@@ -2113,3 +2113,12 @@
 2150|Essayer avec des exemples
 2151|Commencer vide
 2152|Données d'exemple ajoutées. Retire-les quand tu veux depuis la barre en haut.
+2153|Ta semaine s'affiche ici
+2154|Vois combien de temps tu t'es concentré, ce que tu as terminé et ce qui arrive, par rapport à la semaine d'avant.
+2155|Lancer un minuteur de concentration
+2156|Termine une session et tes premières minutes arrivent ici.
+2157|Coche une tâche
+2158|Les tâches terminées remplissent le graphique jour après jour.
+2159|Choisis sur quoi tu travailles
+2160|Choisis une tâche ou un cours sur le minuteur et ton temps se répartit par cours.
+2161|Aller aux tâches
