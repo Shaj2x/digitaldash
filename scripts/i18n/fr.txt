@@ -2103,3 +2103,4 @@
 2140|Colle ta sauvegarde dans la zone, puis appuie à nouveau sur Restaurer
 2141|Termine une session de concentration et tes minutes apparaîtront ici.
 2142|Coche une tâche et elle apparaîtra ici.
+2143|Plus d'options

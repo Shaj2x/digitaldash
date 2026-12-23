@@ -2103,3 +2103,4 @@
 2140|Dán bản sao lưu vào ô, rồi bấm Khôi phục lần nữa
 2141|Hoàn thành một phiên tập trung và số phút sẽ hiện ở đây.
 2142|Đánh dấu xong một việc và nó sẽ hiện ở đây.
+2143|Tùy chọn khác

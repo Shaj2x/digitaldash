@@ -3406,6 +3406,15 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
 #v-calendar .cals .hint{font-size:12.5px}
 .wk-empty{margin:0;padding:18px 0 6px;color:var(--muted);font-size:14px}
 .hm-scroll svg{max-width:760px!important}
+/* add-task card: course, project and repeat behind More options */
+.addbar .am-tog{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;margin:-2px 0 -4px;padding:4px 6px;border:0;border-radius:8px;background:none;color:var(--muted);font:500 13px/1.2 var(--ui);cursor:pointer}
+.addbar .am-tog:hover,.addbar .am-tog:focus-visible{color:var(--ink);background:var(--panel2)}
+.addbar .am-tog svg{transition:transform .2s var(--ease-out,ease)}
+.addbar.am-open .am-tog svg{transform:rotate(180deg)}
+.addbar .am-sum{color:var(--accent);font-weight:600}
+.addbar.am-open .am-sum{display:none}
+.addbar:not(.am-open) .addmore{display:none!important}
+@media (prefers-reduced-motion:reduce){.addbar .am-tog svg{transition:none}}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -3541,7 +3550,8 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
         <label class="dt-f dt-empty" data-ph="Due date"><input type="date" id="t-due" aria-label="Due date"></label>
         <label class="dt-f dt-empty" data-ph="Time"><input type="time" id="t-time" aria-label="Due time (optional)" title="Due time (optional)"></label>
         <button class="btn" type="submit">Add task</button>
-        <div class="addmore">
+        <button type="button" class="am-tog" id="am-tog" aria-expanded="false" aria-controls="t-more"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>More options</span><span class="am-sum" id="am-sum"></span></button>
+        <div class="addmore" id="t-more">
           <label class="am-f"><span>Course</span><input type="text" id="t-course" list="courses" placeholder="e.g. ES 1050" maxlength="32"></label>
           <label class="am-f" id="t-proj-f" hidden><span>Project</span><select id="t-proj" aria-label="Project"></select></label>
           <label class="am-f"><span>Repeat</span><select id="t-rep"><option value="">Doesn't repeat</option><option value="d">Every day</option><option value="wd">Every weekday</option><option value="w">Every week</option><option value="w2">Every 2 weeks</option><option value="m">Every month</option></select></label>
@@ -5493,9 +5503,15 @@ function setTaskDone(t,done){
 function undoDone(t){if(!t.done)return;setTaskDone(t,false);save();renderTasks();renderNowTask();renderMini();renderTimerTag();updatePressure();toast("Back on your list");}
 function afterTaskChange(delay){clearTimeout(taskHold);taskHold=setTimeout(()=>{renderTasks();renderNowTask();renderMini();renderTimerTag();},delay);}
 /* Add-task card: date/time hints, and on phones the extra options open when the task field is used */
+function amSync(){const p=[],c=$("#t-course").value.trim(),pj=$("#t-proj"),r=$("#t-rep");if(c)p.push(c);
+  if(!$("#t-proj-f").hidden&&pj.value&&pj.selectedIndex>=0)p.push(pj.options[pj.selectedIndex].text);if(r.value)p.push(r.options[r.selectedIndex].text);
+  $("#am-sum").textContent=p.length?"· "+p.join(" · "):"";}
 function dtSync(){$$(".dt-f").forEach(l=>l.classList.toggle("dt-empty",!l.querySelector("input").value));}
 {const f=$("#task-form");
   f.addEventListener("input",dtSync);f.addEventListener("change",dtSync);dtSync();
+  /* Course, project and repeat sit behind More options; when it's closed the button says what's set */
+  f.addEventListener("input",amSync);f.addEventListener("change",amSync);f.addEventListener("focusin",amSync);
+  $("#am-tog").addEventListener("click",()=>{const on=!f.classList.contains("am-open");f.classList.toggle("am-open",on);$("#am-tog").setAttribute("aria-expanded",on);if(on)setTimeout(()=>$("#t-course").focus(),30);});
   f.addEventListener("focusin",()=>f.classList.add("open"));
   f.addEventListener("focusout",()=>setTimeout(()=>{if(!f.contains(document.activeElement)&&!$("#t-title").value.trim())f.classList.remove("open");},180));}
 $("#task-form").addEventListener("submit",e=>{e.preventDefault();let title=$("#t-title").value.trim();if(!title)return;
@@ -5509,7 +5525,7 @@ $("#task-form").addEventListener("submit",e=>{e.preventDefault();let title=$("#t
   const t={id:uid(),title,urg,due,dueTime,done:false,created:Date.now()};if(rep)t.rep=rep;if(course)t.course=course;
   const pj=$("#t-proj").value||projFilter;if(pj&&projOf(pj))t.proj=pj;
   S.tasks.push(t);
-  $("#t-title").value="";$("#t-due").value="";$("#t-time").value="";dtSync();$("#t-rep").value="";$("#t-days").hidden=true;save();renderTasks();updatePressure();renderCal();renderNowTask();renderMini();renderCourses();});
+  $("#t-title").value="";$("#t-due").value="";$("#t-time").value="";dtSync();$("#t-rep").value="";$("#t-days").hidden=true;amSync();save();renderTasks();updatePressure();renderCal();renderNowTask();renderMini();renderCourses();});
 $("#t-rep").addEventListener("change",()=>{const v=$("#t-rep").value,box=$("#t-days");box.hidden=!/^w2?$/.test(v);
   if(!box.hidden&&!box.children.length){const dd=$("#t-due").value?new Date($("#t-due").value+"T12:00").getDay():new Date().getDay();box.innerHTML=[1,2,3,4,5,6,0].map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===dd}" aria-label="${WDAYS_LONG[d]}">${WDAYS_LONG[d].slice(0,2)}</button>`).join("");}});
 $("#t-days").addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(!b)return;const on=b.getAttribute("aria-pressed")!=="true";if(!on&&$$("#t-days [aria-pressed=true]").length===1)return;b.setAttribute("aria-pressed",on);});
@@ -10891,6 +10907,7 @@ function renderProjects(){
   const sel=$("#t-proj"),f=$("#t-proj-f");f.hidden=!S.projects.length;const keep=sel.value;
   sel.innerHTML=`<option value="">${projFilter?"This project":"No project"}</option>`+S.projects.filter(x=>x.id!==projFilter).map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("");
   sel.value=[...sel.options].some(o=>o.value===keep)?keep:"";
+  amSync();
   const fi=$("#pj-name")||$("#pj-rename");if(fi&&document.activeElement!==fi){fi.focus();fi.select&&fi.select();}
 }
 $("#proj-bar").addEventListener("click",e=>{

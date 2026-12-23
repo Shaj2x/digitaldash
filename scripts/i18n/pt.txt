@@ -2103,3 +2103,4 @@
 2140|Cole seu backup na caixa e toque em Restaurar de novo
 2141|Termine uma sessão de foco e seus minutos aparecem aqui.
 2142|Marque uma tarefa e ela aparece aqui.
+2143|Mais opções
