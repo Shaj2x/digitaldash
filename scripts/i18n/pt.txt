@@ -2104,3 +2104,4 @@
 2141|Termine uma sessão de foco e seus minutos aparecem aqui.
 2142|Marque uma tarefa e ela aparece aqui.
 2143|Mais opções
+2144|Faça seu mix

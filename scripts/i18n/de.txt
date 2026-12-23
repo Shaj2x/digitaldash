@@ -2104,3 +2104,4 @@
 2141|Schließe eine Fokus-Sitzung ab, dann erscheinen deine Minuten hier.
 2142|Hake eine Aufgabe ab, dann erscheint sie hier.
 2143|Weitere Optionen
+2144|Selbst mischen

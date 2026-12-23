@@ -3415,6 +3415,15 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
 .addbar.am-open .am-sum{display:none}
 .addbar:not(.am-open) .addmore{display:none!important}
 @media (prefers-reduced-motion:reduce){.addbar .am-tog svg{transition:none}}
+/* focus page: the sound sliders behind Mix your own; Sounds and Spotify side by side on computers */
+#jukebox:not(.jb-open) .jb-grid{display:none}
+.jb-tog{justify-self:start;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:2px 0 -2px;padding:4px 6px;border:0;border-radius:8px;background:none;color:var(--muted);font:500 13px/1.2 var(--ui);cursor:pointer}
+.jb-tog:hover,.jb-tog:focus-visible{color:var(--ink);background:var(--panel2)}
+.jb-tog svg{transition:transform .2s var(--ease-out,ease)}
+#jukebox.jb-open .jb-tog svg{transform:rotate(180deg)}
+.jb-tog-sum{color:var(--accent);font-weight:600}
+@media (prefers-reduced-motion:reduce){.jb-tog svg{transition:none}}
+@media (min-width:1000px){.fx-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}.fx-row>.panel{margin-top:0!important;margin-bottom:0!important}.fx-row{margin-top:18px}}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -3476,12 +3485,14 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
         <ol class="ga-steps" id="getapp-steps" hidden></ol>
       </section>
       </div>
+      <div class="fx-row">
       <section class="panel jukebox" id="jukebox" aria-labelledby="jb-h">
         <div class="jb-head">
           <div><h3 id="jb-h" aria-level="2">Sounds</h3><p class="muted">Mix study music and background sounds. Made live in your browser, so it never repeats and nothing downloads.</p></div>
           <div class="jb-ctl"><button class="btn" id="jb-play" type="button" aria-pressed="false">Play</button><label class="jb-vol"><span>Volume</span><input type="range" id="jb-master" min="0" max="100" aria-label="Master volume"></label></div>
         </div>
         <div class="jb-mixes" id="jb-mixes" role="group" aria-label="Quick mixes"></div>
+        <button type="button" class="jb-tog" id="jb-tog" aria-expanded="false" aria-controls="jb-grid"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Mix your own</span><span class="jb-tog-sum" id="jb-tog-sum"></span></button>
         <div class="jb-grid" id="jb-grid"></div>
         <label class="jb-auto"><input type="checkbox" id="jb-auto"> Play during focus timers and pause for breaks</label>
       </section>
@@ -3489,6 +3500,7 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
         <div class="jb-head"><div><h3 id="spx-h" aria-level="2">Spotify</h3><p class="muted">See what you're listening to on Spotify, live, on any device.</p></div></div>
         <div class="spx-live" id="spx-live" aria-live="polite"></div>
       </section>
+      </div>
       <div class="wbar"><button class="btn ghost small" id="w-add" hidden>Add widget</button><button class="btn ghost small" id="w-edit">Customize widgets</button></div>
       <div class="wmenu panel" id="w-menu" hidden></div>
       <div class="widgets" id="widgets"></div>
@@ -6639,6 +6651,7 @@ function jbRender(){
     grid.innerHTML=`<h4 class="jb-sub" aria-level="3">Study music</h4>${JBS.filter(x=>x.music).map(tile).join("")}<h4 class="jb-sub" aria-level="3">Ambience</h4>${JBS.filter(x=>!x.music).map(tile).join("")}`;
     $("#jb-mixes").innerHTML=JB_MIXES.map(([n],i)=>`<button type="button" class="jb-mix" data-mix="${i}">${n}</button>`).join("");}
   $$("#jb-grid .jb-tile").forEach(t=>{const id=t.dataset.s,on=st.on.includes(id);t.classList.toggle("on",on);t.querySelector(".jb-on").setAttribute("aria-pressed",on);const r=t.querySelector("input");if(document.activeElement!==r)r.value=Math.round((st.lv[id]??.6)*100);r.disabled=!on;});
+  {const sm=$("#jb-tog-sum"),nm=st.on.map(id=>(JBS.find(x=>x.id===id)||{}).name).filter(Boolean);if(sm)sm.textContent=nm.length?"· "+(nm.length>2?`${nm.length} sounds`:nm.join(" + ")):"";}
   const pb=$("#jb-play");pb.textContent=JB.playing?"Pause":"Play";pb.setAttribute("aria-pressed",JB.playing);
   if(document.activeElement!==$("#jb-master"))$("#jb-master").value=st.vol;$("#jb-auto").checked=!!st.auto;
   const mini=$("#jb-mini");mini.hidden=!JB.playing;
@@ -6648,6 +6661,9 @@ $("#jb-grid").addEventListener("click",e=>{const b=e.target.closest(".jb-on");if
 $("#jb-grid").addEventListener("input",e=>{if(e.target.type!=="range")return;const id=e.target.closest(".jb-tile").dataset.s,v=+e.target.value/100;jbS().lv[id]=v;if(JB.playing&&jbS().on.includes(id))jbSet(id,v);clearTimeout(JB.sv);JB.sv=setTimeout(save,400);});
 $("#jb-mixes").addEventListener("click",e=>{const b=e.target.closest("[data-mix]");if(!b)return;const [n,mix]=JB_MIXES[+b.dataset.mix];const st=jbS();Object.assign(st.lv,mix);jbPlay(Object.keys(mix));toast(`Playing ${n}`);});
 $("#jb-play").addEventListener("click",()=>JB.playing?jbPause():jbPlay());
+/* the 13 sound sliders sit behind Mix your own; open or closed is remembered */
+{const jb=$("#jukebox"),tg=$("#jb-tog"),set=on=>{jb.classList.toggle("jb-open",on);tg.setAttribute("aria-expanded",on);};set(!!S.settings.jbOpen);
+  tg.addEventListener("click",()=>{const on=!jb.classList.contains("jb-open");S.settings.jbOpen=on;save();set(on);});}
 $("#jb-mini").addEventListener("click",jbPause);
 $("#jb-master").addEventListener("input",e=>{const st=jbS();st.vol=+e.target.value;if(JB.playing)JB.master.gain.setTargetAtTime(Math.pow(st.vol/100,2),JB.ctx.currentTime,.1);clearTimeout(JB.sv);JB.sv=setTimeout(save,400);});
 $("#jb-auto").addEventListener("change",e=>{jbS().auto=e.target.checked;save();jbTimerSync();});

@@ -2104,3 +2104,4 @@
 2141|Termina una sesión de enfoque y tus minutos aparecerán aquí.
 2142|Marca una tarea y aparecerá aquí.
 2143|Más opciones
+2144|Haz tu mezcla
