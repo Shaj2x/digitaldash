@@ -2094,3 +2094,10 @@
 2131|Miễn phí
 2132|Trang gọn gàng hơn
 2133|Tiêu đề nhỏ hơn, lịch nhẹ hơn, nhãn đơn giản và việc cần làm hai dòng trên điện thoại.
+2134|Sao lưu
+2135|Sao chép toàn bộ dữ liệu, hoặc dán bản sao để khôi phục.
+2136|Xóa việc cần làm, cài đặt và mọi thứ khác trên thiết bị này.
+2137|Xem những gì thay đổi trong mỗi bản cập nhật.
+2138|Hướng dẫn
+2139|Một vòng xem nhanh ứng dụng.
+2140|Dán bản sao lưu vào ô, rồi bấm Khôi phục lần nữa

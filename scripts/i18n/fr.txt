@@ -2094,3 +2094,10 @@
 2131|Gratuit
 2132|Des pages plus nettes
 2133|Des titres plus petits, un calendrier plus léger, des libellés simples et des tâches sur deux lignes sur mobile.
+2134|Sauvegarde
+2135|Copie toutes tes données, ou colle une copie pour les récupérer.
+2136|Supprime tes tâches, réglages et tout le reste sur cet appareil.
+2137|Découvre ce qui a changé à chaque mise à jour.
+2138|Visite
+2139|Une visite rapide de l'appli.
+2140|Colle ta sauvegarde dans la zone, puis appuie à nouveau sur Restaurer

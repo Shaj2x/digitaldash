@@ -3385,6 +3385,18 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
  #v-friends #fr-dashw,#v-friends .fr-lbh,#v-friends .fr-board,#v-friends #fr-add,#v-friends .fr-man{grid-column:2}
  #v-friends #fr-add{flex-wrap:wrap}
 }
+/* settings: labelled rows everywhere, two columns on computers */
+#v-settings .set-row>span:first-child small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.35}
+#v-settings .set-row{gap:14px}
+#v-settings .set-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+#v-settings .set-row .btn{white-space:nowrap}
+#v-settings #wipe{color:color-mix(in srgb,var(--u0) 72%,var(--ink))}
+#v-settings #backup{margin-top:10px}
+#v-settings #install-hint:empty{display:none}
+@media (min-width:1000px){#v-settings .set-col{display:block;max-width:none;columns:2;column-gap:18px}#v-settings .set-col>.panel{break-inside:avoid;margin:0 0 18px}}
+#v-settings .set-row>span:first-child{flex:1 1 auto;min-width:0}
+#v-settings #sfx-panel .field>span{white-space:nowrap}
+@media (max-width:640px){#v-settings .set-row:has(.set-btns){flex-wrap:wrap}#v-settings .set-row:has(.set-btns)>span:first-child{flex:1 1 100%}#v-settings .set-btns{justify-content:flex-start}}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -3838,13 +3850,15 @@ h1{font-size:calc(clamp(28px,3.4vw,38px)*var(--hs,1))}
         </div>
         <div class="panel">
           <h3>Account and data</h3>
-          <p class="hint" style="margin:0 0 10px">Sign in to keep everything in your account and use it on any device. <button class="btn ghost small" type="button" id="acct-open2">Account</button></p>
-          <div class="row" style="margin-bottom:10px"><button class="btn ghost small" id="export">Show backup</button><button class="btn ghost small" id="import">Restore from backup</button><button class="btn ghost small" id="wipe">Erase everything</button><button class="btn ghost small" id="demo-rm" hidden>Remove example data</button></div>
-                              <textarea id="backup" placeholder="Your backup JSON appears here. Paste one in and press Restore to load it." aria-label="Backup data"></textarea>
+          <div class="field set-row"><span>Account<small>Sign in to keep everything in your account and use it on any device.</small></span><button class="btn ghost small" type="button" id="acct-open2">Account</button></div>
+          <div class="field set-row"><span>Backup<small>Copy all your data, or paste a copy to bring it back.</small></span><span class="set-btns"><button class="btn ghost small" id="export">Show backup</button><button class="btn ghost small" id="import">Restore from backup</button></span></div>
+          <textarea id="backup" hidden placeholder="Your backup JSON appears here. Paste one in and press Restore to load it." aria-label="Backup data"></textarea>
+          <div class="field set-row"><span>Erase everything<small>Removes your tasks, settings and everything else on this device.</small></span><span class="set-btns"><button class="btn ghost small" id="demo-rm" hidden>Remove example data</button><button class="btn ghost small" id="wipe">Erase everything</button></span></div>
         </div>
         <div class="panel">
           <h3>Help</h3>
-          <div class="row set-help"><button class="btn ghost small" type="button" id="news-open">What's new</button><button class="btn ghost small" id="tour-again">Show the tour</button></div>
+          <div class="field set-row"><span>What's new<small>See what changed in each update.</small></span><button class="btn ghost small" type="button" id="news-open">What's new</button></div>
+          <div class="field set-row"><span>Tour<small>A quick walk through the app.</small></span><button class="btn ghost small" id="tour-again">Show the tour</button></div>
           <p class="hint" id="install-hint" style="margin:10px 0 0"></p>
         </div>
       </div>
@@ -4727,8 +4741,8 @@ function buildThemes(){
   $("#def-clock").addEventListener("change",e=>{setClock(e.target.value);});
   $("#currency").addEventListener("change",e=>{S.settings.currency=e.target.value;save();renderMoney();renderMini();});
   $("#hide-nw").addEventListener("change",e=>{setPrivacy(e.target.checked);});
-  $("#export").addEventListener("click",()=>{$("#backup").value=JSON.stringify(S,null,1);$("#backup").select();toast("Backup ready to copy");});
-  $("#import").addEventListener("click",()=>{try{const d=JSON.parse($("#backup").value);if(!d||typeof d!=="object")throw 0;merge(d);save();buildSkins();renderAll();toast("Backup restored");}catch(e){toast("That backup isn't valid JSON");}});
+  $("#export").addEventListener("click",()=>{$("#backup").hidden=false;$("#backup").value=JSON.stringify(S,null,1);$("#backup").select();toast("Backup ready to copy");});
+  $("#import").addEventListener("click",()=>{const bx=$("#backup");if(bx.hidden||!bx.value.trim()){bx.hidden=false;bx.focus();toast("Paste your backup in the box, then press Restore again");return;}try{const d=JSON.parse($("#backup").value);if(!d||typeof d!=="object")throw 0;merge(d);save();buildSkins();renderAll();toast("Backup restored");}catch(e){toast("That backup isn't valid JSON");}});
   $("#refract").addEventListener("change",e=>{S.settings.refract=e.target.checked;save();lgRefractAll();});
   // presets
   $("#pr-form").addEventListener("submit",e=>{e.preventDefault();savePreset($("#pr-name").value);$("#pr-name").value="";});

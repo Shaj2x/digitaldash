@@ -2094,3 +2094,10 @@
 2131|Grátis
 2132|Páginas mais limpas
 2133|Títulos menores, um calendário mais leve, rótulos simples e tarefas em duas linhas no celular.
+2134|Backup
+2135|Copie todos os seus dados ou cole uma cópia para recuperá-los.
+2136|Remove suas tarefas, configurações e todo o resto neste dispositivo.
+2137|Veja o que mudou em cada atualização.
+2138|Tour
+2139|Um passeio rápido pelo app.
+2140|Cole seu backup na caixa e toque em Restaurar de novo

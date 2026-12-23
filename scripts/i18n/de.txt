@@ -2094,3 +2094,10 @@
 2131|Kostenlos
 2132|Aufgeräumtere Seiten
 2133|Kleinere Titel, ein leichterer Kalender, schlichte Beschriftungen und zweizeilige Aufgaben auf dem Handy.
+2134|Sicherung
+2135|Kopiere alle deine Daten oder füge eine Kopie ein, um sie zurückzuholen.
+2136|Entfernt deine Aufgaben, Einstellungen und alles andere auf diesem Gerät.
+2137|Sieh dir an, was sich mit jedem Update geändert hat.
+2138|Tour
+2139|Ein kurzer Rundgang durch die App.
+2140|Füge deine Sicherung in das Feld ein und tippe dann erneut auf Wiederherstellen

@@ -2094,3 +2094,10 @@
 2131|Gratis
 2132|Páginas más limpias
 2133|Títulos más pequeños, un calendario más ligero, etiquetas simples y tareas en dos líneas en el móvil.
+2134|Copia de seguridad
+2135|Copia todos tus datos o pega una copia para recuperarlos.
+2136|Elimina tus tareas, ajustes y todo lo demás en este dispositivo.
+2137|Mira qué cambió en cada actualización.
+2138|Recorrido
+2139|Un recorrido rápido por la app.
+2140|Pega tu copia en el cuadro y vuelve a pulsar Restaurar
