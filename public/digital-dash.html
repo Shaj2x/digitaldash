@@ -3446,6 +3446,37 @@ html.lg .task,html.lgr .task{-webkit-backdrop-filter:none;backdrop-filter:none;b
 .wk-steps li::before{content:counter(wk);grid-row:1/3;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink)}
 .wk-steps b{font-weight:600}.wk-steps span{color:var(--muted);font-size:14px}
 .wk-first-act{gap:10px;flex-wrap:wrap}
+/* calendar week view */
+.wgrid{display:grid;gap:12px;min-width:0}.wgrid>*{min-width:0}
+.wg-head{display:flex;align-items:center;gap:8px}
+.wg-head h2{margin:0 auto 0 0;font-size:20px;display:flex;align-items:baseline;gap:10px}.wg-head h2 small{font-size:13px;color:var(--muted);font-weight:500}
+.wg-panel{padding:8px 8px 10px}
+.wg-scroll{overflow-x:auto;scrollbar-width:thin}
+.wg-grid{display:grid;grid-template-columns:52px repeat(7,minmax(96px,1fr));min-width:max-content}
+@media (min-width:900px){.wg-grid{min-width:0}}
+.wg-corner{position:sticky;left:0;background:var(--panel);z-index:2}
+.wg-dh{display:grid;justify-items:center;gap:2px;padding:6px 0 8px;border:0;background:none;color:var(--muted);font:500 12px/1.2 var(--ui);cursor:pointer;border-radius:10px}
+.wg-dh b{font-size:18px;color:var(--ink);font-weight:700}
+.wg-dh:hover,.wg-dh:focus-visible{background:var(--panel2)}
+.wg-dh.today b{background:var(--accent);color:var(--accent-ink);border-radius:999px;min-width:30px;padding:2px 6px}
+.wg-adl{position:sticky;left:0;z-index:2;background:var(--panel);font-size:11px;color:var(--muted);padding:6px 6px 0 0;text-align:right}
+.wg-ad{display:grid;align-content:start;gap:3px;padding:4px 3px 6px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);min-height:30px}
+.wg-ad.today,.wg-col.today{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.wg-chip{display:block;padding:2px 6px;border-radius:6px;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:color-mix(in srgb,var(--c) 22%,var(--panel2));color:var(--ink)}
+.wg-chip.done,.wg-it.done{opacity:.55;text-decoration:line-through}
+.wg-more{font-size:11px;color:var(--muted);padding-left:4px}
+.wg-hours{position:sticky;left:0;z-index:2;background:var(--panel)}
+.wg-hours span{position:absolute;right:6px;transform:translateY(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.wg-hours span:first-child{transform:none}
+.wg-col{position:relative;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 44px)}
+.wg-it{position:absolute;overflow:hidden;padding:3px 6px;border-radius:8px;font-size:12px;line-height:1.25;background:color-mix(in srgb,var(--c) 24%,var(--panel2));border-left:3px solid var(--c);color:var(--ink);box-sizing:border-box}
+.wg-it b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-it small{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wg-it.task{border-radius:6px;background:color-mix(in srgb,var(--c) 14%,var(--panel));border-left-style:dashed}
+.wg-now{position:absolute;left:0;right:0;height:2px;background:#ef4444;z-index:1}
+.wg-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:#ef4444}
+.wg-hint{margin:0;font-size:12.5px}
+@media (max-width:640px){.wg-grid{grid-template-columns:44px repeat(7,104px)}.wg-head h2{font-size:18px}}
 /* no coloured glow under the clock */
 #v-focus .stage{box-shadow:0 26px 50px -34px rgba(0,0,0,.65),inset 0 0 0 1px color-mix(in srgb,var(--card-ink) 8%,transparent)}
 </style>
@@ -3615,7 +3646,8 @@ html.lg .task,html.lgr .task{-webkit-backdrop-filter:none;backdrop-filter:none;b
     <section class="view" id="v-calendar">
       <h1 data-sub="t-calendar">Calendar</h1>
       <p class="sub" data-sub="calendar">Events you add plus any task with a due date.</p>
-      <div class="seg cal-mode vtabs" id="cal-mode" role="group" aria-label="Calendar view"><button type="button" data-m="month" aria-pressed="true">Month</button><button type="button" data-m="week" aria-pressed="false">Week review</button><button type="button" data-m="mrev" aria-pressed="false">Month review</button></div>
+      <div class="seg cal-mode vtabs" id="cal-mode" role="group" aria-label="Calendar view"><button type="button" data-m="month" aria-pressed="true">Month</button><button type="button" data-m="wgrid" aria-pressed="false">Week</button><button type="button" data-m="week" aria-pressed="false">Week review</button><button type="button" data-m="mrev" aria-pressed="false">Month review</button></div>
+      <div class="wgrid" id="wgrid" hidden></div>
       <div class="week" id="week" hidden></div>
       <div class="week" id="mrev" hidden></div>
       <div class="cal" id="cal-month">
@@ -3981,7 +4013,7 @@ html.lg .task,html.lgr .task{-webkit-backdrop-filter:none;backdrop-filter:none;b
   <div class="acd-body" id="news-body"></div></div>
 </dialog>
 <dialog class="acd acd-sm" id="tour" aria-labelledby="tour-h">
-  <div class="acd-in"><div class="acd-body" id="tour-body"><img class="tour-logo tour-logo-img" src="/brand/dd-lockup-ink.png" alt="Digital Dash" width="300" height="102"><h2 id="tour-h">Welcome to Digital Dash</h2><p class="tour-b">Your focus timer, tasks, week planner, grades and gym log in one place, made to look exactly the way you want.</p><div class="tour-dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="sr-only">Step 1 of 6</p><div class="tour-act"><button type="button" class="btn ghost" data-tour="skip">Skip</button><button type="button" class="btn" data-tour="next">Next</button></div></div></div>
+  <div class="acd-in"><div class="acd-body" id="tour-body"><img class="tour-logo tour-logo-img" src="/brand/dd-lockup-ink.png" alt="Digital Dash" width="300" height="102" loading="lazy" decoding="async"><h2 id="tour-h">Welcome to Digital Dash</h2><p class="tour-b">Your focus timer, tasks, week planner, grades and gym log in one place, made to look exactly the way you want.</p><div class="tour-dots" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><p class="sr-only">Step 1 of 6</p><div class="tour-act"><button type="button" class="btn ghost" data-tour="skip">Skip</button><button type="button" class="btn" data-tour="next">Next</button></div></div></div>
 </dialog>
 <script>/* first visit: show the welcome straight away (step 1 is written out above); the app takes it over once it starts.
    Same rules as the app's own check: not for a sign-in, room, look or tool-page link, or the home page demo. */
@@ -5058,7 +5090,7 @@ if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||""))document
 // Tabs live in the URL hash (#tasks): refresh keeps your place, Back returns to the previous tab, links can point at a tab
 // The URL update is best effort: sandboxed previews (srcdoc iframes) refuse pushState, and that must never block switching tabs
 $$(".nav[data-view]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.view;show(v);if(location.hash.slice(1)!==v){try{history.pushState(null,"","#"+v);}catch(e){}}}));
-window.addEventListener("popstate",()=>{const v=location.hash.slice(1);if(shortcutLink(v))return;if(v==="week"||v==="month-review"){show("calendar");setCalMode(v==="week"?"week":"mrev",true);return;}show(VIEWS.includes(v)?v:"focus");});
+window.addEventListener("popstate",()=>{const v=location.hash.slice(1);if(shortcutLink(v))return;if(v==="week-view"){show("calendar");setCalMode("wgrid",true);return;}if(v==="week"||v==="month-review"){show("calendar");setCalMode(v==="week"?"week":"mrev",true);return;}show(VIEWS.includes(v)?v:"focus");});
 /* Home screen shortcuts (long-press the app icon): #new-task, #start-focus, #today */
 function shortcutLink(v){
   if(/^(new-task|today|start-focus)$/.test(v))try{history.replaceState(null,"",v==="start-focus"?"#focus":"#tasks");}catch(e){} /* so a reload doesn't repeat it */
@@ -5727,6 +5759,7 @@ function gymCalItems(k){
   return out;
 }
 function renderCal(dir){
+  if(calMode==="wgrid")renderWgrid();
   const first=new Date(calY,calM,1), today=dkey(new Date());
   $("#cal-title").textContent=first.toLocaleDateString(undefined,{month:"long",year:"numeric"});
   const mon=new Date(2024,0,1);$("#cal-dow").innerHTML=Array.from({length:7},(_,i)=>`<div class="dow">${new Date(mon.getTime()+i*864e5).toLocaleDateString(undefined,{weekday:"short"})}</div>`).join("");
@@ -6036,13 +6069,66 @@ $("#mrev").addEventListener("click",e=>{if(e.target.closest("[data-recap]")){rec
   if(!n){mrY=now.getFullYear();mrM=now.getMonth();}else{const d=new Date(mrY,mrM+n,1);mrY=d.getFullYear();mrM=d.getMonth();}renderMonthRev();});
 function setCalMode(m,quiet){
   calMode=m;$$("#cal-mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
-  $("#cal-month").hidden=m!=="month";$("#week").hidden=m!=="week";$("#mrev").hidden=m!=="mrev";
-  if(m==="week"){wkStart=wkStart||weekStart(new Date());renderWeek();}else if(m==="mrev")renderMonthRev();else renderCal();
-  if(!quiet){const h=m==="week"?"#week":m==="mrev"?"#month-review":"#calendar";if(location.hash!==h){try{history.pushState(null,"",h);}catch(e){}}}
+  $("#cal-month").hidden=m!=="month";$("#week").hidden=m!=="week";$("#mrev").hidden=m!=="mrev";$("#wgrid").hidden=m!=="wgrid";
+  if(m==="week"){wkStart=wkStart||weekStart(new Date());renderWeek();}else if(m==="mrev")renderMonthRev();else if(m==="wgrid")renderWgrid(true);else renderCal();
+  if(!quiet){const h=m==="week"?"#week":m==="mrev"?"#month-review":m==="wgrid"?"#week-view":"#calendar";if(location.hash!==h){try{history.pushState(null,"",h);}catch(e){}}}
 }
 $("#cal-mode").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b&&b.dataset.m!==calMode)setCalMode(b.dataset.m);});
 $("#week").addEventListener("click",e=>{if(e.target.closest("[data-recap]")){recapOpen(dkey(wkStart)===dkey(weekStart(new Date()))?"week":"last");return;}const b=e.target.closest("[data-wk]");if(!b)return;const n=+b.dataset.wk;wkStart=n?addDays(wkStart,7*n):weekStart(new Date());renderWeek();});
 
+
+/* ---------- week view ----------
+   Calendar > Week: Monday to Sunday with time slots. Timed events sit at their time and length (side by
+   side when they overlap), tasks with a due time are short markers, and anything without a time goes in
+   the all-day row. Tap a day's name to open it in Month with the add-event form. Phones scroll sideways. */
+let wgStart=null;
+const WG_PX=44; /* pixels per hour */
+function wgMin(t){if(!t)return null;const [a,b]=t.split(":").map(Number);return a*60+(b||0);}
+function renderWgrid(scroll){
+  const el=$("#wgrid");if(!el||calMode!=="wgrid")return;
+  wgStart=wgStart||weekStart(new Date());
+  const days=Array.from({length:7},(_,i)=>addDays(wgStart,i)),keys=days.map(dkey),today=dkey(new Date());
+  const isThis=keys.includes(today),items=keys.map(k=>itemsFor(k));
+  let lo=7*60,hi=22*60;
+  items.flat().forEach(x=>{const s=wgMin(x.time);if(s==null)return;lo=Math.min(lo,Math.floor(s/60)*60);hi=Math.max(hi,Math.min(24*60,Math.ceil((s+(x.dur||30))/60)*60));});
+  const hours=[];for(let m=lo;m<hi;m+=60)hours.push(m);
+  const H=(hi-lo)/60*WG_PX,end=days[6];
+  const range=`${days[0].toLocaleDateString(undefined,{month:"short",day:"numeric"})} – ${end.toLocaleDateString(undefined,{month:days[0].getMonth()===end.getMonth()?undefined:"short",day:"numeric"})}`;
+  const hl=m=>{const d=new Date(2024,0,1,Math.floor(m/60));return S.settings.h24?pad(d.getHours())+":00":d.toLocaleTimeString(undefined,{hour:"numeric"});};
+  const col=(k,i)=>{
+    const timed=items[i].filter(x=>wgMin(x.time)!=null).map(x=>({x,s:wgMin(x.time),e:wgMin(x.time)+(x.kind==="ev"?Math.max(x.dur||60,20):25)})).sort((a,b)=>a.s-b.s||b.e-a.e);
+    /* lanes for overlaps */
+    const lanes=[];let group=[],gEnd=-1;const out=[];
+    const flush=()=>{const n=Math.max(1,...group.map(g=>g.l+1));group.forEach(g=>{g.n=n;out.push(g);});group=[];lanes.length=0;};
+    timed.forEach(t=>{if(t.s>=gEnd&&group.length)flush();let l=lanes.findIndex(e=>e<=t.s);if(l<0){l=lanes.length;lanes.push(t.e);}else lanes[l]=t.e;t.l=l;group.push(t);gEnd=Math.max(gEnd,t.e);});
+    if(group.length)flush();
+    const blocks=out.map(t=>{const top=(t.s-lo)/60*WG_PX,ht=Math.max(t.x.kind==="ev"?22:20,(t.e-t.s)/60*WG_PX-2),w=100/t.n;
+      const tm=t.x.kind==="ev"?fmtTime(t.x.time):"Due "+fmtTime(t.x.time);
+      return `<div class="wg-it ${t.x.kind}${t.x.done?" done":""}" style="--c:${t.x.c};top:${top}px;height:${ht}px;left:calc(${t.l*w}% + 2px);width:calc(${w}% - 4px)" title="${esc(tm+" · "+t.x.title)}"><b>${esc(t.x.title)}</b>${ht>=34?`<small>${esc(tm)}</small>`:""}</div>`;}).join("");
+    const nowM=new Date().getHours()*60+new Date().getMinutes();
+    const now=k===today&&nowM>=lo&&nowM<=hi?`<i class="wg-now" style="top:${(nowM-lo)/60*WG_PX}px" aria-hidden="true"></i>`:"";
+    return `<div class="wg-col${k===today?" today":""}" style="height:${H}px">${blocks}${now}</div>`;};
+  const allday=(k,i)=>{const u=items[i].filter(x=>wgMin(x.time)==null);return `<div class="wg-ad${k===today?" today":""}">${u.slice(0,3).map(x=>`<span class="wg-chip ${x.kind}${x.done?" done":""}" style="--c:${x.c}" title="${esc(x.title)}">${esc(x.title)}</span>`).join("")}${u.length>3?`<span class="wg-more">+${u.length-3} more</span>`:""}</div>`;};
+  const anyAll=items.some(a=>a.some(x=>wgMin(x.time)==null));
+  el.innerHTML=`<div class="wg-head">
+      <button class="icon-btn" type="button" data-wg="-1" aria-label="Previous week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6"/></svg></button>
+      <h2>${isThis?"This week":"Week of "+days[0].toLocaleDateString(undefined,{month:"short",day:"numeric"})}<small>${range}</small></h2>
+      <button class="btn ghost small" type="button" data-wg="0"${isThis?" hidden":""}>This week</button>
+      <button class="icon-btn" type="button" data-wg="1" aria-label="Next week"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="panel wg-panel"><div class="wg-scroll" id="wg-scroll"><div class="wg-grid">
+      <div class="wg-corner"></div>${days.map((d,i)=>`<button type="button" class="wg-dh${keys[i]===today?" today":""}" data-wgday="${keys[i]}" aria-label="Open ${esc(d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}"><span>${d.toLocaleDateString(undefined,{weekday:"short"})}</span><b>${d.getDate()}</b></button>`).join("")}
+      ${anyAll?`<div class="wg-adl">All day</div>${keys.map(allday).join("")}`:""}
+      <div class="wg-hours" style="height:${H}px">${hours.map(m=>`<span style="top:${(m-lo)/60*WG_PX}px">${hl(m)}</span>`).join("")}</div>${keys.map(col).join("")}
+    </div></div></div>
+    <p class="hint wg-hint">Tap a day to add an event. Tasks with a due time show as short markers.</p>`;
+  if(scroll){const sc=$("#wg-scroll"),ti=keys.indexOf(today);if(sc&&ti>0&&sc.scrollWidth>sc.clientWidth){const c=sc.querySelectorAll(".wg-dh")[ti];if(c)sc.scrollLeft=Math.max(0,c.offsetLeft-60);}}
+}
+$("#wgrid").addEventListener("click",e=>{
+  const n=e.target.closest("[data-wg]");if(n){const v=+n.dataset.wg;wgStart=v?addDays(wgStart,7*v):weekStart(new Date());renderWgrid(true);return;}
+  const d=e.target.closest("[data-wgday]");if(d){const k=d.dataset.wgday,[y,m]=k.split("-").map(Number);selDay=k;calY=y;calM=m-1;setCalMode("month");setTimeout(()=>{const t=$("#ev-title");if(t)t.focus({preventScroll:false});},120);}
+});
+setInterval(()=>{if(calMode==="wgrid"&&curView==="calendar"&&!document.hidden)renderWgrid();},60000);
 /* ---------- recap card ----------
    A 1080×1920 story image of a week, month or term, drawn on a canvas in the user's own theme colours
    and fonts: focus time with a per-day (or per-week) bar chart, then tasks finished, best day, top
@@ -10867,6 +10953,8 @@ whenNear("#spx",()=>{lfSeen=true;lfRender();});if(lfKey()&&spS().lfm)lfFetch();
    used the app before see the new entries once in a dialog (the last one seen is S.settings.news, so it syncs across
    devices); new people get the welcome tour instead and start caught up. Also in the command bar and Themes. */
 var NEWS=[
+ {id:"2026-12-24",when:"December 24",items:[
+  ["🗓️", "A week view in Calendar", "See Monday to Sunday by the hour: classes, events and tasks with a due time. Tap a day to add an event.", "weekview"]]},
  {id:"2026-12-23",when:"December 23",items:[
   ["📅", "A tidier calendar", "Compact days on phones, the time above each event, and a welcome card in Week review until you have a week to look back on.", "calendar"],
   ["👥", "Friends and Settings in two columns", "On a computer, Friends and Settings use the whole screen, with tidy rows and a single invite pill.", "friends"],
@@ -10926,6 +11014,7 @@ function newsGo(go){
   else if(go==="fullscreen"){at("focus");setTimeout(()=>{const z=$("#zen");if(z)z.scrollIntoView({block:"center",behavior:reduced?"auto":"smooth"});},150);}
   else if(go==="settings"){show("settings");try{history.pushState(null,"","#settings");}catch(e){}}
   else if(go==="calendar")at("calendar");
+  else if(go==="weekview"){at("calendar");setTimeout(()=>setCalMode("wgrid"),60);}
   else if(go==="taskform"){at("tasks","#task-form");if(typeof setTaskMode==="function")setTaskMode("tasks");}
   else if(go==="sounds")at("focus","#jukebox");
   else if(go==="goal"){at("focus");setTimeout(()=>{const g=$("#goal-chip");if(g)g.click();},200);}
@@ -12243,7 +12332,7 @@ renderAll();whenNear("#jukebox",jbRender);renderCals();renderCourses();
 if(lsGet(SPK)||/[?&](code|error)=/.test(location.search))npInit();
 if(/[?&]room-demo\b/.test(location.search))rmDemo(); /* a pretend study room to look around: /digital-dash?room-demo */ /* Spotify: only when connected or coming back from its sign-in */
 acBoot();
-{const v=location.hash.slice(1);if(!shortcutLink(v)){if(v==="week"||v==="month-review"){show("calendar");setCalMode(v==="week"?"week":"mrev",true);}else if(VIEWS.includes(v)&&v!=="focus")show(v);}} // deep link, e.g. digital-dash.html#tasks
+{const v=location.hash.slice(1);if(!shortcutLink(v)){if(v==="week-view"){show("calendar");setCalMode("wgrid",true);}else if(v==="week"||v==="month-review"){show("calendar");setCalMode(v==="week"?"week":"mrev",true);}else if(VIEWS.includes(v)&&v!=="focus")show(v);}} // deep link, e.g. digital-dash.html#tasks
 moveInd(true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{moveInd(true);$$(".seg").forEach(x=>glide(x,true));});
 if(S.settings.bg.type!=="none"&&!S.settings.bg.pal)computePal();

@@ -2135,3 +2135,11 @@
 2172|Mới dùng? Tải vài việc mẫu, rồi xóa chúng bằng một chạm từ thanh ở trên cùng.
 2173|Cuộn mượt hơn
 2174|Cuộn trên nền động và kính lỏng bị giật khung hình ít hơn nhiều.
+2175|Cả ngày
+2176|Tuần {0}
+2177|+{n} mục khác
+2178|Mở {0}
+2179|Chạm vào một ngày để thêm sự kiện. Việc có giờ hạn hiện dưới dạng dấu ngắn.
+2180|24 tháng 12
+2181|Chế độ xem tuần trong Lịch
+2182|Xem từ thứ Hai đến Chủ nhật theo giờ: lớp học, sự kiện và việc có giờ hạn. Chạm vào một ngày để thêm sự kiện.

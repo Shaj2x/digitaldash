@@ -2135,3 +2135,11 @@
 2172|Neu hier? Lade ein paar Beispielaufgaben und entferne sie mit einem Tipp über die Leiste oben.
 2173|Flüssigeres Scrollen
 2174|Scrollen über animierte Hintergründe und Flüssigglas lässt viel weniger Bilder aus.
+2175|Ganztägig
+2176|Woche ab {0}
+2177|+{n} weitere
+2178|{0} öffnen
+2179|Tippe auf einen Tag, um einen Termin hinzuzufügen. Aufgaben mit Uhrzeit erscheinen als kurze Markierungen.
+2180|24. Dezember
+2181|Eine Wochenansicht im Kalender
+2182|Montag bis Sonntag nach Stunden: Kurse, Termine und Aufgaben mit Uhrzeit. Tippe auf einen Tag, um einen Termin hinzuzufügen.

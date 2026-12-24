@@ -2135,3 +2135,11 @@
 2172|Sei nuovo? Carica qualche attività di esempio e rimuovila con un tocco dalla barra in alto.
 2173|Scorrimento più fluido
 2174|Scorrere su sfondi animati e vetro liquido perde molti meno fotogrammi.
+2175|Tutto il giorno
+2176|Settimana del {0}
+2177|+{n} altri
+2178|Apri {0}
+2179|Tocca un giorno per aggiungere un evento. Le attività con orario appaiono come brevi segni.
+2180|24 dicembre
+2181|Una vista settimanale nel Calendario
+2182|Da lunedì a domenica, ora per ora: lezioni, eventi e attività con orario. Tocca un giorno per aggiungere un evento.

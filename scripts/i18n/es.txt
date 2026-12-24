@@ -2135,3 +2135,11 @@
 2172|¿Eres nuevo? Carga unas tareas de ejemplo y quítalas con un toque desde la barra de arriba.
 2173|Desplazamiento más fluido
 2174|Desplazarte sobre fondos animados y cristal líquido pierde muchos menos fotogramas.
+2175|Todo el día
+2176|Semana del {0}
+2177|+{n} más
+2178|Abrir {0}
+2179|Toca un día para añadir un evento. Las tareas con hora aparecen como marcas cortas.
+2180|24 de diciembre
+2181|Una vista semanal en el Calendario
+2182|Mira de lunes a domingo por horas: clases, eventos y tareas con hora. Toca un día para añadir un evento.

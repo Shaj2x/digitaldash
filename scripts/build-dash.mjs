@@ -33,14 +33,15 @@ const CHUNKS = [
   ["rooms", /^(rm[A-Z]\w*|RM(K|_\w+)?|fr[A-Z]\w*|FR(_MSG)?|acProf\w*|acUnCheck)$/],
   ["share", /^(rc[A-Z]\w*|RC(_\w+)?|recapOpen|T_|wkTip|tipTarget|tipAt)$/],
   ["cmd", /^(parseWhen|parseRepeat|addParsedTask|parseTask|fuzzy|IC|whenText|cmd[A-Z]\w*|startAdHoc|WDAYS|MONTHS)$/],
-  ["planner", /^(wp[A-Z]\w*|WP_\w+|renderPlan|shop[A-Z]\w*|SHOP_\w+|renderShop|gc[A-Z]\w*|GC_\w+|crsMode|gPct|fmtPctG|gradeCalc|mr[YM]|monthStats|renderMonthRev|CAL_SLOTS|calColor|icsUnesc|tzOffset|icsDate|parseICS|expandICS|importICS|importFromUrl)$/],
+  ["planner", /^(wp[A-Z]\w*|WP_\w+|renderPlan|shop[A-Z]\w*|SHOP_\w+|renderShop|gc[A-Z]\w*|GC_\w+|crsMode|gPct|fmtPctG|gradeCalc|mr[YM]|monthStats|renderMonthRev|renderWeek|focusHeatmap|courseBreakdown|weekStats|deltaHtml|barChart|renderWgrid|wgMin|WG_PX|CAL_SLOTS|calColor|icsUnesc|tzOffset|icsDate|parseICS|expandICS|importICS|importFromUrl)$/],
   ["pad", /^(pad[A-Z]\w*|PAD_\w+|PG|ckm|CK_RE|renderPad|renderPadFloat)$/],
   ["themes", /^(vibe[A-Z]\w*|VIBE_\w+|VP|preset[A-Z]\w*|PRESET_KEYS|copyImg|savePreset|applyPreset|markPresets|FEAT|renderFeat|applyFeat|renderPresets|hvSet|hvSame|renderHover|hvDemoPulse|buildThemes|ensureThemes|themesBuilt|buildSkins|buildSchemeEditor|fitFontPreviews|lookShare|lookCode)$/],
   ["spotify", /^(np[A-Z]\w*|NP(_ICON)?|SP_TOKEN|SPK|SP_SCOPE|b64url|lf[A-Z]\w*|LF|isle[A-Z]\w*|spS|mmss)$/],
   ["tour", /^(TOUR|tourStep|tourOpen|tourRender|tourClose|loadDemo|removeDemo|newsOpen|newsGo)$/],
+  ["extras", /^(ctRender|acRenderDlg|renderTimerEdit|renderGoalDlg|archRender|trRender|ddImport|wCfgForm|lookRead)$/],
 ];
 // Loaded in this order when the page is idle
-const IDLE_ORDER = ["pad", "planner", "cmd", "money", "health", "music", "themes", "share", "spotify", "silk", "ai", "rooms", "tour"];
+const IDLE_ORDER = ["extras", "pad", "planner", "cmd", "money", "health", "music", "themes", "share", "spotify", "silk", "ai", "rooms", "tour"];
 // Tabs whose content a chunk draws: switching to them while it loads shows a skeleton
 const chunkOfName = (n) => (CHUNKS.find(([, re]) => re.test(n)) || [])[0];
 

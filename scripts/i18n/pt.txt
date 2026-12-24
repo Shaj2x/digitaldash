@@ -2135,3 +2135,11 @@
 2172|Novo por aqui? Carregue algumas tarefas de exemplo e remova com um toque pela barra no topo.
 2173|Rolagem mais suave
 2174|Rolar sobre fundos animados e vidro líquido perde muito menos quadros.
+2175|Dia inteiro
+2176|Semana de {0}
+2177|+{n} mais
+2178|Abrir {0}
+2179|Toque em um dia para adicionar um evento. Tarefas com horário aparecem como marcas curtas.
+2180|24 de dezembro
+2181|Uma visão semanal no Calendário
+2182|Veja de segunda a domingo por hora: aulas, eventos e tarefas com horário. Toque em um dia para adicionar um evento.

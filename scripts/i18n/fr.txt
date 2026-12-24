@@ -2135,3 +2135,11 @@
 2172|Nouveau ici ? Charge quelques tâches d'exemple, puis retire-les en un geste depuis la barre en haut.
 2173|Un défilement plus fluide
 2174|Défiler sur les fonds animés et le verre liquide saute beaucoup moins d'images.
+2175|Toute la journée
+2176|Semaine du {0}
+2177|+{n} de plus
+2178|Ouvrir {0}
+2179|Touchez un jour pour ajouter un événement. Les tâches avec une heure apparaissent comme de courts repères.
+2180|24 décembre
+2181|Une vue semaine dans le Calendrier
+2182|Du lundi au dimanche heure par heure : cours, événements et tâches avec une heure. Touchez un jour pour ajouter un événement.

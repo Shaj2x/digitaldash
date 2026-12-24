@@ -2177,6 +2177,14 @@
 "Try it with examples",
 "New here? Load a few example tasks, then remove them in one tap from the bar at the top.",
 "Smoother scrolling",
-"Scrolling over animated backgrounds and liquid glass drops far fewer frames."
+"Scrolling over animated backgrounds and liquid glass drops far fewer frames.",
+"All day",
+"Week of {0}",
+"+{n} more",
+"Open {0}",
+"Tap a day to add an event. Tasks with a due time show as short markers.",
+"December 24",
+"A week view in Calendar",
+"See Monday to Sunday by the hour: classes, events and tasks with a due time. Tap a day to add an event."
 ]
 }
