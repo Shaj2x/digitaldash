@@ -2741,6 +2741,9 @@ html.lg .rmini{background:var(--glass-tint)}
 
 /* ---- Friends page: one level of cards, quiet section headings, a grouped leaderboard ---- */
 #v-friends #friends.panel{background:none;border:0;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#v-friends #friends.panel::before,#v-friends #friends.panel::after{content:none;display:none}
+#v-friends .fr-inv{min-width:86px;justify-content:center}#v-friends .fr-inv-sp{flex:none;width:86px}
+@media (max-width:560px){#v-friends .fr-inv{min-width:34px}#v-friends .fr-inv-sp{width:34px}}
 #v-friends #friends>.rm-head{align-items:center;margin:0 0 14px}
 #v-friends #fr-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #v-friends #fr-sub{margin:0;font-size:14px}
@@ -7669,7 +7672,7 @@ function lgKick(){if(!lgRAF){lgT=performance.now();lgRAF=requestAnimationFrame(l
    Red, green and blue are displaced by slightly different amounts for the thin colour fringe.
    Only Chromium can use an SVG filter as a backdrop-filter; other browsers keep the frosted blur. */
 const LGR_OK=(()=>{try{return !!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chrom/.test(b.brand)))&&CSS.supports("backdrop-filter","url(#x)");}catch(e){return false;}})();
-const LG_GLASS=".panel,.rail,.picker .seg,.filters .seg,.toast"; /* task rows: a tinted surface, not per-row refraction (each row was a filter redrawn on every scroll frame) */
+const LG_GLASS=".panel:not(#friends),.rail,.picker .seg,.filters .seg,.toast"; /* task rows: a tinted surface, not per-row refraction (each row was a filter redrawn on every scroll frame) */
 let lgDefs=null;const lgFilters=new Map();
 function lgSdf(px,py,hw,hh,r){const qx=Math.abs(px)-(hw-r),qy=Math.abs(py)-(hh-r);return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-r;}
 const lgH=d=>Math.pow(1-Math.pow(1-d,4),.25);
@@ -10064,7 +10067,7 @@ function frRender(){
     ${inc.map(x=>`<div class="fr-req">${frAv(x)}<span><b>${esc(x.name)}</b>${x.username?` <span class="fr-un">@${esc(x.username)}</span>`:""} wants to be friends</span><button type="button" class="btn small" data-fr="accept" data-id="${x.user_id}">Accept</button><button type="button" class="btn ghost small" data-fr="decline" data-id="${x.user_id}">Decline</button></div>`).join("")}
     ${fr.length?`<div id="fr-dashw"></div><div id="fr-mini" class="rmini"></div>`:""}
     <div class="fr-tools fr-lbh"><b class="fr-sh">Leaderboard</b><div class="seg" id="fr-wk" role="group" aria-label="Leaderboard week"><button type="button" data-w="0" aria-pressed="${!FR.wk}">This week</button><button type="button" data-w="1" aria-pressed="${!!FR.wk}">Last week</button></div></div>
-    ${FR.board.length>1||fr.length?`<ol class="fr-board" aria-label="Focus time leaderboard">${FR.board.map((x,i)=>`<li class="fr-row${x.is_me?" me":""}" data-uid="${esc(x.user_id||"")}"><span class="fr-rank" aria-label="Rank ${i+1}">${i+1}</span>${frAv(x)}<span class="fr-nm"><b>${esc(x.name)}${x.is_me?" (you)":""}${x.is_me?"":`<i class="fr-on" role="img" title="Online" aria-label="Online"></i><span class="fr-flw" data-fl="${esc(x.user_id||"")}"></span>`}</b><span class="fr-bar" aria-hidden="true"><i style="transform:scaleX(${(x.minutes/max).toFixed(4)})"></i></span></span><span class="fr-val">${fmtMins(x.minutes)}<small>${x.sessions} session${x.sessions===1?"":"s"}</small></span>${x.is_me?"":rmRowInv(x)}</li>`).join("")}</ol>`
+    ${FR.board.length>1||fr.length?`<ol class="fr-board" aria-label="Focus time leaderboard">${FR.board.map((x,i)=>`<li class="fr-row${x.is_me?" me":""}" data-uid="${esc(x.user_id||"")}"><span class="fr-rank" aria-label="Rank ${i+1}">${i+1}</span>${frAv(x)}<span class="fr-nm"><b>${esc(x.name||x.username||"Friend")}${x.is_me?" (you)":""}${x.is_me?"":`<i class="fr-on" role="img" title="Online" aria-label="Online"></i><span class="fr-flw" data-fl="${esc(x.user_id||"")}"></span>`}</b><span class="fr-bar" aria-hidden="true"><i style="transform:scaleX(${(x.minutes/max).toFixed(4)})"></i></span></span><span class="fr-val">${fmtMins(x.minutes)}<small>${x.sessions} session${x.sessions===1?"":"s"}</small></span>${x.is_me?`<span class="fr-inv-sp" aria-hidden="true"></span>`:rmRowInv(x)}</li>`).join("")}</ol>`
       :`<p class="muted" style="margin:0">${FR.old?"No friends yet. Send someone your invite link, or add their code below.":"No friends yet. Send someone your invite link, or add their username below."}</p>`}
     <form class="rm-join" id="fr-add" autocomplete="off">${FR.old?`<label class="rm-f"><span>Add a friend by code</span><input type="text" id="fr-code" maxlength="9" placeholder="ABCD-2345" autocapitalize="characters" spellcheck="false"></label>`:`<label class="rm-f"><span>Add a friend by username or code</span><input type="text" id="fr-code" maxlength="24" placeholder="@username or ABCD-2345" autocapitalize="none" autocorrect="off" spellcheck="false"></label>`}<div class="rm-btns"><button class="btn ghost" type="submit">Add</button></div></form>
     ${out.length?`<p class="muted" style="margin:0;font-size:13.5px">Waiting on ${out.map(x=>`${esc(x.name)} <button type="button" class="btn ghost small" data-fr="cancel" data-id="${x.user_id}" aria-label="Cancel request to ${esc(x.name)}">Cancel</button>`).join(" ")}</p>`:""}
